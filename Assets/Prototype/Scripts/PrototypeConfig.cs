@@ -3,16 +3,38 @@ using Talos.Enemies;
 
 namespace Talos.Prototype
 {
-    // Serialized references make the scene portable: no Downloads paths, asset
-    // searches, or editor-only loading are needed when a teammate presses Play.
+    // This is a ScriptableObject: a saved data asset, not a component in the scene.
+    // Select Assets/Prototype/Data/PrototypeConfig.asset to edit these references.
+    // Game Manager reads it, and the player/HUD use it for their artwork.
     public sealed class PrototypeConfig : ScriptableObject
     {
-        public Sprite[] idle, run, dash, death;
-        public Sprite gun, gunFlash, shotgun, shotgunFlash, bullet;
-        public EnemyAgent melee, ranged;
+        [Header("Player animation frames, in playback order")]
+        public Sprite[] idle;
+        public Sprite[] run;
+        public Sprite[] dash;
+        public Sprite[] death;
+
+        [Header("Weapons: normal sprite and firing sprite")]
+        public Sprite gun;
+        public Sprite gunFlash;
+        public Sprite shotgun;
+        public Sprite shotgunFlash;
+        public Sprite bullet;
+
+        [Header("Enemy prefabs")]
+        public EnemyAgent melee;
+        public EnemyAgent ranged;
         public Material spriteMaterial;
-        public Texture2D panel, healthFrame, healthFill, slot, selectedSlot;
+
+        [Header("UI pack artwork")]
+        public Texture2D panel;
+        public Texture2D healthFrame;
+        public Texture2D healthFill;
+        public Texture2D slot;
+        public Texture2D selectedSlot;
         public Font font;
+
+        [Header("Round duration in seconds")]
         public float roundSeconds = 120f;
     }
 }

@@ -7,24 +7,58 @@ namespace Talos.Prototype
     // Controls the saved Player prefab: movement, weapons, health and animation.
     public sealed class PrototypePlayer : MonoBehaviour
     {
+        // Tuning values: change these to adjust movement and ability timing.
         public const int MaxHealth = 6;
+        private const float MoveSpeed = 5.4f;
+        private const float DashSpeed = 17f;
+        private const float DashDuration = 0.18f;
         public const float DashCooldown = 2.6f;
         public const float BurstCooldown = 3.5f;
+
         [Tooltip("The Weapon child on the Player prefab.")]
         public SpriteRenderer weaponRenderer;
+
+        // Other scripts can read Health, but only this script can change it.
         public int Health { get; private set; } = MaxHealth;
         public EnemyTarget Target { get; private set; }
 
-        public float DashRemaining => Mathf.Max(0, nextDashTime - Time.time);
-        public float BurstRemaining => Mathf.Max(0, nextBurstTime - Time.time);
-        public bool Dashing => Time.time < dashEndTime;
+        public float DashRemaining
+        {
+            get
+            {
+                return Mathf.Max(0, nextDashTime - Time.time);
+            }
+        }
+
+        public float BurstRemaining
+        {
+            get
+            {
+                return Mathf.Max(0, nextBurstTime - Time.time);
+            }
+        }
+
+        public bool Dashing
+        {
+            get
+            {
+                return Time.time < dashEndTime;
+            }
+        }
+
+        // Cached components: assigned once in Initialize, then reused each frame.
         private PrototypeGame game;
         private Rigidbody2D body;
         private SpriteRenderer playerRenderer;
+
+        // Movement directions and the position to return to on retry.
         private Vector2 startingPosition;
         private Vector2 movementInput;
         private Vector2 aimDirection = Vector2.right;
         private Vector2 dashDirection;
+
+        // These store game-time timestamps, not counters that decrease each frame.
+        // Time.time stops during pause, so these cooldowns pause too.
         private float nextShotTime;
         private float nextDashTime;
         private float nextBurstTime;
@@ -34,24 +68,37 @@ namespace Talos.Prototype
         private float muzzleFlashEndTime;
         private float nextTrailTime;
         private float deathTime;
+
+        // Game Manager calls this once at startup. Get the components already on
+        // the Player prefab and remember its scene position for retry.
         public void Initialize(PrototypeGame owner)
         {
             game = owner;
             body = GetComponent<Rigidbody2D>();
             playerRenderer = GetComponent<SpriteRenderer>();
             startingPosition = body.position;
+
             // EnemyTarget is the connection to Uzziel's melee and laser attacks.
             Target = GetComponent<EnemyTarget>();
             Target.HitRequested += OnHit;
+
             if (weaponRenderer == null)
+            {
                 Debug.LogError("Assign Player's Weapon renderer in the Inspector.", this);
+            }
         }
 
+        // Update runs every frame. Read input here so quick key presses are not
+        // missed. FixedUpdate below is responsible for actual physics movement.
         private void Update()
         {
             if (game == null)
+            {
                 return;
+            }
+
             movementInput = Vector2.zero;
+
             if (game.Playing)
             {
                 ReadMovement();
@@ -62,42 +109,98 @@ namespace Talos.Prototype
             AnimatePilot();
         }
 
+        // Build a direction from the keys: right/up are positive, left/down are
+        // negative. Clamp it so diagonals do not move faster.
         private void ReadMovement()
         {
             var keyboard = Keyboard.current;
+
             if (keyboard == null)
+            {
                 return;
-            movementInput.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
-            movementInput.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
+            }
+
+            if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
+            {
+                movementInput.x += 1;
+            }
+
+            if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
+            {
+                movementInput.x -= 1;
+            }
+
+            if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
+            {
+                movementInput.y += 1;
+            }
+
+            if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
+            {
+                movementInput.y -= 1;
+            }
+
             // Diagonal movement should be the same speed as moving straight.
             movementInput = Vector2.ClampMagnitude(movementInput, 1);
+
             if (keyboard.leftShiftKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)
+            {
                 TryDash();
+            }
         }
 
+        // Mouse coordinates are screen pixels. Convert them to a world position,
+        // then aim from the player toward that position.
         private void ReadAimAndFire()
         {
             var mouse = Mouse.current;
+
             if (mouse == null)
+            {
                 return;
-            Vector3 mouseWorldPosition = game.View.ScreenToWorldPoint(new Vector3(mouse.position.x.ReadValue(), mouse.position.y.ReadValue(), 10));
+            }
+
+            Vector2 mousePixels = mouse.position.ReadValue();
+            Vector3 screenPosition = new Vector3(mousePixels.x, mousePixels.y, 10);
+            Vector3 mouseWorldPosition = game.View.ScreenToWorldPoint(screenPosition);
             Vector2 directionToMouse = (Vector2)mouseWorldPosition - body.position;
-            if (directionToMouse.sqrMagnitude > .001f)
+
+            if (directionToMouse.sqrMagnitude > 0.001f)
+            {
                 aimDirection = directionToMouse.normalized;
+            }
+
             if (mouse.leftButton.isPressed)
+            {
                 TryShoot(aimDirection, false);
+            }
+
             if (mouse.rightButton.wasPressedThisFrame)
+            {
                 TryShoot(aimDirection, true);
+            }
         }
 
+        // Leave a fading copy of the player sprite behind during a dash.
+        // The time check limits how often a new copy is made.
         private void UpdateDashTrail()
         {
             if (!Dashing || Time.time < nextTrailTime)
+            {
                 return;
-            nextTrailTime = Time.time + .035f;
-            PrototypeEffect.Flash(transform.position, playerRenderer.sprite, game.config.spriteMaterial, new Color(.15f, .8f, 1f, .55f), .2f, 1f);
+            }
+
+            nextTrailTime = Time.time + 0.035f;
+            PrototypeEffect.Flash(transform.position,
+                playerRenderer.sprite,
+                game.config.spriteMaterial,
+                new Color(0.15f, 0.8f, 1f, 0.55f),
+                0.2f,
+                1f);
         }
 
+        // Unity calls FixedUpdate on the physics schedule. Set Rigidbody2D velocity
+        // here rather than moving the Transform directly.
         private void FixedUpdate()
         {
             if (game == null || !game.Playing)
@@ -106,58 +209,121 @@ namespace Talos.Prototype
                 return;
             }
 
-            body.linearVelocity = Dashing ? dashDirection * 17f : movementInput * 5.4f;
+            if (Dashing)
+            {
+                body.linearVelocity = dashDirection * DashSpeed;
+            }
+            else
+            {
+                body.linearVelocity = movementInput * MoveSpeed;
+            }
+
             // Walls handle normal movement. The clamp also catches a fast dash
             // that reaches a corner between physics updates.
             Rect bounds = game.Spawner.spawnArea.Bounds;
-            body.position = new Vector2(Mathf.Clamp(body.position.x, bounds.xMin + .4f, bounds.xMax - .4f), Mathf.Clamp(body.position.y, bounds.yMin + .4f, bounds.yMax - .4f));
+            body.position = new Vector2(Mathf.Clamp(body.position.x, bounds.xMin + 0.4f, bounds.xMax - 0.4f),
+                Mathf.Clamp(body.position.y, bounds.yMin + 0.4f, bounds.yMax - 0.4f));
         }
 
+        // A cooldown stores the time when another dash becomes available.
+        // Dash in the movement direction, or toward the mouse if standing still.
         public bool TryDash()
         {
             if (!game.Playing || Time.time < nextDashTime)
+            {
                 return false;
-            dashDirection = movementInput.sqrMagnitude > .01f ? movementInput.normalized : aimDirection;
-            dashEndTime = Time.time + .18f;
+            }
+
+            if (movementInput.sqrMagnitude > 0.01f)
+            {
+                dashDirection = movementInput.normalized;
+            }
+            else
+            {
+                dashDirection = aimDirection;
+            }
+
+            dashEndTime = Time.time + DashDuration;
             nextDashTime = Time.time + DashCooldown;
             return true;
         }
 
+        // Both guns and the burst use the same bullet. Only the number of bullets,
+        // their spread angles, and the delay between shots change.
         public bool TryShoot(Vector2 direction, bool burst)
         {
-            float availableAt = burst ? nextBurstTime : nextShotTime;
-            if (!game.Playing || Time.time < availableAt)
-                return false;
-            aimDirection = direction.sqrMagnitude > .001f ? direction.normalized : Vector2.right;
-            int pelletCount = 1;
+            float availableAt = nextShotTime;
+
             if (burst)
+            {
+                availableAt = nextBurstTime;
+            }
+
+            if (!game.Playing || Time.time < availableAt)
+            {
+                return false;
+            }
+
+            // Normalize keeps direction separate from speed. Use right as a fallback
+            // if the caller gives us a direction with almost no length.
+            aimDirection = Vector2.right;
+
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                aimDirection = direction.normalized;
+            }
+
+            int pelletCount = 1;
+
+            if (burst)
+            {
                 pelletCount = 5;
+            }
             else if (game.SpreadLoadout)
+            {
                 pelletCount = 3;
+            }
+
             float angleBetweenPellets = burst ? 9f : 10f;
+
             for (int i = 0; i < pelletCount; i++)
             {
                 // Center the spread around the mouse instead of fanning to one side.
-                float angle = (i - (pelletCount - 1) * .5f) * angleBetweenPellets;
+                float angle = (i - (pelletCount - 1) * 0.5f) * angleBetweenPellets;
                 Vector2 shotDirection = Quaternion.Euler(0, 0, angle) * aimDirection;
-                PrototypeProjectile.Spawn(game, body.position + shotDirection * .6f, shotDirection);
+                PrototypeProjectile.Spawn(game, body.position + shotDirection * 0.6f, shotDirection);
             }
 
             if (burst)
+            {
                 nextBurstTime = Time.time + BurstCooldown;
+            }
+            else if (game.SpreadLoadout)
+            {
+                nextShotTime = Time.time + 0.46f;
+            }
             else
-                nextShotTime = Time.time + (game.SpreadLoadout ? .46f : .16f);
-            muzzleFlashEndTime = Time.time + .075f;
+            {
+                nextShotTime = Time.time + 0.16f;
+            }
+
+            muzzleFlashEndTime = Time.time + 0.075f;
             return true;
         }
 
+        // EnemyTarget calls this for a melee hit or enemy laser. Brief invulnerability
+        // prevents several overlapping enemies from removing all health at once.
         private void OnHit(EnemyKind kind, EnemyAgent source, Vector2 point)
         {
             if (!game.Playing || Time.time < invulnerableUntil)
+            {
                 return;
+            }
+
             Health = Mathf.Max(0, Health - 1);
-            hitFlashEndTime = Time.time + .16f;
-            invulnerableUntil = Time.time + .7f; // Avoid losing all health from overlapping hits.
+            hitFlashEndTime = Time.time + 0.16f;
+            invulnerableUntil = Time.time + 0.7f;
+
             if (Health == 0)
             {
                 deathTime = Time.time;
@@ -165,6 +331,8 @@ namespace Talos.Prototype
             }
         }
 
+        // Restore the player for a new round. Use the position placed in the scene,
+        // not a hard-coded world position.
         public void ResetPilot()
         {
             body.position = startingPosition;
@@ -172,61 +340,107 @@ namespace Talos.Prototype
             Health = MaxHealth;
             movementInput = Vector2.zero;
             aimDirection = Vector2.right;
+
+            // Clear ability and damage timers before the new round.
             nextDashTime = 0;
             nextBurstTime = 0;
             dashEndTime = 0;
             hitFlashEndTime = 0;
-            nextShotTime = Time.time + .2f;
+            nextShotTime = Time.time + 0.2f;
             invulnerableUntil = Time.time + 1f;
+
             Target.IsTargetable = true;
         }
 
+        // Clear input and velocity when the round ends so the player stops immediately.
         public void StopMoving()
         {
             movementInput = Vector2.zero;
+
             if (body != null)
+            {
                 body.linearVelocity = Vector2.zero;
+            }
         }
 
+        // Choose the sprite frames for the current action, then update the weapon.
+        // These are sprite-frame animations, not an Animator state machine.
         private void AnimatePilot()
         {
-            bool moving = movementInput.sqrMagnitude > .01f;
+            bool moving = movementInput.sqrMagnitude > 0.01f;
             Sprite[] frames;
+
             if (Health == 0)
+            {
                 frames = game.config.death;
+            }
             else if (Dashing)
+            {
                 frames = game.config.dash;
+            }
             else if (moving)
+            {
                 frames = game.config.run;
+            }
             else
+            {
                 frames = game.config.idle;
+            }
+
             if (frames != null && frames.Length > 0)
             {
                 int frameIndex;
+
                 if (Health == 0)
+                {
+                    // Play death once, then hold its last frame.
                     frameIndex = Mathf.Min(frames.Length - 1, (int)((Time.time - deathTime) * 12));
+                }
                 else
-                    frameIndex = (int)(Time.time * (moving ? 10 : 5)) % frames.Length;
+                {
+                    // The % operator wraps back to frame zero, making these animations loop.
+                    int framesPerSecond = moving ? 10 : 5;
+                    frameIndex = (int)(Time.time * framesPerSecond) % frames.Length;
+                }
+
                 playerRenderer.sprite = frames[frameIndex];
             }
 
             playerRenderer.flipX = aimDirection.x < 0;
-            playerRenderer.color = Time.time < hitFlashEndTime ? new Color(1f, .3f, .3f) : Color.white;
+            playerRenderer.color = Time.time < hitFlashEndTime ? new Color(1f, 0.3f, 0.3f) : Color.white;
+            AnimateWeapon();
+        }
+
+        // Show the selected gun and point it toward the mouse. Flash sprites
+        // briefly replace the normal weapon sprite after a shot.
+        private void AnimateWeapon()
+        {
             bool firing = Time.time < muzzleFlashEndTime;
             weaponRenderer.enabled = Health > 0;
+
             if (game.SpreadLoadout)
+            {
                 weaponRenderer.sprite = firing ? game.config.shotgunFlash : game.config.shotgun;
+            }
             else
+            {
                 weaponRenderer.sprite = firing ? game.config.gunFlash : game.config.gun;
-            weaponRenderer.transform.localPosition = new Vector3(aimDirection.x * .15f, .02f, 0);
-            weaponRenderer.transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg);
+            }
+
+            weaponRenderer.transform.localPosition = new Vector3(aimDirection.x * 0.15f, 0.02f, 0);
+            // Atan2 turns a direction into an angle; Unity's rotation uses degrees.
+            float aimAngle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+            weaponRenderer.transform.rotation = Quaternion.Euler(0, 0, aimAngle);
             weaponRenderer.flipY = aimDirection.x < 0;
         }
 
+        // Stop listening for hits when this player is removed or Play Mode ends.
         private void OnDestroy()
         {
             if (Target != null)
+            {
                 Target.HitRequested -= OnHit;
+            }
         }
     }
 }
