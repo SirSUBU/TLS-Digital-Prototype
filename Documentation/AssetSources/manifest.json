@@ -1,0 +1,680 @@
+[
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_1.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_1.png",
+    "sha256": "3e0c3ae45449699a947193b5c0fe04993d3a9dd58712f3647047fe626da2890f"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_2.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_2.png",
+    "sha256": "6a04d0214b7dfc212e6e27e5ab5edfcc488a6e608de58ab4ce28f1db2c94cfef"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_3.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_3.png",
+    "sha256": "a689dbca2eb93e976a8376b3ec17f17bc8eae399a9ce5a1ee9a61286a081583e"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_4.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_4.png",
+    "sha256": "da65d34b94c50333916b4bbe298595cb30303227f68fd6256916c872fa3a9daa"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_5.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_5.png",
+    "sha256": "b419d2d68f4688282a536efd2d87662d1c3cadca1656abecf9c2447c552289bb"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_6.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_6.png",
+    "sha256": "eeb9ab31c8f8c039e4986808e0b3726f7fd9b7bfd1800d656b9700f9991d3a8c"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_7.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_7.png",
+    "sha256": "db72480b1058691f449a35821161a0cc4f8e67c6622638ca6c33e8637594fec7"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Attack/CommonMeleeB-Attack_8.png",
+    "project_path": "Assets/Enemies/Art/Melee/Attack/CommonMeleeB-Attack_8.png",
+    "sha256": "a86d7dff63a8cbe5a4eec16a3634df69dddde1bac489fdda5b98f654e3b828c4"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_1.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_1.png",
+    "sha256": "3e0c3ae45449699a947193b5c0fe04993d3a9dd58712f3647047fe626da2890f"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_10.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_10.png",
+    "sha256": "e184eb7729d12944738d8d31a698cc8695a6b9024e1633b5c85ccaf583e44a51"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_11.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_11.png",
+    "sha256": "424806430d9bb46b82f4b0eba277b0538266e840097793b19a7e0ee8fd5f0a0b"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_12.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_12.png",
+    "sha256": "37d50c93129cea082abcf6425ca703635786e48abe89c722d1af46d269553bc0"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_2.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_2.png",
+    "sha256": "54dc3040af3de37302107e6b0ba4b7efdc76bb46eef4c60f08159085bd08745b"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_3.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_3.png",
+    "sha256": "f8e86b32adc6780edc1f24707ad47c523ffdad4e66aa68aacf0d54d2d506bfb2"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_4.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_4.png",
+    "sha256": "1513a659dfbaa3a4199eb068a14b5843dbffb221251452e475eaaf82cdd96ece"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_5.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_5.png",
+    "sha256": "9a767910bbf27c574bf191cf4caf2bb13506a01314368b21fb2caa56cc1d12d9"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_6.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_6.png",
+    "sha256": "632735f33aeda5b017e3330d639c7d4c144c59017ca4ec6672d135039e41c3e5"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_7.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_7.png",
+    "sha256": "e31eda3c7c4c55f6591d094e6de89e1c35dce060304930e707485759eda36536"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_8.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_8.png",
+    "sha256": "62ed67cef1a3a10b4de1652379e3c722e6d5c914e251fa435c2ea065d7821d30"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Death/CommonMeleeB-Death_9.png",
+    "project_path": "Assets/Enemies/Art/Melee/Death/CommonMeleeB-Death_9.png",
+    "sha256": "d2a8eabf655e058173da7d91b36d81acebbf4923f2e921e543d8fcc8a55b898e"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Walk/CommonMeleeB-Walk_1.png",
+    "project_path": "Assets/Enemies/Art/Melee/Walk/CommonMeleeB-Walk_1.png",
+    "sha256": "9908f564e4a8572acf99b5e2501de10b8b55669376e6737d4fe2e05442b239ef"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Walk/CommonMeleeB-Walk_2.png",
+    "project_path": "Assets/Enemies/Art/Melee/Walk/CommonMeleeB-Walk_2.png",
+    "sha256": "b49f0de774b3c5e49369a28e37f7974cf88701c64ccfdb6641c8d1cd87ec5664"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Walk/CommonMeleeB-Walk_3.png",
+    "project_path": "Assets/Enemies/Art/Melee/Walk/CommonMeleeB-Walk_3.png",
+    "sha256": "afa7fe4af111e87cd84fe89223a4413c0a3a1a22b508a9b02ac0f9b7bb57113c"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Walk/CommonMeleeB-Walk_4.png",
+    "project_path": "Assets/Enemies/Art/Melee/Walk/CommonMeleeB-Walk_4.png",
+    "sha256": "bb44437ce77ed990a99e54ec090f7cb4d66af3eeca20e3d74df31fc1dae4b255"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Common Melee/Common Melee Walk/CommonMeleeB-Walk_5.png",
+    "project_path": "Assets/Enemies/Art/Melee/Walk/CommonMeleeB-Walk_5.png",
+    "sha256": "20496726cef855e73d3c17137c4fbefb1fde0e4485e6b42905807bc5562c9099"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_1.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_1.png",
+    "sha256": "8e7d0b4bf99ccf58355dbc0f6f2a76a04a38c246644bb7e4108de99bbc154c06"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_10.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_10.png",
+    "sha256": "9e2ae1ffa7d926cf80d707ad9c1ad66c1d831d8c942b26a2570d3abb3a8b81a2"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_11.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_11.png",
+    "sha256": "b07f8c0115b6523ff59a7187d952a2381076d34bfc9c46db28cad41715b6b85b"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_12.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_12.png",
+    "sha256": "47fe69c9b378670a1e34d594fc4f0d39181705f33c40e99b08a982a35c0acbbe"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_13.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_13.png",
+    "sha256": "9cb33ccf58c4fd1185ab1f8ad2cf37736d61acb4b390570d3f1f41b0305a36dc"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_14.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_14.png",
+    "sha256": "9542d518fbbed88603ab22798cb1197b317107e92daba3e820d180b7d11fe22a"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_15.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_15.png",
+    "sha256": "4bb2579d840b7ba89a246800dd6a896d55f426273d06f38e5e7c07f8ad42d489"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_16.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_16.png",
+    "sha256": "9542d518fbbed88603ab22798cb1197b317107e92daba3e820d180b7d11fe22a"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_2.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_2.png",
+    "sha256": "1ab79ecfdc7af02694958ddcbf2b4e09890130a6825110a78470a34c09248717"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_3.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_3.png",
+    "sha256": "b8e7c4884c4d3ba3e1e102ac14572dc6dd0af8d94b0d4a318a58cded16c43d9d"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_4.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_4.png",
+    "sha256": "dcb1df2f79e7af11da3c04fae009fd91218499767d010fe865886bd4090134c9"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_5.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_5.png",
+    "sha256": "fe387c1690cc40df81a4e6e9d3399a37d7f0aff525f29ed52553fd5131c7f546"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_6.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_6.png",
+    "sha256": "24bd449af47c9cdefc0d4e846aa6e09f8e39192a94268d85c8e13415ab179371"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_7.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_7.png",
+    "sha256": "8fc710f8c082bd3710ad311f3d8cc3ad9736c0d67182c41d5902408eb1aa9ae6"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_8.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_8.png",
+    "sha256": "ecbe2f3350eb6a5bf7bfd78e81c471809ddc816c60af8bf8c4c57a3ee5fc1267"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Attack/DronePodB-Attack_9.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Attack/DronePodB-Attack_9.png",
+    "sha256": "bf5a989922efc7c4d51b37817227206c0b398e309c78823219bf3a19778f2958"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_1.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_1.png",
+    "sha256": "c3d5daf7f698d7440af260fc0d875c90c2da2c370e4c31cd90c7d2a56b53ac84"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_10.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_10.png",
+    "sha256": "9be99b9b74a652d9b0fd83385c257eba14c4e02139e77f8689e73d1d61401177"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_11.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_11.png",
+    "sha256": "e312d97381bbf52bd405932230521eda6862c27a70359766cc885302bf32c326"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_12.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_12.png",
+    "sha256": "f00748bb0aaec2b9293a99e878fa2fc23609e0b8e41109fff592654a581e8761"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_13.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_13.png",
+    "sha256": "e367774723ebb251d50c21596bb02e8f70fec69fff64d036240836960d57b92d"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_14.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_14.png",
+    "sha256": "8c0a9b39565d13ba6fcac1c1f2e2d850280830b3644682b67bf7b7faad4a9a61"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_2.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_2.png",
+    "sha256": "9b730a2d86a3e78dce96a5a99e5f0751eca6e092074878f6efebed3b199bd309"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_3.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_3.png",
+    "sha256": "826a056895431441a777e1b838872ed4c6053d7ddb5f9543085843852e68110a"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_4.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_4.png",
+    "sha256": "2ab17efc5c3c2e135c74c271936964cf613bc3012e630250c7b7159c4e667ea3"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_5.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_5.png",
+    "sha256": "2e6698d371df483ffb2a65ca532e065b43fbefde5f2d3c54fe6941aa75827e38"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_6.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_6.png",
+    "sha256": "3ad34f8e360e958792c156dda5c0eeca1f6b021aea1c76602787c33b7276b7d5"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_7.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_7.png",
+    "sha256": "42c6c09eec2949113cb3e6668ac50d3416cb1fef2ec19aba235e1c5b14bfabd3"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_8.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_8.png",
+    "sha256": "b5b8380017a83b509a0d027c41f84c43ae386dd9d5586ecd87f4299e15ab8d9e"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Death/DronePodB-Death_9.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Death/DronePodB-Death_9.png",
+    "sha256": "21261964e3cec7d3b51a45c07f2058e9ea0ac91aa856b67a1bc8177a3737fb84"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_1.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_1.png",
+    "sha256": "6a72f0f79a0b1c9fac709fed01786b053921293cc0e2887c0a181ff1397acec9"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_2.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_2.png",
+    "sha256": "c2a88887fc4911f75ac0fc88facf3b24af73b77ce652a15fabf9b0554837fd0c"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_3.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_3.png",
+    "sha256": "d6ab02d4d5a2c99a5beeaf083a0f8df75d3c06780b082b6d73c6f698a96c6cd3"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_4.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_4.png",
+    "sha256": "67121ee000d2bb43ae594116f678331f7db85f5d803eda70647a872c1bd72d0c"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_5.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_5.png",
+    "sha256": "5fbdcc984a9d9487cda8cf7d0f13e6ca0241b684a3c48abe42af8e7e1a9614ce"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_6.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_6.png",
+    "sha256": "2d3de718cf67b1f8f7581cf1d6f7cb9ec7373bee5a607fb20f6ad2d9f48018d2"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_7.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_7.png",
+    "sha256": "d6ab02d4d5a2c99a5beeaf083a0f8df75d3c06780b082b6d73c6f698a96c6cd3"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Drone Pod/Drone Pod Movement/DronePodB-Move_8.png",
+    "project_path": "Assets/Enemies/Art/Ranged/Movement/DronePodB-Move_8.png",
+    "sha256": "67121ee000d2bb43ae594116f678331f7db85f5d803eda70647a872c1bd72d0c"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Livery 2/Bullets/Hen Laser-Bullet.png",
+    "project_path": "Assets/Enemies/Art/Projectiles/Hen Laser-Bullet.png",
+    "sha256": "4b71631a597ccf0885af304db127b95853f44fbb6d4240dbda02dc994de37225"
+  },
+  {
+    "archive": "Pixel Art SciFi Toolkit _Vol.04.zip",
+    "source": "Pixel Art SciFi Toolkit _Vol.04/Congratz.txt",
+    "project_path": "Documentation/AssetSources/EnemyPack-Congratz.txt",
+    "sha256": "e3b6342fae613b5c3e43e065eb62e8675de83b554c19d9e677947984dcb234c5"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_01.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_01.png",
+    "sha256": "5bc6fef8079059af61919231c0b912b1ab192cdcba2c514097ad85944cefa518"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_02.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_02.png",
+    "sha256": "7d8fb20c56bbdf77cced70e575eaa555cfac7cb7b9ff2799b7e1ac986efbc155"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_03.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_03.png",
+    "sha256": "9d1fb0cee382b4e2e4f23c24ad6ef86646e565d14fe983139be197d3b26a494a"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_04.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_04.png",
+    "sha256": "b8bb280572d4b429c7ba8aabd9f5ac5f1f234b1685abbfdeeda19a5836907e7e"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_05.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_05.png",
+    "sha256": "f83a449fabc24ddbc6cbcab03df3d13c17dcc2dc1cf8597dd90ce5cc65901cc1"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_06.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_06.png",
+    "sha256": "b828e4e21e560e214c8c8c0e937047ba1d4eda9c5b4936ce0ad8d0684f39c881"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_07.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_07.png",
+    "sha256": "629cbe8dc84dde0c3841ab4503dbe37bb64df3d3a7b6b6e7ab56af3e6c69c2a4"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_08.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_08.png",
+    "sha256": "b828e4e21e560e214c8c8c0e937047ba1d4eda9c5b4936ce0ad8d0684f39c881"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_09.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_09.png",
+    "sha256": "f83a449fabc24ddbc6cbcab03df3d13c17dcc2dc1cf8597dd90ce5cc65901cc1"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Dash/Hero2-Dash_10.png",
+    "project_path": "Assets/Prototype/Art/Player/Dash/Hero2-Dash_10.png",
+    "sha256": "b828e4e21e560e214c8c8c0e937047ba1d4eda9c5b4936ce0ad8d0684f39c881"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_01.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_01.png",
+    "sha256": "8fe82ca4d514d0bc5d4f1da7ba3fc31d59cff2784a93fcf214a6b23330813556"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_02.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_02.png",
+    "sha256": "4a2652f057c9468da9c9faf79b686db11fb7ae1e80e7a65bee84c03a7dfbf801"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_03.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_03.png",
+    "sha256": "80d536759197a4b955c73dc51562effcaa4f7eacd3d76761f027165b8a8d684e"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_04.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_04.png",
+    "sha256": "cf5022860a88a6c681550f0f6c92f622e91e36bb0579b771ac783d492850d17c"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_05.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_05.png",
+    "sha256": "11bc66df0e6cf8cf57f961e49c8c55405e2bd1f5d53ec57124f26a1592f8a57b"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_06.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_06.png",
+    "sha256": "03fa80c6810abde02218f5c296bb0f031d548c2a3520db1ca8df527fd2b53a95"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_07.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_07.png",
+    "sha256": "faed33baf7e48bcdfe49227bdb3e7a17ff39f8caf9dd4f96cc4c51b38a177a01"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_08.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_08.png",
+    "sha256": "714b4088d72f460265fdda2322e5130193e3deef09e2b670fefb3e89f6d02f76"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_09.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_09.png",
+    "sha256": "36bed4a7be0bbd3bedd74c3582998d7681cfb5ba9b2997bc4c6bce67fc1831de"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_10.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_10.png",
+    "sha256": "b4d9288c69ccc9dc5d65907319e6f889e319534705a9eb9d1994081db8478b27"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_11.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_11.png",
+    "sha256": "014647b438b4de0c0b028ecc8eecb5dfd537ffb8c70d837e20267e71c036a67a"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Death/Hero2-Death_12.png",
+    "project_path": "Assets/Prototype/Art/Player/Death/Hero2-Death_12.png",
+    "sha256": "3fe0152c5d54deccf3a41830dc3aa0ca44fd8a3a74e8975faf66a0abf88ce678"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Idle/Hero2-Idle_01.png",
+    "project_path": "Assets/Prototype/Art/Player/Idle/Hero2-Idle_01.png",
+    "sha256": "8fe82ca4d514d0bc5d4f1da7ba3fc31d59cff2784a93fcf214a6b23330813556"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Idle/Hero2-Idle_02.png",
+    "project_path": "Assets/Prototype/Art/Player/Idle/Hero2-Idle_02.png",
+    "sha256": "9cc0009c6d4234ac45735119de4820acfb659c59d03c04e417f856c4879e77cd"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Idle/Hero2-Idle_03.png",
+    "project_path": "Assets/Prototype/Art/Player/Idle/Hero2-Idle_03.png",
+    "sha256": "d85c86ca16ed24ed2fdfd093d3ce2102094329555a432160a279b3814719d204"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Idle/Hero2-Idle_04.png",
+    "project_path": "Assets/Prototype/Art/Player/Idle/Hero2-Idle_04.png",
+    "sha256": "9cc0009c6d4234ac45735119de4820acfb659c59d03c04e417f856c4879e77cd"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Run/Hero2-Run_01.png",
+    "project_path": "Assets/Prototype/Art/Player/Run/Hero2-Run_01.png",
+    "sha256": "4953c372e3b104feeab6502dd21679d6c2712988965b98e510443ac71eef7143"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Run/Hero2-Run_02.png",
+    "project_path": "Assets/Prototype/Art/Player/Run/Hero2-Run_02.png",
+    "sha256": "404196a0757b03604035b6bd017cc6817b70cba52f95c71e8487bea368509ca2"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Run/Hero2-Run_03.png",
+    "project_path": "Assets/Prototype/Art/Player/Run/Hero2-Run_03.png",
+    "sha256": "1afa98c143ef5161a4e47fa0d1172518f6cdfa15576a2ee08418a8fd9db7fc74"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Run/Hero2-Run_04.png",
+    "project_path": "Assets/Prototype/Art/Player/Run/Hero2-Run_04.png",
+    "sha256": "f350387faf616529987d8fdcafc63038abc5216340b659c3d564ad6912555aac"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Hero 2/Run/Hero2-Run_05.png",
+    "project_path": "Assets/Prototype/Art/Player/Run/Hero2-Run_05.png",
+    "sha256": "707b12ffc9e41429a26e8591c8aa247d892216c1dbf4a7c6176c8869e808fd42"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Weapons/Bullets/Bullet-MachineGun.png",
+    "project_path": "Assets/Prototype/Art/Weapons/Bullet-MachineGun.png",
+    "sha256": "2bf3a8b6d874f4c35fa8040f93ad2847d07260836264b4ea03e5526cabaa8310"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Weapons/Machine Gun/MachineGun_1.png",
+    "project_path": "Assets/Prototype/Art/Weapons/MachineGun_1.png",
+    "sha256": "888c20ba82bd0f4550bf3bf698c21c087bfd7b3768a5ae9e7e08c7427bc3ce14"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Weapons/Machine Gun/MachineGun_2.png",
+    "project_path": "Assets/Prototype/Art/Weapons/MachineGun_2.png",
+    "sha256": "6bec58d25f0068cfd06ad0befddabdc04292feb750da27e85d644d491411128c"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Congratz.txt",
+    "project_path": "Documentation/AssetSources/HeroPack-Congratz.txt",
+    "sha256": "7114e5d38533f0a0934b1d33e556fb01dbe23c13a88c38e8dfdbde948c12cf59"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/PixelDroid-Regular.otf",
+    "project_path": "Assets/Prototype/UI/PixelDroid-Regular.otf",
+    "sha256": "cde4b616877c78efe6f1989599259e9690d4ac6c2b00399fdc325f406e432b0c"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Buttons/Buttons/Rectangle Button_1.png",
+    "project_path": "Assets/Prototype/UI/Rectangle Button_1.png",
+    "sha256": "b37f7cd9f4ef264d656cb3987248c274e26650f5d6dcb9765fd168a5624e824d"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Buttons/Buttons/Rectangle Button_2.png",
+    "project_path": "Assets/Prototype/UI/Rectangle Button_2.png",
+    "sha256": "fd030bcc517861a4b1f178316ba0185c13da7522c976a5f82aba19c6019dee09"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Cursors/Cursor A.png",
+    "project_path": "Assets/Prototype/UI/Cursor A.png",
+    "sha256": "aa39e176fad4a821d74a75d1f9d21796dbb0dd68916be718222e20f33fb8442d"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Hud/Player Hud/Hud_Lifebar A_1.png",
+    "project_path": "Assets/Prototype/UI/Hud_Lifebar A_1.png",
+    "sha256": "f51fdcfbf71401e5e156b8728306e9bced19a8b5b282f01de35eee7e16c4061f"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Hud/Player Hud/Hud_Lifebar A_2.png",
+    "project_path": "Assets/Prototype/UI/Hud_Lifebar A_2.png",
+    "sha256": "7df0f0fe80184e2fa053a500fe9c6663cdcdb53e8638a7e905c9f96d2acf46d2"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Hud/Player Hud/Hud_Rectangle_1.png",
+    "project_path": "Assets/Prototype/UI/Hud_Rectangle_1.png",
+    "sha256": "a32acd10e1c4d62d3f1daac28ed928b9280538a85271c3b49f7a1f5c4e67211b"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Hud/Player Hud/Hud_Square_1.png",
+    "project_path": "Assets/Prototype/UI/Hud_Square_1.png",
+    "sha256": "80e3210609471c178f7a3e728569d680533cf355fa20b911ccaedb65fb683a62"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Panels/DarkPanel.png",
+    "project_path": "Assets/Prototype/UI/DarkPanel.png",
+    "sha256": "efc95e806d7e0eeab7844cd194faa3ad476924069ed8b0019bbdad12b6caeceb"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/Congrats.txt",
+    "project_path": "Documentation/AssetSources/UIPack-Congrats.txt",
+    "sha256": "4d80fa69091c07d6846eb6c2356f1e72ad944ac3a17273d0eccb93d767d96cde"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Weapons/Shotgun/Shotgun_01.png",
+    "project_path": "Assets/Prototype/Art/Weapons/Shotgun_01.png",
+    "sha256": "921b75d7a43f5f739b54ab5b29ebeb56a32a768ac41488a74a427ca38883cc29"
+  },
+  {
+    "archive": "Pixel-Art SciFi Toolkit-Vol_05.zip",
+    "source": "Pixel-Art SciFi Toolkit-Vol_05/Weapons/Shotgun/Shotgun_02.png",
+    "project_path": "Assets/Prototype/Art/Weapons/Shotgun_02.png",
+    "sha256": "9469fb062fe89294b4dabadcf1436ea189e75c5d41dd2434165c5facaab45668"
+  },
+  {
+    "archive": "Sci-Fi Pixel Art UI.zip",
+    "source": "Sci-Fi Pixel Art UI/UI_Blue/Hud/Player Hud/Hud_Square_2.png",
+    "project_path": "Assets/Prototype/UI/Hud_Square_2.png",
+    "sha256": "60eff7a71cc4cce23d6a09c899b81fe8540428c582421225f9c85181bd283677"
+  }
+]

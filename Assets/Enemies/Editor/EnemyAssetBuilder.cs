@@ -28,11 +28,15 @@ public static class EnemyAssetBuilder
 
         if (!Directory.Exists(ArtRoot))
         {
-            Debug.LogError("Enemy artwork folder not found.");
+            Debug.LogError("Missing Assets/Enemies/Art. Pull the complete current main branch, including PNG and .meta files. See README.md; the playable Prototype scene is already included and does not require this builder.");
             return;
         }
 
         AssetDatabase.Refresh();
+
+        // Fresh checkouts do not have generated animation directories yet.
+        EnsureFolder(AnimationRoot + "/Melee");
+        EnsureFolder(AnimationRoot + "/Ranged");
 
         ConfigureSprites();
 
@@ -101,6 +105,14 @@ public static class EnemyAssetBuilder
         Debug.Log(
             "[Talos] Enemy sprite and animation setup complete."
         );
+    }
+
+    private static void EnsureFolder(string path)
+    {
+        if (AssetDatabase.IsValidFolder(path)) return;
+        string parent = Path.GetDirectoryName(path).Replace('\\', '/');
+        EnsureFolder(parent);
+        AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
     }
 
     private static void ConfigureSprites()

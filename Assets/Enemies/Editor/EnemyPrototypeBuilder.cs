@@ -31,10 +31,11 @@ public static class EnemyPrototypeBuilder
         {
             AssetDatabase.Refresh();
             ValidateArtwork();
+            EnemyAssetBuilder.BuildEnemyAnimations();
             ValidateAnimations();
             bool exists = File.Exists(TestScene) || File.Exists(Prefabs + "/MeleeEnemy.prefab") || File.Exists(Prefabs + "/RangedEnemy.prefab") || File.Exists(Prefabs + "/EnemyLaser.prefab");
-            if (exists && !EditorUtility.DisplayDialog("Rebuild enemy prototype?", "This rewrites the generated enemy prefabs and test scene, including their Inspector values. Your existing artwork, clips, controllers and other scenes will not be modified.", "Rebuild", "Cancel")) return;
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (exists && !Application.isBatchMode && !EditorUtility.DisplayDialog("Rebuild enemy prototype?", "This rewrites the generated enemy prefabs and test scene, including their Inspector values. Your existing artwork, clips, controllers and other scenes will not be modified.", "Rebuild", "Cancel")) return;
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             EnsureFolder(Prefabs);
             EnsureFolder(Test);
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

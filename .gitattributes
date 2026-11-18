@@ -169,3 +169,8 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# The prototype's small sprites/fonts are committed directly. A normal clone
+# must contain usable artwork, including on machines without Git LFS.
+Assets/**/*.png        -filter -diff -merge -text
+Assets/**/*.otf        -filter -diff -merge -text

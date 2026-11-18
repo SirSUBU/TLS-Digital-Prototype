@@ -111,4 +111,4 @@ MonoBehaviour:
   spriteAngleOffset: 0
   blockingLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
