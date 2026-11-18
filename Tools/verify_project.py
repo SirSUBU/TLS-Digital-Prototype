@@ -24,6 +24,8 @@ for folder in ('Assets/Prototype', 'Assets/Enemies'):
 for relative in (
     'Assets/Prototype/Scenes/Prototype.unity',
     'Assets/Prototype/Data/PrototypeConfig.asset',
+    'Assets/Prototype/Data/ArenaGrid.asset',
+    'Assets/Prototype/Prefabs/Player.prefab',
     'Assets/Enemies/Prefabs/MeleeEnemy.prefab',
     'Assets/Enemies/Prefabs/RangedEnemy.prefab',
     'Assets/Enemies/Prefabs/EnemyLaser.prefab',

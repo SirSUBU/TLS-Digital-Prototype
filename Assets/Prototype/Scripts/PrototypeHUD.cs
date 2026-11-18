@@ -8,45 +8,34 @@ namespace Talos.Prototype
     {
         public PrototypeGame game;
         private GUIStyle label, centered, small, panel;
-
         private void CreateStyles()
         {
-            if (label != null) return;
+            if (label != null)
+                return;
             label = new GUIStyle(GUI.skin.label)
-            {
-                font = game.config.font,
-                fontSize = 20,
-                normal = { textColor = Color.white }
-            };
-            centered = new GUIStyle(label) { alignment = TextAnchor.MiddleCenter };
-            small = new GUIStyle(label) { fontSize = 16 };
-            panel = new GUIStyle
-            {
-                normal = { background = game.config.panel },
-                border = new RectOffset(4, 4, 4, 4)
-            };
+            {font = game.config.font, fontSize = 20, normal = {textColor = Color.white}};
+            centered = new GUIStyle(label)
+            {alignment = TextAnchor.MiddleCenter};
+            small = new GUIStyle(label)
+            {fontSize = 16};
+            panel = new GUIStyle{normal = {background = game.config.panel}, border = new RectOffset(4, 4, 4, 4)};
         }
 
         private void OnGUI()
         {
-            if (game == null || game.Player == null) return;
+            if (game == null || game.Player == null)
+                return;
             CreateStyles();
             float scale = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
             Matrix4x4 previous = GUI.matrix;
-            GUI.matrix = Matrix4x4.TRS(
-                new Vector3((Screen.width - 1280 * scale) / 2, (Screen.height - 720 * scale) / 2),
-                Quaternion.identity, Vector3.one * scale);
-
+            GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - 1280 * scale) / 2, (Screen.height - 720 * scale) / 2), Quaternion.identity, Vector3.one * scale);
             DrawHealth();
             int seconds = Mathf.CeilToInt(game.Remaining);
             GUI.Label(new Rect(1160, 18, 110, 30), $"{seconds / 60:00}:{seconds % 60:00}", centered);
             DrawGunSlot(new Rect(552, 590, 84, 84), 1, game.config.gun, !game.SpreadLoadout);
             DrawGunSlot(new Rect(644, 590, 84, 84), 2, game.config.shotgun, game.SpreadLoadout);
-            GUI.Label(new Rect(18, 681, 980, 25),
-                "WASD move   Mouse aim   Left click fire   1/2 switch gun   Shift dash   Right click burst", small);
-            GUI.Label(new Rect(950, 681, 320, 25),
-                $"Dash {Cooldown(game.Player.DashRemaining)}  Burst {Cooldown(game.Player.BurstRemaining)}", small);
-
+            GUI.Label(new Rect(18, 681, 980, 25), "WASD move   Mouse aim   Left click fire   1/2 switch gun   Shift dash   Right click burst", small);
+            GUI.Label(new Rect(950, 681, 320, 25), $"Dash {Cooldown(game.Player.DashRemaining)}  Burst {Cooldown(game.Player.BurstRemaining)}", small);
             switch (game.State)
             {
                 case RoundState.Ready:
@@ -62,6 +51,7 @@ namespace Talos.Prototype
                     Popup("You died. Press R to retry");
                     break;
             }
+
             GUI.matrix = previous;
         }
 
