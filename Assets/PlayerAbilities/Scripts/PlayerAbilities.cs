@@ -272,6 +272,23 @@ namespace Talos.Abilities
             return true;
         }
 
+        // Dragging one ability onto another swaps them. Dragging onto an empty
+        // slot moves it. Keep both slot timers and each ability's own timer.
+        public bool TrySwapSlots(int first, int second)
+        {
+            if (!initialized || !equipmentChangesAllowed || !IsValidSlot(first) ||
+                !IsValidSlot(second) || first == second || equipped[first] == null)
+            {
+                return false;
+            }
+
+            AbilityDefinition movedAbility = equipped[first];
+            equipped[first] = equipped[second];
+            equipped[second] = movedAbility;
+            LoadoutChanged?.Invoke();
+            return true;
+        }
+
         public float GetCooldownRemaining(int slotIndex)
         {
             if (!initialized || !IsValidSlot(slotIndex))

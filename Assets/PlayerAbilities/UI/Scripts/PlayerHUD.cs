@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Talos.Prototype;
 using TMPro;
 using UnityEngine;
@@ -27,6 +28,9 @@ namespace Talos.Abilities
         public HudActionSlot dash;
         public HudActionSlot burst;
         public HudActionSlot[] abilitySlots;
+        [Tooltip("Cards in this group follow the player's configured slot list.")]
+        public RectTransform abilityBar;
+        public HudActionSlot abilitySlotPrefab;
         public Sprite dashIcon;
         public Sprite burstIcon;
 
@@ -40,9 +44,68 @@ namespace Talos.Abilities
 
         private void Start()
         {
+            SyncAbilitySlots();
+
             if (wallet != null)
             {
                 wallet.ScrapEarned += OnScrapEarned;
+            }
+        }
+
+        public bool CanMoveAbilities
+        {
+            get
+            {
+                return game != null && game.State == RoundState.Paused &&
+                    abilities != null && abilities.EquipmentChangesAllowed;
+            }
+        }
+
+        // The default cards are saved in the scene. If a teammate adds another
+        // configured slot, use the same card prefab instead of requiring new HUD code.
+        public void SyncAbilitySlots()
+        {
+            if (abilities == null || abilityBar == null || abilitySlotPrefab == null)
+            {
+                return;
+            }
+
+            List<HudActionSlot> cards = new List<HudActionSlot>(
+                abilityBar.GetComponentsInChildren<HudActionSlot>(true));
+
+            while (cards.Count < abilities.SlotCount)
+            {
+                cards.Add(Instantiate(abilitySlotPrefab, abilityBar));
+            }
+
+            abilitySlots = new HudActionSlot[abilities.SlotCount];
+
+            for (int index = 0; index < cards.Count; index++)
+            {
+                cards[index].gameObject.SetActive(index < abilities.SlotCount);
+
+                if (index >= abilities.SlotCount)
+                {
+                    continue;
+                }
+
+                abilitySlots[index] = cards[index];
+                string key = abilities.slots[index] == null ? "" : abilities.slots[index].key.ToString();
+                cards[index].name = "Ability Slot " + (index + 1) + " - " + key;
+                cards[index].keyLabel.text = key;
+                AbilitySlotDrag drag = cards[index].GetComponent<AbilitySlotDrag>();
+                drag.hud = this;
+                drag.slotIndex = index;
+                cards[index].frame.raycastTarget = true;
+
+                // Show the starting loadout in the Editor too, before pressing Play.
+                if (!Application.isPlaying)
+                {
+                    AbilityDefinition ability = abilities.slots[index]?.startingAbility;
+                    string title = ability == null ? "OPEN SLOT" : ability.displayName.ToUpperInvariant();
+                    cards[index].ShowAction(ability == null ? null : ability.icon,
+                        title, key, 0f, 1f, ability != null);
+                }
             }
         }
 
@@ -54,6 +117,12 @@ namespace Talos.Abilities
             }
 
             UpdateStatus();
+
+            if (abilitySlots.Length != abilities.SlotCount)
+            {
+                SyncAbilitySlots();
+            }
+
             UpdateActions();
             UpdatePrompt();
         }
@@ -81,7 +150,7 @@ namespace Talos.Abilities
             scrapGainLabel.text = Time.unscaledTime < scrapNoticeUntil ? "+" + recentScrap : "";
         }
 
-        private void UpdateActions()
+        public void UpdateActions()
         {
             primaryGun.ShowWeapon(game.config.gun, "RIFLE", "1", !game.SpreadLoadout);
             spreadGun.ShowWeapon(game.config.shotgun, "SHOTGUN", "2", game.SpreadLoadout);
@@ -91,7 +160,7 @@ namespace Talos.Abilities
             for (int index = 0; index < abilitySlots.Length; index++)
             {
                 AbilityDefinition ability = abilities.GetEquipped(index);
-                string key = abilities.slots[index].key.ToString();
+                string key = abilities.slots[index] == null ? "" : abilities.slots[index].key.ToString();
 
                 if (ability == null)
                 {
@@ -117,7 +186,7 @@ namespace Talos.Abilities
                     break;
                 case RoundState.Paused:
                     promptTitle.text = "PAUSED";
-                    promptDetail.text = "Esc to resume";
+                    promptDetail.text = "Drag abilities to swap slots. Esc to resume.";
                     break;
                 case RoundState.Victory:
                     promptTitle.text = "YOU SURVIVED";

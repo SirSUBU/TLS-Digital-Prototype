@@ -15,6 +15,7 @@ namespace Talos.Abilities
         public TMP_Text cooldownLabel;
         public Sprite normalFrame;
         public Sprite selectedFrame;
+        [HideInInspector] public bool isDropTarget;
 
         public void ShowWeapon(Sprite artwork, string title, string key, bool selected)
         {
@@ -29,7 +30,7 @@ namespace Talos.Abilities
             icon.enabled = artwork != null;
             keyLabel.text = key;
             nameLabel.text = title;
-            frame.sprite = normalFrame;
+            frame.sprite = isDropTarget ? selectedFrame : normalFrame;
 
             // A dark cover shrinks as the cooldown ends. The number is seconds
             // remaining, so readiness is readable without relying on color alone.

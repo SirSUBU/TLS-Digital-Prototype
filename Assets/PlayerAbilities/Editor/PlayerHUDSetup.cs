@@ -84,15 +84,15 @@ public static class PlayerHUDSetup
         hud.burstIcon = LoadSprite(Root + "/Art/Burst.png");
         hud.dash = CreateSlot("Dash - Shift", actionBar, positions[2], hud.dashIcon, "DASH", "SHIFT");
         hud.burst = CreateSlot("Burst - Right Mouse", actionBar, positions[3], hud.burstIcon, "BURST", "RMB");
-        hud.abilitySlots = new HudActionSlot[3];
+        hud.abilitySlots = new HudActionSlot[abilities.SlotCount];
 
-        for (int index = 0; index < 3; index++)
+        for (int index = 0; index < abilities.SlotCount; index++)
         {
             AbilityDefinition ability = abilities.slots[index].startingAbility;
             string title = ability == null ? "OPEN SLOT" : ability.displayName.ToUpperInvariant();
             Sprite icon = ability == null ? null : ability.icon;
             hud.abilitySlots[index] = CreateSlot("Ability - " + abilities.slots[index].key, actionBar,
-                positions[index + 4], icon, title, abilities.slots[index].key.ToString());
+                408f + index * 86f, icon, title, abilities.slots[index].key.ToString());
         }
 
         RectTransform prompt = Rect("Round Prompt", root.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(420f, 88f));
@@ -126,6 +126,7 @@ public static class PlayerHUDSetup
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
+        AbilityDragSetup.Configure();
         Selection.activeGameObject = root;
     }
 

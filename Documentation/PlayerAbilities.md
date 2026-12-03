@@ -4,10 +4,13 @@ Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity`, or use **Talos > Abi
 
 Press Play, then any key. Aim with the mouse. **Q** fires Plasma Bolt; **E** fires Heavy Missile. **F** is intentionally empty. Guns, movement, dash and right-click burst keep their existing controls.
 
+Press **Esc** to pause, then drag an ability onto another ability slot to swap them, or onto an empty slot to move it. Cooldowns stay in place; guns and dash do not move. Retry restores the starting loadout.
+
 ## Where to edit
 
 - **Player - Guns and Abilities** in the Hierarchy: movement, health, physics and the `PlayerAbilities` component. Its children are **Weapon** and **Ability Muzzle**.
 - **Player HUD**: a saved Canvas with Health, Round Timer, Scrap and Kills, and Action Bar groups. Its reusable prefab is `Assets/PlayerAbilities/UI/PlayerHUD.prefab`.
+- **Action Bar > Abilities**: editable cards with `AbilitySlotDrag`. Add/change keys in the player's **Input Slots** before Play, then use **Talos > Abilities > Sync HUD Slots** to update the saved preview. Cards use `UI/AbilitySlot.prefab`; layout groups handle spacing.
 - `Assets/PlayerAbilities/Prefabs/PlayerWithAbilities.prefab`: a variant of the original Player prefab. When placing it in another scene, assign its **Game** field to that scene's Game Manager and update the manager/spawner player references.
 - `Assets/PlayerAbilities/Prefabs/Projectiles`: the three projectile prefabs, with editable animation frames and hit radius.
 - `Assets/PlayerAbilities/Data`: damage, speed, lifetime, spread, piercing and cooldown for each ability. The blank template is for another teammate's future projectile ability.
@@ -19,12 +22,12 @@ Plasma pierces three enemies. Scatter fires five short-range shots. Heavy Missil
 
 The scene starts with Plasma and Missile unlocked so they can be tried immediately. Scatter is in **Catalog** but starts locked. The team can change **Starting Unlocked** and each slot's **Starting Ability** before Play.
 
-The shop owns money, prices and unlock timing. It reads `catalog` and uses these methods:
+The shop owns prices, purchase validation and unlock timing; `PlayerWallet` holds the money. The shop reads `catalog` and uses these methods:
 
 - `IsUnlocked(ability)` checks ownership; `Unlock(ability)` grants it after an approved purchase.
 - `SetEquipmentChangesAllowed(true)` allows equipping while the shop is open.
 - `CanEquip(slot, ability)` / `TryEquip(slot, ability)` validate and equip owned items. Slot indexes are 0 = Q, 1 = E, 2 = F.
-- `TryUnequip(slot)` leaves an empty slot. Swapping or moving an ability keeps its cooldown.
+- `TryUnequip(slot)` leaves an empty slot. `TrySwapSlots(from, to)` moves or swaps owned abilities without clearing cooldowns.
 - `SetGameplayInputEnabled(false)` stops extra ability input while shopping. The shop must also pause/block the existing gun and movement controls through the run controller.
 - On closing, restore input and set equipment changes to false. `LoadoutChanged` tells other UI to refresh.
 
