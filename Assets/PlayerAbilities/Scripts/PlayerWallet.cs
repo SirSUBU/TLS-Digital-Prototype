@@ -13,8 +13,10 @@ namespace Talos.Abilities
         public PrototypeGame game;
 
         [Header("Starting values - change these in the Inspector")]
-        [Min(0)] public int startingScrap;
-        [Min(0)] public int scrapPerKill = 10;
+        [Min(0)]
+        public int startingScrap;
+        [Min(0)]
+        public int scrapPerKill = 10;
 
         public int Balance { get; private set; }
         public event Action<int> BalanceChanged;

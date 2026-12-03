@@ -13,10 +13,12 @@ namespace Talos.Abilities
     {
         [Header("Animation")]
         public Sprite[] frames;
-        [Min(1f)] public float framesPerSecond = 15f;
+        [Min(1f)]
+        public float framesPerSecond = 15f;
 
         [Header("Collision")]
-        [Min(0.01f)] public float hitRadius = 0.15f;
+        [Min(0.01f)]
+        public float hitRadius = 0.15f;
         [Tooltip("Layer 8 is the prototype arena wall layer.")]
         public LayerMask wallLayers = 1 << 8;
 

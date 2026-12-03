@@ -15,7 +15,8 @@ namespace Talos.Abilities
         public TMP_Text cooldownLabel;
         public Sprite normalFrame;
         public Sprite selectedFrame;
-        [HideInInspector] public bool isDropTarget;
+        [HideInInspector]
+        public bool isDropTarget;
 
         public void ShowWeapon(Sprite artwork, string title, string key, bool selected)
         {
