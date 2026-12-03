@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29393dd3856840558ffd21d7b5d96210, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemySpawner
+  waveSchedule: {fileID: 11400000, guid: 8a892790c39e8bf4cbf8ad5c04c02138, type: 2}
   meleePrefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
   rangedPrefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
   flamerPrefab: {fileID: 2809979788154042195, guid: e97b1a60f116458f8f7a0fde76676f11, type: 3}
@@ -267,7 +268,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -557,7 +558,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1799,8 +1800,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 408, y: -4}
-  m_SizeDelta: {x: 80, y: 104}
+  m_AnchoredPosition: {x: 304, y: 0}
+  m_SizeDelta: {x: 80, y: 110}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &878067916
 MonoBehaviour:
@@ -2427,7 +2428,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2805,7 +2806,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 618542601051572240, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 632
+      value: 720
       objectReference: {fileID: 0}
     - target: {fileID: 618542601051572240, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_SizeDelta.y
@@ -2829,7 +2830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 653131070221741417, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 256
+      value: 344
       objectReference: {fileID: 0}
     - target: {fileID: 653131070221741417, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_SizeDelta.y
@@ -2837,7 +2838,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 653131070221741417, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 504
+      value: 548
       objectReference: {fileID: 0}
     - target: {fileID: 653131070221741417, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
