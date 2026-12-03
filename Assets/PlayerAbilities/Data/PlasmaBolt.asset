@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71c430ac4c00a34b9ff44e83547a7b3, type: 3}
+  m_Name: PlasmaBolt
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.AbilityDefinition
+  abilityId: plasma-bolt
+  displayName: Plasma Bolt
+  description: A fast bolt that pierces up to three enemies.
+  icon: {fileID: 21300000, guid: 2135e62accbefad43b58dd198057d1ee, type: 3}
+  projectilePrefab: {fileID: 8577790047727925603, guid: 32d9b64ea3964084cabfcc7d5d7eef59, type: 3}
+  damage: 2
+  projectileSpeed: 23
+  projectileLifetime: 1.4
+  cooldown: 2.5
+  projectileCount: 1
+  angleBetweenProjectiles: 0
+  enemiesPerProjectile: 3
