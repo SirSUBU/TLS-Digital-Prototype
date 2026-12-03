@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Talos.Enemies;
+using Talos.Weapons;
 
 namespace Talos.Prototype
 {
@@ -18,6 +19,9 @@ namespace Talos.Prototype
         [Tooltip("The Weapon child on the Player prefab.")]
         public SpriteRenderer weaponRenderer;
 
+        [Tooltip("Optional: configurable guns and bursts for the PlayerAbilities scene.")]
+        public PlayerWeapons weapons;
+
         // Other scripts can read Health, but only this script can change it.
         public int Health { get; private set; } = MaxHealth;
         public EnemyTarget Target { get; private set; }
@@ -34,6 +38,11 @@ namespace Talos.Prototype
         {
             get
             {
+                if (weapons != null)
+                {
+                    return weapons.BurstRemaining;
+                }
+
                 return Mathf.Max(0, nextBurstTime - Time.time);
             }
         }
@@ -153,6 +162,11 @@ namespace Talos.Prototype
         // then aim from the player toward that position.
         private void ReadAimAndFire()
         {
+            if (weapons != null)
+            {
+                weapons.ReadSelectionInput();
+            }
+
             var mouse = Mouse.current;
 
             if (mouse == null)
@@ -248,10 +262,23 @@ namespace Talos.Prototype
             return true;
         }
 
-        // Both guns and the burst use the same bullet. Only the number of bullets,
-        // their spread angles, and the delay between shots change.
+        // The ability scene uses PlayerWeapons. The original prototype scene
+        // keeps its original firing behavior until the team chooses to migrate it.
         public bool TryShoot(Vector2 direction, bool burst)
         {
+            if (weapons != null)
+            {
+                bool fired = weapons.TryFire(direction, burst);
+
+                if (fired)
+                {
+                    aimDirection = direction.normalized;
+                    muzzleFlashEndTime = Time.time + 0.075f;
+                }
+
+                return fired;
+            }
+
             float availableAt = nextShotTime;
 
             if (burst)
@@ -418,7 +445,22 @@ namespace Talos.Prototype
             bool firing = Time.time < muzzleFlashEndTime;
             weaponRenderer.enabled = Health > 0;
 
-            if (game.SpreadLoadout)
+            if (weapons != null)
+            {
+                WeaponDefinition held = weapons.ActiveWeapon;
+                weaponRenderer.enabled = Health > 0 && held != null;
+
+                if (held != null)
+                {
+                    weaponRenderer.sprite = held.sprite;
+
+                    if (firing && held.firingSprite != null)
+                    {
+                        weaponRenderer.sprite = held.firingSprite;
+                    }
+                }
+            }
+            else if (game.SpreadLoadout)
             {
                 weaponRenderer.sprite = firing ? game.config.shotgunFlash : game.config.shotgun;
             }

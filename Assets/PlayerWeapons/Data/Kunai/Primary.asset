@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71c430ac4c00a34b9ff44e83547a7b3, type: 3}
+  m_Name: Primary
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.AbilityDefinition
+  abilityId: kunai-primary
+  displayName: Kunai Throw
+  description: 
+  icon: {fileID: 21300000, guid: f119b09303875524aa45820004272b72, type: 3}
+  projectilePrefab: {fileID: 5255652925908321429, guid: 66ef3828fe20d0e4d809c9f9dc6101e7, type: 3}
+  damage: 1
+  projectileSpeed: 27
+  projectileLifetime: 1.1
+  cooldown: 0.22
+  projectileCount: 1
+  angleBetweenProjectiles: 0
+  enemiesPerProjectile: 1

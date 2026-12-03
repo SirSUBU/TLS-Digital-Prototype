@@ -13,6 +13,8 @@ namespace Talos.Abilities
         public PrototypeGame game;
         public PlayerAbilities abilities;
         public PlayerWallet wallet;
+        [Tooltip("When enabled, WeaponHUD supplies the gun and burst cards.")]
+        public bool useWeaponLoadout;
 
         [Header("Status display")]
         public UnityEngine.UI.Image healthFill;
@@ -152,10 +154,14 @@ namespace Talos.Abilities
 
         public void UpdateActions()
         {
-            primaryGun.ShowWeapon(game.config.gun, "RIFLE", "1", !game.SpreadLoadout);
-            spreadGun.ShowWeapon(game.config.shotgun, "SHOTGUN", "2", game.SpreadLoadout);
+            if (!useWeaponLoadout)
+            {
+                primaryGun.ShowWeapon(game.config.gun, "RIFLE", "1", !game.SpreadLoadout);
+                spreadGun.ShowWeapon(game.config.shotgun, "SHOTGUN", "2", game.SpreadLoadout);
+                burst.ShowAction(burstIcon, "BURST", "RMB", game.Player.BurstRemaining, PrototypePlayer.BurstCooldown, true);
+            }
+
             dash.ShowAction(dashIcon, "DASH", "SHIFT", game.Player.DashRemaining, PrototypePlayer.DashCooldown, true);
-            burst.ShowAction(burstIcon, "BURST", "RMB", game.Player.BurstRemaining, PrototypePlayer.BurstCooldown, true);
 
             for (int index = 0; index < abilitySlots.Length; index++)
             {
@@ -186,7 +192,7 @@ namespace Talos.Abilities
                     break;
                 case RoundState.Paused:
                     promptTitle.text = "PAUSED";
-                    promptDetail.text = "Drag abilities to swap slots. Esc to resume.";
+                    promptDetail.text = "Drag slots / Click a gun to change it / Esc resume";
                     break;
                 case RoundState.Victory:
                     promptTitle.text = "YOU SURVIVED";

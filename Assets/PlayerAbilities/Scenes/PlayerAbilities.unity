@@ -1918,6 +1918,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 379741467960932435, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
+      propertyPath: game
+      value: 
+      objectReference: {fileID: 1695769826}
     - target: {fileID: 2798938790078964228, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
       propertyPath: game
       value: 
@@ -1986,6 +1990,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37c3b30aee579d14c8ba12d56936b601, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.PlayerAbilities
+--- !u!114 &1363152329938866100 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 379741467960932435, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
+  m_PrefabInstance: {fileID: 1363152329938866098}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059dda08114b49142b43dac248e8c3b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Weapons.PlayerWeapons
 --- !u!114 &3461159730759561203 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1386723013726367618, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
@@ -2105,7 +2120,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 916883358286446122, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1097970332493328914, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_Name
@@ -2137,7 +2152,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1213418906442482266, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222908143860615707, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1839464078423245022, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_Name
@@ -2183,6 +2202,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 3548133412570058308, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_Name
+      value: Gun Slot 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3663433234940321059, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -2213,7 +2236,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3947644564395145105, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4791475188181831023, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -2328,13 +2351,25 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 5655395497746250054, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_text
+      value: PIERCE BOLT
+      objectReference: {fileID: 0}
+    - target: {fileID: 5655395497746250054, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857048634892250752, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_Name
+      value: Gun Slot 1
       objectReference: {fileID: 0}
     - target: {fileID: 5931166016328649296, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 6173980191277168384, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: weapons
+      value: 
+      objectReference: {fileID: 1363152329938866100}
     - target: {fileID: 6248325745515810713, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -2357,7 +2392,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6248325745515810713, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7097355686957474065, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -2393,7 +2428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7670212381109643215, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7679631169252976020, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -2517,7 +2552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8345355018426628254, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8489811395642364302, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2541,11 +2576,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8489811395642364302, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8609892309455386836, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8686237085495335706, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9114105219105889278, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -166,21 +166,9 @@ namespace Talos.Abilities
                 return false;
             }
 
-            direction.Normalize();
-            int count = Mathf.Max(1, ability.projectileCount);
-
             // Remove references to shots that have already hit something or expired.
             activeProjectiles.RemoveAll(IsDestroyed);
-
-            for (int index = 0; index < count; index++)
-            {
-                float angle = (index - (count - 1) * 0.5f) * ability.angleBetweenProjectiles;
-                Vector2 shotDirection = Quaternion.Euler(0f, 0f, angle) * direction;
-                Vector3 position = muzzle.position + (Vector3)(shotDirection * muzzleDistance);
-                AbilityProjectile shot = Instantiate(ability.projectilePrefab, position, Quaternion.identity);
-                shot.Launch(game, ability, shotDirection);
-                activeProjectiles.Add(shot);
-            }
+            ProjectileVolley.Fire(game, ability, muzzle.position, direction, muzzleDistance, activeProjectiles);
 
             readyAt[slotIndex] = Time.time + Mathf.Max(0.1f, ability.cooldown);
             abilityReadyAt[ability] = readyAt[slotIndex];

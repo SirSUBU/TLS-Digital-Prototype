@@ -786,6 +786,7 @@ GameObject:
   - component: {fileID: 2624728554773793807}
   - component: {fileID: 8007062450230865164}
   - component: {fileID: 8104544653649873561}
+  - component: {fileID: 6173980191277168384}
   m_Layer: 0
   m_Name: PlayerHUD
   m_TagString: Untagged
@@ -879,6 +880,7 @@ MonoBehaviour:
   game: {fileID: 0}
   abilities: {fileID: 0}
   wallet: {fileID: 0}
+  useWeaponLoadout: 1
   healthFill: {fileID: 4014293123269873873}
   healthLabel: {fileID: 4791475188181831023}
   timerLabel: {fileID: 7856823917939525798}
@@ -917,6 +919,25 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &6173980191277168384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097970332493328914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efef2405cb7aeea49b9d0f3c4d6ccd98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Weapons.WeaponHUD
+  weapons: {fileID: 0}
+  weaponBar: {fileID: 8270846179929628277}
+  slotPrefab: {fileID: 956259351971643745, guid: f68bd3691f8b1094b8b10adf6b8b4e27, type: 3}
+  slots:
+  - {fileID: 5389053763138625647}
+  - {fileID: 3082038384883465830}
+  burstCard: {fileID: 6387740345202662680}
 --- !u!1 &1137633450899910441
 GameObject:
   m_ObjectHideFlags: 0
@@ -2057,7 +2078,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2282,7 +2303,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2485,6 +2506,7 @@ GameObject:
   - component: {fileID: 916883358286446122}
   - component: {fileID: 3082038384883465830}
   - component: {fileID: 5488915244830605556}
+  - component: {fileID: 5794194816059590598}
   m_Layer: 0
   m_Name: Shotgun - 2
   m_TagString: Untagged
@@ -2560,6 +2582,20 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &5794194816059590598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3548133412570058308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795093e79ff78a4ba60e01a18cde981, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Weapons.WeaponSlotDrag
+  hud: {fileID: 6173980191277168384}
+  slotIndex: 1
 --- !u!1 &3607483267492429605
 GameObject:
   m_ObjectHideFlags: 0
@@ -4021,6 +4057,7 @@ GameObject:
   - component: {fileID: 3947644564395145105}
   - component: {fileID: 5389053763138625647}
   - component: {fileID: 7412146891397726027}
+  - component: {fileID: 6465028002071967165}
   m_Layer: 0
   m_Name: Rifle - 1
   m_TagString: Untagged
@@ -4096,6 +4133,20 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &6465028002071967165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5857048634892250752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6795093e79ff78a4ba60e01a18cde981, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Weapons.WeaponSlotDrag
+  hud: {fileID: 6173980191277168384}
+  slotIndex: 0
 --- !u!1 &5910661189603721917
 GameObject:
   m_ObjectHideFlags: 0
