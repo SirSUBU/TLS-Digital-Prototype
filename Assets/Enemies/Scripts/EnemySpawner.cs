@@ -9,6 +9,14 @@ namespace Talos.Enemies
     {
         public EnemyAgent meleePrefab;
         public EnemyAgent rangedPrefab;
+        public EnemyAgent flamerPrefab;
+        public EnemyAgent miniDronePrefab;
+        public EnemyAgent specialWalkerPrefab;
+        // New variants collectively occupy 30% of spawns by default; the original
+        // melee/ranged ratio applies to the remaining 70%. Missing prefabs are skipped.
+        [Range(0f, 1f)] public float flamerWeight = 0.10f;
+        [Range(0f, 1f)] public float miniDroneWeight = 0.12f;
+        [Range(0f, 1f)] public float specialWalkerWeight = 0.08f;
         public EnemyTarget target;
         public Camera playerCamera;
         public EnemySpawnArea spawnArea;
@@ -58,9 +66,10 @@ namespace Talos.Enemies
             if (!running || pending <= 0 || alive.Count >= maxAlive || Time.timeScale <= 0f || Time.time < nextAttempt || target == null || !target.IsTargetable || playerCamera == null || spawnArea == null) return;
             nextAttempt = Time.time + spawnInterval;
             if (!TryFindSpawn(out Vector2 location)) return; // keep queued; never spawn visibly as fallback
-            EnemyAgent prefab = UnityEngine.Random.value < rangedProbability ? rangedPrefab : meleePrefab;
+            EnemyAgent prefab = ChoosePrefab();
             EnemyAgent agent = Instantiate(prefab, location, Quaternion.identity);
             agent.Initialize(target);
+            agent.ConfigureArena(spawnArea.Bounds, blockedSpawnLayers);
             alive.Add(agent);
             owned.Add(agent);
             agent.Defeated += HandleDefeat;
@@ -68,6 +77,21 @@ namespace Talos.Enemies
             agent.ProjectileLaunched += TrackProjectile;
             pending--;
             EnemySpawned?.Invoke(agent);
+        }
+
+        // Weighted random selection, with the original two-enemy behavior unchanged
+        // when the new prefabs are not assigned (e.g. the old isolated test scene).
+        private EnemyAgent ChoosePrefab()
+        {
+            float flame = flamerPrefab != null ? flamerWeight : 0f;
+            float mini = miniDronePrefab != null ? miniDroneWeight : 0f;
+            float walker = specialWalkerPrefab != null ? specialWalkerWeight : 0f;
+            float total = flame + mini + walker;
+            float roll = UnityEngine.Random.value * Mathf.Max(1f, total);
+            if (roll < flame) return flamerPrefab;
+            if (roll < flame + mini) return miniDronePrefab;
+            if (roll < total) return specialWalkerPrefab;
+            return UnityEngine.Random.value < rangedProbability ? rangedPrefab : meleePrefab;
         }
 
         private bool TryFindSpawn(out Vector2 location)

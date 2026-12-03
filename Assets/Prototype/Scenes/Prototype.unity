@@ -150,6 +150,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemySpawner
   meleePrefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
   rangedPrefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
+  flamerPrefab: {fileID: 2809979788154042195, guid: e97b1a60f116458f8f7a0fde76676f11, type: 3}
+  miniDronePrefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
+  specialWalkerPrefab: {fileID: 2809979788154042195, guid: 39607ff747454c02bc6b14b158a90941, type: 3}
+  flamerWeight: 0.1
+  miniDroneWeight: 0.12
+  specialWalkerWeight: 0.08
   target: {fileID: 3461159730759561203}
   playerCamera: {fileID: 720689772}
   spawnArea: {fileID: 1907661106}

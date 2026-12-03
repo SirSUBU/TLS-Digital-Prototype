@@ -24,6 +24,9 @@ namespace Talos.Prototype
         [Header("Enemy prefabs")]
         public EnemyAgent melee;
         public EnemyAgent ranged;
+        public EnemyAgent flamer;
+        public EnemyAgent miniDrone;
+        public EnemyAgent specialWalker;
         public Material spriteMaterial;
 
         [Header("UI pack artwork")]
