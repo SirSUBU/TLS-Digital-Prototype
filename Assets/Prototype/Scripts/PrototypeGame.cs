@@ -95,6 +95,10 @@ namespace Talos.Prototype
             Player.Target.IsTargetable = false;
 
             // += subscribes a method to an event: the spawner calls us when it happens.
+            // Register new variants from the saved configuration; the scene itself stays editable.
+            Spawner.flamerPrefab = config.flamer;
+            Spawner.miniDronePrefab = config.miniDrone;
+            Spawner.specialWalkerPrefab = config.specialWalker;
             Spawner.EnemySpawned += ConfigureEnemy;
             Spawner.EnemyDefeated += OnEnemyDefeated;
 
@@ -105,27 +109,16 @@ namespace Talos.Prototype
             }
         }
 
-        // The spawner calls this for each new enemy. Give it prototype movement
-        // settings and health; EnemyAgent still handles its AI and death animation.
-        private void ConfigureEnemy(EnemyAgent enemy)
+        // Enemy prefabs own health and behavior tuning. The manager only connects
+        // damage to the enemy's existing death/spawner notifications.
+        internal void ConfigureEnemy(EnemyAgent enemy)
         {
-            int startingHealth;
-
-            if (enemy.Kind == EnemyKind.Melee)
+            PrototypeEnemyHealth health = enemy.GetComponent<PrototypeEnemyHealth>();
+            if (health == null)
             {
-                enemy.moveSpeed = 2.5f;
-                enemy.recoverySeconds = 0.65f;
-                startingHealth = 3;
+                health = enemy.gameObject.AddComponent<PrototypeEnemyHealth>();
             }
-            else
-            {
-                enemy.moveSpeed = 1.8f;
-                enemy.recoverySeconds = 1f;
-                startingHealth = 2;
-            }
-
-            PrototypeEnemyHealth health = enemy.gameObject.AddComponent<PrototypeEnemyHealth>();
-            health.Initialize(enemy, startingHealth);
+            health.Initialize(enemy, enemy.startingHealth);
         }
 
         // Called by the spawner when an enemy dies. Count the kill and show a short flash.
@@ -146,7 +139,7 @@ namespace Talos.Prototype
         {
             var keyboard = Keyboard.current;
 
-            if (keyboard != null && (Playing || State == RoundState.Ready))
+            if (Player.weapons == null && keyboard != null && (Playing || State == RoundState.Ready))
             {
                 if (keyboard.digit1Key.wasPressedThisFrame)
                 {
@@ -181,12 +174,12 @@ namespace Talos.Prototype
                     TogglePause();
                 }
 
-                if ((State == RoundState.Ready || State == RoundState.Victory || State == RoundState.Defeat) && keyboard.enterKey.wasPressedThisFrame)
+                if (!Player.IsDying && (State == RoundState.Ready || State == RoundState.Victory || State == RoundState.Defeat) && keyboard.enterKey.wasPressedThisFrame)
                 {
                     StartRound();
                 }
 
-                if ((State == RoundState.Victory || State == RoundState.Defeat) && keyboard.rKey.wasPressedThisFrame)
+                if (!Player.IsDying && (State == RoundState.Victory || State == RoundState.Defeat) && keyboard.rKey.wasPressedThisFrame)
                 {
                     StartRound();
                 }

@@ -67,6 +67,9 @@ public static class PrototypeBuild
         config.bullet = Need<Sprite>(Root + "/Art/Weapons/Bullet-MachineGun.png");
         config.melee = Need<GameObject>("Assets/Enemies/Prefabs/MeleeEnemy.prefab").GetComponent<EnemyAgent>();
         config.ranged = Need<GameObject>("Assets/Enemies/Prefabs/RangedEnemy.prefab").GetComponent<EnemyAgent>();
+        config.flamer = Need<GameObject>("Assets/Enemies/Prefabs/EliteFlameEnemy.prefab").GetComponent<EnemyAgent>();
+        config.miniDrone = Need<GameObject>("Assets/Enemies/Prefabs/MiniDroneEnemy.prefab").GetComponent<EnemyAgent>();
+        config.specialWalker = Need<GameObject>("Assets/Enemies/Prefabs/HeavyWalkerEnemy.prefab").GetComponent<EnemyAgent>();
         config.ranged.projectilePrefab.blockingLayers = 1 << 8;
         EditorUtility.SetDirty(config.ranged.projectilePrefab);
         config.spriteMaterial = Need<Material>("Assets/Enemies/Testing/Generated/EnemyPreviewUnlit.mat");
@@ -253,6 +256,9 @@ public static class PrototypeBuild
         spawner.spawnArea = area;
         spawner.meleePrefab = config.melee;
         spawner.rangedPrefab = config.ranged;
+        spawner.flamerPrefab = config.flamer;
+        spawner.miniDronePrefab = config.miniDrone;
+        spawner.specialWalkerPrefab = config.specialWalker;
         spawner.initialMin = 4;
         spawner.initialMax = 5;
         spawner.maxAlive = 10;
@@ -363,6 +369,15 @@ public static class PrototypeBuild
         Debug.Log("[Talos] Build succeeded: " + output);
     }
 
+    // Read-only validation for teammates: unlike Rebuild, this does not regenerate the scene.
+    [MenuItem("Talos/Prototype/Validate Playable Prototype")]
+    public static void ValidateFromMenu()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        VerifyAssets();
+    }
+
     // Optional build-time checks for missing artwork and scene references.
     // Normal play does not need to call this.
     public static void VerifyAssets()
@@ -382,12 +397,12 @@ public static class PrototypeBuild
             }
         }
 
-        if (config.melee == null || config.ranged == null || config.bullet == null || config.font == null)
+        if (config.melee == null || config.ranged == null || config.flamer == null || config.miniDrone == null || config.specialWalker == null || config.bullet == null || config.font == null)
         {
             throw new Exception("Core references missing.");
         }
 
-        foreach (var enemy in new[] { config.melee, config.ranged })
+        foreach (var enemy in new[] { config.melee, config.ranged, config.flamer, config.miniDrone, config.specialWalker })
         {
             if (enemy.GetComponent<SpriteRenderer>().sprite == null)
             {

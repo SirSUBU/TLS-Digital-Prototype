@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Talos.Enemies;
+using Talos.Weapons;
+using Talos.Progression;
 
 namespace Talos.Prototype
 {
@@ -18,6 +20,44 @@ namespace Talos.Prototype
         [Tooltip("The Weapon child on the Player prefab.")]
         public SpriteRenderer weaponRenderer;
 
+        [Tooltip("Optional: configurable guns and bursts for the PlayerAbilities scene.")]
+        public PlayerWeapons weapons;
+        public PlayerStats stats;
+
+        public int MaximumHealth
+        {
+            get
+            {
+                return stats == null ? MaxHealth : stats.MaximumHealth;
+            }
+        }
+
+        public float DashCooldownDuration
+        {
+            get
+            {
+                return stats == null ? DashCooldown : stats.baseStats.dashCooldown;
+            }
+        }
+
+        [Header("Death animation")]
+        [Min(1f)]
+        public float deathFramesPerSecond = 12f;
+
+        public bool IsDying
+        {
+            get
+            {
+                if (Health > 0 || game == null || game.config.death == null)
+                {
+                    return false;
+                }
+
+                float duration = game.config.death.Length / Mathf.Max(1f, deathFramesPerSecond);
+                return Time.unscaledTime - deathTime < duration;
+            }
+        }
+
         // Other scripts can read Health, but only this script can change it.
         public int Health { get; private set; } = MaxHealth;
         public EnemyTarget Target { get; private set; }
@@ -34,6 +74,11 @@ namespace Talos.Prototype
         {
             get
             {
+                if (weapons != null)
+                {
+                    return weapons.BurstRemaining;
+                }
+
                 return Mathf.Max(0, nextBurstTime - Time.time);
             }
         }
@@ -77,6 +122,14 @@ namespace Talos.Prototype
             body = GetComponent<Rigidbody2D>();
             playerRenderer = GetComponent<SpriteRenderer>();
             startingPosition = body.position;
+
+            if (stats != null)
+            {
+                stats.Initialize(game, this);
+                stats.StatsChanged += OnStatsChanged;
+            }
+
+            Health = MaximumHealth;
 
             // EnemyTarget is the connection to Uzziel's melee and laser attacks.
             Target = GetComponent<EnemyTarget>();
@@ -153,6 +206,11 @@ namespace Talos.Prototype
         // then aim from the player toward that position.
         private void ReadAimAndFire()
         {
+            if (weapons != null)
+            {
+                weapons.ReadSelectionInput();
+            }
+
             var mouse = Mouse.current;
 
             if (mouse == null)
@@ -211,11 +269,13 @@ namespace Talos.Prototype
 
             if (Dashing)
             {
-                body.linearVelocity = dashDirection * DashSpeed;
+                float speed = stats == null ? DashSpeed : stats.baseStats.dashSpeed;
+                body.linearVelocity = dashDirection * speed;
             }
             else
             {
-                body.linearVelocity = movementInput * MoveSpeed;
+                float speed = stats == null ? MoveSpeed : stats.baseStats.moveSpeed;
+                body.linearVelocity = movementInput * speed;
             }
 
             // Walls handle normal movement. The clamp also catches a fast dash
@@ -243,15 +303,29 @@ namespace Talos.Prototype
                 dashDirection = aimDirection;
             }
 
-            dashEndTime = Time.time + DashDuration;
-            nextDashTime = Time.time + DashCooldown;
+            float duration = stats == null ? DashDuration : stats.baseStats.dashDuration;
+            dashEndTime = Time.time + duration;
+            nextDashTime = Time.time + DashCooldownDuration;
             return true;
         }
 
-        // Both guns and the burst use the same bullet. Only the number of bullets,
-        // their spread angles, and the delay between shots change.
+        // The ability scene uses PlayerWeapons. The original prototype scene
+        // keeps its original firing behavior until the team chooses to migrate it.
         public bool TryShoot(Vector2 direction, bool burst)
         {
+            if (weapons != null)
+            {
+                bool fired = weapons.TryFire(direction, burst);
+
+                if (fired)
+                {
+                    aimDirection = direction.normalized;
+                    muzzleFlashEndTime = Time.time + 0.075f;
+                }
+
+                return fired;
+            }
+
             float availableAt = nextShotTime;
 
             if (burst)
@@ -320,14 +394,22 @@ namespace Talos.Prototype
                 return;
             }
 
-            Health = Mathf.Max(0, Health - 1);
+            int damage = stats == null ? 1 : stats.IncomingDamage();
+            Health = Mathf.Max(0, Health - damage);
             hitFlashEndTime = Time.time + 0.16f;
-            invulnerableUntil = Time.time + 0.7f;
+            float protection = stats == null ? 0.7f : stats.baseStats.hitInvulnerability;
+            invulnerableUntil = Time.time + protection;
 
             if (Health == 0)
             {
-                deathTime = Time.time;
+                deathTime = Time.unscaledTime;
+                dashEndTime = 0f;
+                hitFlashEndTime = 0f;
+                muzzleFlashEndTime = 0f;
+                body.linearVelocity = Vector2.zero;
+                body.simulated = false;
                 game.Finish(false);
+                AnimatePilot();
             }
         }
 
@@ -335,9 +417,15 @@ namespace Talos.Prototype
         // not a hard-coded world position.
         public void ResetPilot()
         {
+            if (stats != null)
+            {
+                stats.ResetForNewRun();
+            }
+
+            body.simulated = true;
             body.position = startingPosition;
             body.linearVelocity = Vector2.zero;
-            Health = MaxHealth;
+            Health = MaximumHealth;
             movementInput = Vector2.zero;
             aimDirection = Vector2.right;
 
@@ -361,6 +449,20 @@ namespace Talos.Prototype
             {
                 body.linearVelocity = Vector2.zero;
             }
+        }
+
+        public void Heal(int amount)
+        {
+            if (amount > 0 && game.Playing && Health > 0)
+            {
+                Health = Mathf.Min(MaximumHealth, Health + amount);
+            }
+        }
+
+        private void OnStatsChanged()
+        {
+            // Raising capacity does not heal. Swapping HP items cannot refill it.
+            Health = Mathf.Min(Health, MaximumHealth);
         }
 
         // Choose the sprite frames for the current action, then update the weapon.
@@ -394,7 +496,8 @@ namespace Talos.Prototype
                 if (Health == 0)
                 {
                     // Play death once, then hold its last frame.
-                    frameIndex = Mathf.Min(frames.Length - 1, (int)((Time.time - deathTime) * 12));
+                    float elapsed = Time.unscaledTime - deathTime;
+                    frameIndex = Mathf.Clamp((int)(elapsed * deathFramesPerSecond), 0, frames.Length - 1);
                 }
                 else
                 {
@@ -418,7 +521,22 @@ namespace Talos.Prototype
             bool firing = Time.time < muzzleFlashEndTime;
             weaponRenderer.enabled = Health > 0;
 
-            if (game.SpreadLoadout)
+            if (weapons != null)
+            {
+                WeaponDefinition held = weapons.ActiveWeapon;
+                weaponRenderer.enabled = Health > 0 && held != null;
+
+                if (held != null)
+                {
+                    weaponRenderer.sprite = held.sprite;
+
+                    if (firing && held.firingSprite != null)
+                    {
+                        weaponRenderer.sprite = held.firingSprite;
+                    }
+                }
+            }
+            else if (game.SpreadLoadout)
             {
                 weaponRenderer.sprite = firing ? game.config.shotgunFlash : game.config.shotgun;
             }
@@ -437,6 +555,11 @@ namespace Talos.Prototype
         // Stop listening for hits when this player is removed or Play Mode ends.
         private void OnDestroy()
         {
+            if (stats != null)
+            {
+                stats.StatsChanged -= OnStatsChanged;
+            }
+
             if (Target != null)
             {
                 Target.HitRequested -= OnHit;

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf90fc509aec47642bff56f6bd8fa7a2, type: 3}
+  m_Name: QuickTrigger
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.StatUpgrade
+  upgradeId: quick-trigger
+  displayName: Quick Trigger
+  description: +10% burst, active ability and passive proc rate per rank.
+  icon: {fileID: 21300000, guid: e49d50767b348694a868a87c692efa43, type: 3}
+  stat: 2
+  amountPerRank: 0.1
+  maxRank: 5
+  durationSeconds: 0

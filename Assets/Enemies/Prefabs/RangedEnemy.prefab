@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1119056145993672537}
   - component: {fileID: 6744448765143763489}
   - component: {fileID: 2809979788154042195}
+  - component: {fileID: 5142871701399863676}
   m_Layer: 0
   m_Name: RangedEnemy
   m_TagString: Untagged
@@ -194,15 +195,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemyAgent
   kind: 1
-  moveSpeed: 2.75
+  startingHealth: 2
+  attackStyle: 1
+  lockFacingDuringAttack: 0
+  useCommittedAim: 0
+  commitAttackOutsideRange: 0
+  keepIdleAnimation: 0
+  repositionDuringRecovery: 0
+  directionalAttacks: []
+  movementState: Base Layer.Movement
+  attackState: Base Layer.Attack
+  deathState: Base Layer.Death
+  fallbackAttackDuration: 0.8
+  fallbackImpactTime: 0.25
+  fallbackDeathDuration: 1
+  moveSpeed: 1.8
   meleeGapPixels: 3
   pixelsPerUnit: 32
   rangedTiles: 7
   tileWorldSize: 1
-  recoverySeconds: 0.35
+  recoverySeconds: 1
   attackClip: {fileID: 7400000, guid: 1e9418e74971348ea9687835c0cc6bdd, type: 2}
   deathClip: {fileID: 7400000, guid: ed8f2faca049043cdb3396f77ac09783, type: 2}
   impactFrame: 7
   artworkFacesRight: 1
   projectilePrefab: {fileID: 7929176990214972458, guid: 555ef0db584584bb79120dbff505df33, type: 3}
   muzzleOffset: 0.65
+  attackPlaybackSpeed: 1
+  projectileSpeedMultiplier: 1
+  repositionInterval: 2.5
+  repositionDistance: 1.5
+--- !u!114 &5142871701399863676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4958353256057933836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebe80c0dd4de9cb4aad02207ba49fbc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Prototype.PrototypeEnemyHealth

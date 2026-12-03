@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71c430ac4c00a34b9ff44e83547a7b3, type: 3}
+  m_Name: NewAbilityTemplate
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.AbilityDefinition
+  abilityId: 
+  displayName: New ability - configure before using
+  description: 
+  icon: {fileID: 0}
+  projectilePrefab: {fileID: 0}
+  damage: 1
+  projectileSpeed: 15
+  projectileLifetime: 1.5
+  cooldown: 3
+  projectileCount: 1
+  angleBetweenProjectiles: 10
+  enemiesPerProjectile: 1

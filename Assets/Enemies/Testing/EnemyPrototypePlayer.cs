@@ -29,16 +29,25 @@ namespace Talos.Enemies.Testing
             startPosition = body.position;
             originalColor = sprite.color;
         }
+
         private void OnEnable()
         {
             target.HitRequested += RecordHit;
-            if (spawner != null) spawner.EnemyDefeated += RecordDefeat;
+            if (spawner != null)
+            {
+                spawner.EnemyDefeated += RecordDefeat;
+            }
         }
+
         private void OnDisable()
         {
             target.HitRequested -= RecordHit;
-            if (spawner != null) spawner.EnemyDefeated -= RecordDefeat;
+            if (spawner != null)
+            {
+                spawner.EnemyDefeated -= RecordDefeat;
+            }
         }
+
         private void RecordHit(EnemyKind kind, EnemyAgent source, Vector2 point)
         {
             hits++;
@@ -46,7 +55,11 @@ namespace Talos.Enemies.Testing
             lastEvent = kind + " hit";
             Debug.Log("[Enemy test] " + lastEvent + "; hit notifications: " + hits);
         }
-        private void RecordDefeat(EnemyAgent enemy) { defeats++; }
+
+        private void RecordDefeat(EnemyAgent enemy)
+        {
+            defeats++;
+        }
 
         private void Update()
         {
@@ -54,13 +67,37 @@ namespace Talos.Enemies.Testing
             movement = Vector2.zero;
             if (key != null)
             {
-                if (key.wKey.isPressed || key.upArrowKey.isPressed) movement.y += 1;
-                if (key.sKey.isPressed || key.downArrowKey.isPressed) movement.y -= 1;
-                if (key.dKey.isPressed || key.rightArrowKey.isPressed) movement.x += 1;
-                if (key.aKey.isPressed || key.leftArrowKey.isPressed) movement.x -= 1;
-                if (key.kKey.wasPressedThisFrame) DefeatNearest();
-                if (key.rKey.wasPressedThisFrame) ResetTest();
+                if (key.wKey.isPressed || key.upArrowKey.isPressed)
+                {
+                    movement.y += 1;
+                }
+
+                if (key.sKey.isPressed || key.downArrowKey.isPressed)
+                {
+                    movement.y -= 1;
+                }
+
+                if (key.dKey.isPressed || key.rightArrowKey.isPressed)
+                {
+                    movement.x += 1;
+                }
+
+                if (key.aKey.isPressed || key.leftArrowKey.isPressed)
+                {
+                    movement.x -= 1;
+                }
+
+                if (key.kKey.wasPressedThisFrame)
+                {
+                    DefeatNearest();
+                }
+
+                if (key.rKey.wasPressedThisFrame)
+                {
+                    ResetTest();
+                }
             }
+
             movement = Vector2.ClampMagnitude(movement, 1f);
             Mouse mouse = Mouse.current;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && testCamera != null)
@@ -71,12 +108,21 @@ namespace Talos.Enemies.Testing
                 foreach (Collider2D c in Physics2D.OverlapPointAll(point))
                 {
                     EnemyAgent enemy = c.GetComponentInParent<EnemyAgent>();
-                    if (enemy != null && !enemy.IsDefeated) { enemy.Defeat(); break; }
+                    if (enemy != null && !enemy.IsDefeated)
+                    {
+                        enemy.Defeat();
+                        break;
+                    }
                 }
             }
+
             sprite.color = Time.time < flashUntil ? Color.red : originalColor;
         }
-        private void FixedUpdate() { body.linearVelocity = movement * moveSpeed; }
+
+        private void FixedUpdate()
+        {
+            body.linearVelocity = movement * moveSpeed;
+        }
 
         private void DefeatNearest()
         {
@@ -84,15 +130,32 @@ namespace Talos.Enemies.Testing
             float best = float.PositiveInfinity;
             foreach (EnemyAgent enemy in FindObjectsByType<EnemyAgent>(FindObjectsSortMode.None))
             {
-                if (enemy.IsDefeated) continue;
+                if (enemy.IsDefeated)
+                {
+                    continue;
+                }
+
                 float distance = ((Vector2)enemy.transform.position - body.position).sqrMagnitude;
-                if (distance < best) { best = distance; nearest = enemy; }
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = enemy;
+                }
             }
-            if (nearest != null) nearest.Defeat();
+
+            if (nearest != null)
+            {
+                nearest.Defeat();
+            }
         }
+
         private void ResetTest()
         {
-            if (spawner == null) return;
+            if (spawner == null)
+            {
+                return;
+            }
+
             spawner.StopRound();
             body.position = startPosition;
             body.linearVelocity = Vector2.zero;
@@ -103,13 +166,18 @@ namespace Talos.Enemies.Testing
             flashUntil = 0;
             spawner.BeginRound();
         }
+
         private void OnGUI()
         {
             GUILayout.BeginArea(new Rect(12, 12, 350, 180), GUI.skin.box);
             GUILayout.Label("TALOS — enemy-only test (no health values)");
             GUILayout.Label("WASD / arrows: move | K: defeat nearest");
             GUILayout.Label("Click enemy: defeat | R: reset test");
-            if (spawner != null) GUILayout.Label($"Alive: {spawner.AliveCount}  |  Queued: {spawner.PendingCount}  |  Defeated: {defeats}");
+            if (spawner != null)
+            {
+                GUILayout.Label($"Alive: {spawner.AliveCount}  |  Queued: {spawner.PendingCount}  |  Defeated: {defeats}");
+            }
+
             GUILayout.Label($"Hit notifications: {hits}  |  {lastEvent}");
             GUILayout.EndArea();
         }

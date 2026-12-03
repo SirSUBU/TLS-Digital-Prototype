@@ -89,6 +89,24 @@ namespace Talos.Prototype
             yield return new WaitForSeconds(0.5f);
             Check(game.Spawner.AliveCount > 0, "real enemy prefabs spawn");
             game.Spawner.StopRound();
+            // Test the actual spawn configuration of every enemy, without random selection.
+            var variants = new[] { game.config.melee, game.config.ranged, game.config.flamer, game.config.miniDrone, game.config.specialWalker };
+            int[] expectedHealth = { 3, 2, 6, 1, 15 };
+            for (int i = 0; i < variants.Length; i++)
+            {
+                if (variants[i] == null) { Check(false, "enemy variant prefab " + i + " is assigned"); continue; }
+                var variant = Instantiate(variants[i], new Vector3(10, 10, 0), Quaternion.identity);
+                variant.enabled = false;
+                game.ConfigureEnemy(variant);
+                var variantHealth = variant.GetComponent<PrototypeEnemyHealth>();
+                Check(variantHealth.Remaining == expectedHealth[i], variant.Kind + " has expected HP");
+                for (int hit = 1; hit < expectedHealth[i]; hit++) variantHealth.Damage(1);
+                Check(!variant.IsDefeated && variantHealth.Remaining == 1, variant.Kind + " survives until final bullet");
+                variantHealth.Damage(1);
+                Check(variant.IsDefeated, variant.Kind + " plays death on final bullet");
+                Destroy(variant.gameObject);
+            }
+            yield return null;
             var enemy = Instantiate(game.config.melee, new Vector3(3, 0, 0), Quaternion.identity);
             enemy.Initialize(game.Player.Target);
             enemy.enabled = false;

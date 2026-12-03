@@ -1,0 +1,318 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &680804845390451858
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8581264415737605680}
+  m_Layer: 0
+  m_Name: Ability Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8581264415737605680
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680804845390451858}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4930481820954655809}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6764733633627147218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7506506564533066153}
+  m_Layer: 0
+  m_Name: Passive Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7506506564533066153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6764733633627147218}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4930481820954655809}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7674864610495372627
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1929076369111355095}
+  m_Layer: 0
+  m_Name: Weapon Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1929076369111355095
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7674864610495372627}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4930481820954655809}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6588822492737176733
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6551039106988246794, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 1722359033191008824}
+    - target: {fileID: 6551039106988246794, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: weapons
+      value: 
+      objectReference: {fileID: 379741467960932435}
+    - target: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: m_Name
+      value: PlayerWithAbilities
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8581264415737605680}
+    - targetCorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1929076369111355095}
+    - targetCorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7506506564533066153}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2915798311030443211}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2798938790078964228}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 379741467960932435}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5757545632743834954}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1722359033191008824}
+  m_SourcePrefab: {fileID: 100100000, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+--- !u!1 &4017278732607118420 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+  m_PrefabInstance: {fileID: 6588822492737176733}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2915798311030443211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c3b30aee579d14c8ba12d56936b601, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.PlayerAbilities
+  game: {fileID: 0}
+  muzzle: {fileID: 8581264415737605680}
+  muzzleDistance: 0.65
+  catalog:
+  - {fileID: 11400000, guid: 5d30bb1ca22cd8046941162878c684a8, type: 2}
+  - {fileID: 11400000, guid: 14ca58a5c9697a64eb86ff84320f097c, type: 2}
+  - {fileID: 11400000, guid: 270e6239c35971a4092631a3c9f11dbe, type: 2}
+  - {fileID: 11400000, guid: cbf14b9e07a0d00438c8e7a539c7fbfe, type: 2}
+  - {fileID: 11400000, guid: 3406d6f76f233c6468b78dbc13c0900c, type: 2}
+  startingUnlocked:
+  - {fileID: 11400000, guid: 5d30bb1ca22cd8046941162878c684a8, type: 2}
+  - {fileID: 11400000, guid: 270e6239c35971a4092631a3c9f11dbe, type: 2}
+  - {fileID: 11400000, guid: cbf14b9e07a0d00438c8e7a539c7fbfe, type: 2}
+  - {fileID: 11400000, guid: 3406d6f76f233c6468b78dbc13c0900c, type: 2}
+  slots:
+  - label: Plasma
+    key: 31
+    startingAbility: {fileID: 11400000, guid: 5d30bb1ca22cd8046941162878c684a8, type: 2}
+  - label: Missile
+    key: 19
+    startingAbility: {fileID: 11400000, guid: 270e6239c35971a4092631a3c9f11dbe, type: 2}
+  - label: Orbit Guard
+    key: 20
+    startingAbility: {fileID: 11400000, guid: cbf14b9e07a0d00438c8e7a539c7fbfe, type: 2}
+  - label: Echo Shot
+    key: 21
+    startingAbility: {fileID: 11400000, guid: 3406d6f76f233c6468b78dbc13c0900c, type: 2}
+--- !u!114 &2798938790078964228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da41761b302d30c4eb9a3cd2132f56f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.PlayerWallet
+  game: {fileID: 0}
+  startingScrap: 0
+  scrapPerKill: 10
+--- !u!114 &379741467960932435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 059dda08114b49142b43dac248e8c3b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Weapons.PlayerWeapons
+  game: {fileID: 0}
+  muzzle: {fileID: 1929076369111355095}
+  muzzleDistance: 0.65
+  catalog:
+  - {fileID: 11400000, guid: 5fa0dfb91422a20408df83a8413c6d8a, type: 2}
+  - {fileID: 11400000, guid: a8d39726eb40ef348bbb6e74250e507f, type: 2}
+  - {fileID: 11400000, guid: 49bc76a2271499e43841140ec8cb8ccf, type: 2}
+  - {fileID: 11400000, guid: 003de4c08e3d7e8438704b3e5a94b5ba, type: 2}
+  startingUnlocked:
+  - {fileID: 11400000, guid: 5fa0dfb91422a20408df83a8413c6d8a, type: 2}
+  - {fileID: 11400000, guid: a8d39726eb40ef348bbb6e74250e507f, type: 2}
+  - {fileID: 11400000, guid: 49bc76a2271499e43841140ec8cb8ccf, type: 2}
+  - {fileID: 11400000, guid: 003de4c08e3d7e8438704b3e5a94b5ba, type: 2}
+  slots:
+  - key: 41
+    startingWeapon: {fileID: 11400000, guid: 5fa0dfb91422a20408df83a8413c6d8a, type: 2}
+  - key: 42
+    startingWeapon: {fileID: 11400000, guid: a8d39726eb40ef348bbb6e74250e507f, type: 2}
+--- !u!114 &5757545632743834954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b45ed692e89f7df40bafd222250cecfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.PlayerPassiveAbilities
+  abilities: {fileID: 2915798311030443211}
+  weapons: {fileID: 379741467960932435}
+  effectsParent: {fileID: 7506506564533066153}
+--- !u!114 &1722359033191008824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0059c893b79192a4c92db14c03c261f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerStats
+  baseStats: {fileID: 11400000, guid: f59056fb5ee916b4cb8a5d2b324c9231, type: 2}
+  catalog:
+  - {fileID: 11400000, guid: 52ea82427c076d540917394d167dcffc, type: 2}
+  - {fileID: 11400000, guid: 43faa1bb43e623f4dac8e4ac0e5dcdff, type: 2}
+  - {fileID: 11400000, guid: 17ffb2664ba453644b82c4c21ed5d12a, type: 2}
+  - {fileID: 11400000, guid: 7b1480d6fc0d5a04487200105e144db2, type: 2}
+  - {fileID: 11400000, guid: 3a707d849af3f6042b103e1b5bb9eb67, type: 2}
+  - {fileID: 11400000, guid: ed26a41f815929b43be8e10b9cf7ad3a, type: 2}
+  - {fileID: 11400000, guid: 3c92ec1745a784344831d218373812a1, type: 2}
+  startingSupportSlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!4 &4930481820954655809 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+  m_PrefabInstance: {fileID: 6588822492737176733}
+  m_PrefabAsset: {fileID: 0}

@@ -174,3 +174,4 @@ LightingData.asset     binary
 # must contain usable artwork, including on machines without Git LFS.
 Assets/**/*.png        -filter -diff -merge -text
 Assets/**/*.otf        -filter -diff -merge -text
+Assets/**/*.ttf        -filter -diff -merge -text

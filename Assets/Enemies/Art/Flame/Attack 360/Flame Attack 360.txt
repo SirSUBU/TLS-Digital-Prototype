@@ -1,0 +1,10 @@
+The frames for the 360-degree attack use a larger canvas than the other animations. 
+To get the most out of this update, you will need to reposition the pivot point so it aligns perfectly
+with the reference point of the other assets.
+
+I chose not to re-export all the previous animations to match this new canvas size. 
+This avoids using unnecessarily large sprites filled with empty transparent space, which would 
+only bloat the project size for no reason.
+
+If you have any questions or need help with the alignment, 
+please feel free to reach out—I'm happy to help!
