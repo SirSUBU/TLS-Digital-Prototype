@@ -2,9 +2,9 @@
 
 Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity`, or use **Talos > Abilities > Open Ability Scene**. This is a copy of the latest enemy scene with the new player prefab. The original `Prototype.unity` stays available.
 
-Press Play, then any key. Aim with the mouse. **Q** fires Plasma Bolt; **E** fires Heavy Missile. **F** is intentionally empty. Guns, movement, dash and right-click burst keep their existing controls.
+Press Play, then any key. Aim with the mouse. **Q** fires Plasma Bolt; **E** fires Heavy Missile. The next two cards are automatic: Orbit Guard circles the player, and Echo Shot fires alongside primary attacks. See [primary weapons](PlayerWeapons.md) for gun swapping and bursts.
 
-Press **Esc** to pause, then drag an ability onto another ability slot to swap them, or onto an empty slot to move it. Cooldowns stay in place; guns and dash do not move. Retry restores the starting loadout.
+Press **Esc** to pause, then drag an ability onto another ability slot to swap them, or onto an empty slot to move it. Guns can also swap within their own group. Dash stays fixed. Cooldowns stay in place; retry restores the starting loadout.
 
 ## Where to edit
 
@@ -20,20 +20,30 @@ Plasma pierces three enemies. Scatter fires five short-range shots. Heavy Missil
 
 ## Shop handoff
 
-The scene starts with Plasma and Missile unlocked so they can be tried immediately. Scatter is in **Catalog** but starts locked. The team can change **Starting Unlocked** and each slot's **Starting Ability** before Play.
+The scene starts with Plasma, Missile, Orbit Guard and Echo Shot unlocked. Scatter is in **Catalog** but starts locked. Change **Starting Unlocked** and each slot's **Starting Ability** before Play.
 
 The shop owns prices, purchase validation and unlock timing; `PlayerWallet` holds the money. The shop reads `catalog` and uses these methods:
 
 - `IsUnlocked(ability)` checks ownership; `Unlock(ability)` grants it after an approved purchase.
 - `SetEquipmentChangesAllowed(true)` allows equipping while the shop is open.
-- `CanEquip(slot, ability)` / `TryEquip(slot, ability)` validate and equip owned items. Slot indexes are 0 = Q, 1 = E, 2 = F.
+- `CanEquip(slot, ability)` / `TryEquip(slot, ability)` validate and equip owned items. Slot indexes follow the player's Input Slots list, starting at zero.
 - `TryUnequip(slot)` leaves an empty slot. `TrySwapSlots(from, to)` moves or swaps owned abilities without clearing cooldowns.
 - `SetGameplayInputEnabled(false)` stops extra ability input while shopping. The shop must also pause/block the existing gun and movement controls through the run controller.
 - On closing, restore input and set equipment changes to false. `LoadoutChanged` tells other UI to refresh.
 
 Purchases reset on retry; pause/resume keeps them. Unlocking does not automatically equip or spend money. A failed equip keeps the item owned.
 
-To preview the shop handoff without building a shop, select the player during Play. The **Preview a purchase** Inspector buttons can unlock and equip Scatter into F. These buttons are Editor-only and do not spend money.
+To preview the shop handoff, select the player during Play. The **Preview a purchase** Inspector buttons can unlock and equip an ability into a chosen slot. These buttons are Editor-only and do not spend money.
+
+## Active and passive abilities
+
+Each ability asset has an **Activation** setting:
+
+- **Key Press**: uses the slot's key and cooldown.
+- **Orbit While Equipped**: uses an OrbitingProjectile prefab plus count, radius, speed and repeat-hit interval. It needs no key press.
+- **With Primary Fire**: adds a projectile when the gun successfully fires, limited by the ability's own cooldown. Bursts do not trigger it.
+
+**Player Passive Abilities** connects these effects. Its **Passive Effects** child contains the live orbs during Play. Moving an orbit ability between slots preserves its existing orbs; unequipping removes them. All passive damage uses the same enemy-health path as other shots, so kills still award scrap.
 
 ## Adding another ability
 

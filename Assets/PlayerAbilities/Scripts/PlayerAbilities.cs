@@ -26,7 +26,8 @@ namespace Talos.Abilities
         public PrototypeGame game;
         [Tooltip("The child transform where projectiles appear, before the aim offset is applied.")]
         public Transform muzzle;
-        [Min(0f)] public float muzzleDistance = 0.65f;
+        [Min(0f)]
+        public float muzzleDistance = 0.65f;
 
         [Header("Available abilities")]
         [Tooltip("The shop can read this list. Being listed does not mean an ability is owned.")]
@@ -105,6 +106,13 @@ namespace Talos.Abilities
 
             for (int index = 0; index < SlotCount; index++)
             {
+                AbilityDefinition ability = GetEquipped(index);
+
+                if (ability == null || ability.activation != AbilityActivation.KeyPress)
+                {
+                    continue;
+                }
+
                 if (slots[index] != null && slots[index].key != Key.None &&
                     Keyboard.current[slots[index].key].wasPressedThisFrame)
                 {
@@ -160,7 +168,8 @@ namespace Talos.Abilities
 
             AbilityDefinition ability = equipped[slotIndex];
 
-            if (ability == null || !ability.IsReady() || !unlocked.Contains(ability) ||
+            if (ability == null || ability.activation == AbilityActivation.OrbitWhileEquipped ||
+                !ability.IsReady() || !unlocked.Contains(ability) ||
                 GetCooldownRemaining(slotIndex) > 0f || direction.sqrMagnitude < 0.001f)
             {
                 return false;
@@ -173,6 +182,21 @@ namespace Talos.Abilities
             readyAt[slotIndex] = Time.time + Mathf.Max(0.1f, ability.cooldown);
             abilityReadyAt[ability] = readyAt[slotIndex];
             return true;
+        }
+
+        // Called only after a primary shot succeeds. Each equipped companion
+        // attack still checks its own cooldown through TryActivate.
+        public void FireWithPrimary(Vector2 direction)
+        {
+            for (int index = 0; index < SlotCount; index++)
+            {
+                AbilityDefinition ability = GetEquipped(index);
+
+                if (ability != null && ability.activation == AbilityActivation.WithPrimaryFire)
+                {
+                    TryActivate(index, direction);
+                }
+            }
         }
 
         // Shop boundary: the shop checks/deducts currency. Unlock only records

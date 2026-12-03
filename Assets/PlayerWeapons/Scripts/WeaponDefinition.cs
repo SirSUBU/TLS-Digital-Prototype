@@ -30,8 +30,10 @@ namespace Talos.Weapons
                 && sprite != null
                 && primaryAttack != null
                 && primaryAttack.IsReady()
+                && primaryAttack.activation == AbilityActivation.KeyPress
                 && burstAttack != null
-                && burstAttack.IsReady();
+                && burstAttack.IsReady()
+                && burstAttack.activation == AbilityActivation.KeyPress;
         }
     }
 }

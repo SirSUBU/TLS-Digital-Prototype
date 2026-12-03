@@ -4,7 +4,7 @@ Cheese Studio's digital prototype.
 
 ## Player ability work
 
-On `feature/player-abilities`, open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). Q fires Plasma, E fires Missile, and F is reserved for a future/purchased ability. See [the short ability guide](Documentation/PlayerAbilities.md) for prefabs and shop hooks.
+On `feature/player-abilities`, open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). Q fires Plasma; E fires Missile. Orbit Guard and Echo Shot run automatically. Pause to rearrange slots or click a gun card to change weapons. See [abilities](Documentation/PlayerAbilities.md) and [weapons](Documentation/PlayerWeapons.md) for editable assets and shop hooks.
 
 ## Run it
 

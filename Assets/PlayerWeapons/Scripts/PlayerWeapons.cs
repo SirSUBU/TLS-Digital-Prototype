@@ -35,6 +35,7 @@ namespace Talos.Weapons
         public WeaponSlot[] slots;
 
         public event Action LoadoutChanged;
+        public event Action<Vector2> PrimaryFired;
 
         public int ActiveSlot { get; private set; }
         public bool EquipmentChangesAllowed { get; private set; }
@@ -51,17 +52,26 @@ namespace Talos.Weapons
 
         public int SlotCount
         {
-            get { return slots == null ? 0 : slots.Length; }
+            get
+            {
+                return slots == null ? 0 : slots.Length;
+            }
         }
 
         public WeaponDefinition ActiveWeapon
         {
-            get { return GetEquipped(ActiveSlot); }
+            get
+            {
+                return GetEquipped(ActiveSlot);
+            }
         }
 
         public float BurstRemaining
         {
-            get { return Mathf.Max(0f, nextBurstTime - Time.time); }
+            get
+            {
+                return Mathf.Max(0f, nextBurstTime - Time.time);
+            }
         }
 
         public float BurstDuration
@@ -175,6 +185,7 @@ namespace Talos.Weapons
             else
             {
                 nextShotTime = Time.time + Mathf.Max(0.1f, attack.cooldown);
+                PrimaryFired?.Invoke(direction.normalized);
             }
 
             return true;

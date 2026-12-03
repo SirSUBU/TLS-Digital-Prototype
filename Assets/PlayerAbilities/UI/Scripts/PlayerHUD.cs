@@ -105,6 +105,12 @@ namespace Talos.Abilities
                 {
                     AbilityDefinition ability = abilities.slots[index]?.startingAbility;
                     string title = ability == null ? "OPEN SLOT" : ability.displayName.ToUpperInvariant();
+
+                    if (ability != null && ability.activation != AbilityActivation.KeyPress)
+                    {
+                        key = "AUTO";
+                    }
+
                     cards[index].ShowAction(ability == null ? null : ability.icon,
                         title, key, 0f, 1f, ability != null);
                 }
@@ -174,6 +180,11 @@ namespace Talos.Abilities
                 }
                 else
                 {
+                    if (ability.activation != AbilityActivation.KeyPress)
+                    {
+                        key = "AUTO";
+                    }
+
                     abilitySlots[index].ShowAction(ability.icon, ability.displayName.ToUpperInvariant(), key,
                         abilities.GetCooldownRemaining(index), ability.cooldown, true);
                 }

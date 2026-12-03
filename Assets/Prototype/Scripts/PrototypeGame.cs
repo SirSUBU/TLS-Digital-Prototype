@@ -178,7 +178,7 @@ namespace Talos.Prototype
         {
             var keyboard = Keyboard.current;
 
-            if (keyboard != null && (Playing || State == RoundState.Ready))
+            if (Player.weapons == null && keyboard != null && (Playing || State == RoundState.Ready))
             {
                 if (keyboard.digit1Key.wasPressedThisFrame)
                 {
