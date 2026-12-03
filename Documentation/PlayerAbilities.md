@@ -7,11 +7,11 @@ Press Play, then any key. Aim with the mouse. **Q** fires Plasma Bolt; **E** fir
 ## Where to edit
 
 - **Player - Guns and Abilities** in the Hierarchy: movement, health, physics and the `PlayerAbilities` component. Its children are **Weapon** and **Ability Muzzle**.
-- **Ability HUD - Q E F**: only the extra slot display, using the original UI pack.
+- **Player HUD**: a saved Canvas with Health, Round Timer, Scrap and Kills, and Action Bar groups. Its reusable prefab is `Assets/PlayerAbilities/UI/PlayerHUD.prefab`.
 - `Assets/PlayerAbilities/Prefabs/PlayerWithAbilities.prefab`: a variant of the original Player prefab. When placing it in another scene, assign its **Game** field to that scene's Game Manager and update the manager/spawner player references.
 - `Assets/PlayerAbilities/Prefabs/Projectiles`: the three projectile prefabs, with editable animation frames and hit radius.
 - `Assets/PlayerAbilities/Data`: damage, speed, lifetime, spread, piercing and cooldown for each ability. The blank template is for another teammate's future projectile ability.
-- `Assets/PlayerAbilities/Scripts`: `AbilityDefinition` is the saved settings; `AbilityProjectile` moves/hits; `PlayerAbilities` handles slots, input and ownership; `AbilityHUD` draws the slots.
+- `Assets/PlayerAbilities/Scripts`: `AbilityDefinition` is the saved settings; `AbilityProjectile` moves/hits; `PlayerAbilities` handles slots, input and ownership; `UI/Scripts/PlayerHUD` updates the saved Canvas.
 
 Plasma pierces three enemies. Scatter fires five short-range shots. Heavy Missile is a strong straight shot, with no homing or explosion. Numbers are starting values for the team to tune.
 
@@ -39,3 +39,9 @@ Duplicate a data asset and projectile prefab, give the data a unique `abilityId`
 The original scene and Build Profiles were not changed. Select this ability scene in Build Profiles when building this feature for a teammate. Coordinate before changing the shared main scene.
 
 Projectile art: **Super Pixel Projectiles Pack 2 by Will Tice (Untied Games)**. Only the three selected animation sets were imported. Keep this credit in the game's final credits; the supplied license is in `Documentation/AssetSources/SuperPixelProjectilesPack2-license.txt`.
+
+## Scrap wallet
+
+Player Wallet on the player awards 10 scrap per real enemy defeat by default. Edit Starting Scrap and Scrap Per Kill in the Inspector. Retry resets the balance; pause preserves it. The shop validates the item and checks IsUnlocked before calling wallet.TrySpend(price), then abilities.Unlock(item). TrySpend returns false for an unaffordable or negative price. BalanceChanged updates other shop UI. Enemy cleanup never pays out.
+
+HUD icons come from Sci-Fi Pixel Art UI: Blue Skills 24 (dash), 46 (burst), 14 (kills), and Gold Skills 29 (scrap). The Canvas uses the supplied PixelDroid font through TextMesh Pro.
