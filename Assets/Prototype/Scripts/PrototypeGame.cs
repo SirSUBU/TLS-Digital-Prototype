@@ -109,55 +109,16 @@ namespace Talos.Prototype
             }
         }
 
-        // The spawner calls this for each new enemy. Give it prototype movement
-        // settings and health; EnemyAgent still handles its AI and death animation.
+        // Enemy prefabs own health and behavior tuning. The manager only connects
+        // damage to the enemy's existing death/spawner notifications.
         internal void ConfigureEnemy(EnemyAgent enemy)
         {
-            int startingHealth;
-            // Preserve the existing prototype tuning. All player pellets deal one HP.
-            const int meleeHealth = 3;
-            const float meleeSpeed = 2.5f;
-            const float rangedSpeed = 1.8f;
-            const float rangedRecovery = 1f;
-            switch (enemy.Kind)
+            PrototypeEnemyHealth health = enemy.GetComponent<PrototypeEnemyHealth>();
+            if (health == null)
             {
-                case EnemyKind.Melee:
-                    enemy.moveSpeed = meleeSpeed;
-                    enemy.recoverySeconds = 0.65f;
-                    startingHealth = meleeHealth;
-                    break;
-                case EnemyKind.Flamer:
-                    enemy.moveSpeed = rangedSpeed;
-                    enemy.recoverySeconds = rangedRecovery;
-                    enemy.rangedTiles = 3f;
-                    startingHealth = meleeHealth * 2;
-                    break;
-                case EnemyKind.MiniDrone:
-                    enemy.moveSpeed = rangedSpeed * 2f;
-                    enemy.recoverySeconds = rangedRecovery * 0.5f;
-                    enemy.rangedTiles = config.ranged.rangedTiles + 3f;
-                    enemy.tileWorldSize = config.ranged.tileWorldSize;
-                    enemy.projectileSpeedMultiplier = 1.25f;
-                    // Make the animation duration half the standard ranged animation,
-                    // so the full attack + recovery cycle is also half as long.
-                    if (enemy.attackClip != null && config.ranged.attackClip != null)
-                        enemy.attackPlaybackSpeed = enemy.attackClip.length / (config.ranged.attackClip.length * 0.5f);
-                    startingHealth = 1;
-                    break;
-                case EnemyKind.SpecialWalker:
-                    enemy.moveSpeed = meleeSpeed / 1.5f;
-                    enemy.recoverySeconds = 0.65f;
-                    startingHealth = meleeHealth * 5;
-                    break;
-                default:
-                    enemy.moveSpeed = rangedSpeed;
-                    enemy.recoverySeconds = rangedRecovery;
-                    startingHealth = 2;
-                    break;
+                health = enemy.gameObject.AddComponent<PrototypeEnemyHealth>();
             }
-
-            PrototypeEnemyHealth health = enemy.gameObject.AddComponent<PrototypeEnemyHealth>();
-            health.Initialize(enemy, startingHealth);
+            health.Initialize(enemy, enemy.startingHealth);
         }
 
         // Called by the spawner when an enemy dies. Count the kill and show a short flash.

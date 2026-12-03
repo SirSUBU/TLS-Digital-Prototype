@@ -30,13 +30,11 @@ namespace Talos.Enemies
         }
 
         public Phase[] phases;
-
         // Select by time rather than list position, so reordering Inspector rows
         // does not accidentally change when a phase begins.
         public Phase GetPhase(float elapsed)
         {
             Phase result = null;
-
             if (phases == null)
             {
                 return null;
@@ -44,8 +42,7 @@ namespace Talos.Enemies
 
             foreach (Phase phase in phases)
             {
-                if (phase != null && elapsed >= phase.startSeconds
-                    && (result == null || phase.startSeconds > result.startSeconds))
+                if (phase != null && elapsed >= phase.startSeconds && (result == null || phase.startSeconds > result.startSeconds))
                 {
                     result = phase;
                 }

@@ -4,11 +4,11 @@ Cheese Studio's digital prototype.
 
 ## Player ability work
 
-On `feature/player-abilities`, open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). Q fires Plasma; E fires Missile. Orbit Guard and Echo Shot run automatically. Pause to rearrange slots or click a gun card to change weapons. See [abilities](Documentation/PlayerAbilities.md), [weapons](Documentation/PlayerWeapons.md), and [upgrades / waves](Documentation/PlayerProgression.md) for editable assets and shop hooks.
+Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). Q fires Plasma; E fires Missile. Orbit Guard and Echo Shot run automatically. Pause to rearrange slots or click a gun card to change weapons. See [abilities](Documentation/PlayerAbilities.md), [weapons](Documentation/PlayerWeapons.md), [upgrades / waves](Documentation/PlayerProgression.md), and [enemies](Documentation/Enemies.md) for editable assets and shop hooks.
 
 ## Run it
 
-Use **Unity 6000.6.8f1**. Open `Assets/Prototype/Scenes/Prototype.unity`, press Play, then press any key. Survive for two minutes.
+Use **Unity 6000.6.8f1**. Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity`, press Play, then press any key. Survive for two minutes.
 
 The Player, Camera, Arena and Enemy Spawner are already in the scene. Select Player and press **F** to find it in Scene view. Teammates only need to pull `main`; the artwork and prefabs are included.
 

@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 1119056145993672537}
   - component: {fileID: 6744448765143763489}
   - component: {fileID: 2809979788154042195}
+  - component: {fileID: 1732718181221340983}
+  - component: {fileID: 4710378176782700647}
   m_Layer: 0
   m_Name: EliteFlameEnemy
   m_TagString: Untagged
@@ -194,19 +196,78 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemyAgent
   kind: 2
-  moveSpeed: 2.75
+  startingHealth: 6
+  attackStyle: 2
+  lockFacingDuringAttack: 1
+  useCommittedAim: 0
+  commitAttackOutsideRange: 0
+  keepIdleAnimation: 0
+  repositionDuringRecovery: 0
+  directionalAttacks:
+  - clip: {fileID: 7400000, guid: ecec7c6a101b4fbe94125d9f97d64313, type: 2}
+    animatorState: Base Layer.AttackN
+    angleThreshold: 67.5
+    useAnglesAboveThreshold: 1
+    mirrorWithAim: 0
+  - clip: {fileID: 7400000, guid: 5e4c39940cdc48b7bde41c64a18bd699, type: 2}
+    animatorState: Base Layer.AttackS
+    angleThreshold: -67.5
+    useAnglesAboveThreshold: 0
+    mirrorWithAim: 0
+  - clip: {fileID: 7400000, guid: 582c7f1fc018423dbb14c3dfee4d5477, type: 2}
+    animatorState: Base Layer.AttackNE
+    angleThreshold: 22.5
+    useAnglesAboveThreshold: 1
+    mirrorWithAim: 1
+  - clip: {fileID: 7400000, guid: 3e00827a32fe41e1a58052132f2ee6ee, type: 2}
+    animatorState: Base Layer.AttackSE
+    angleThreshold: -22.5
+    useAnglesAboveThreshold: 0
+    mirrorWithAim: 1
+  movementState: Base Layer.Movement
+  attackState: Base Layer.Attack
+  deathState: Base Layer.Death
+  fallbackAttackDuration: 0.8
+  fallbackImpactTime: 0.25
+  fallbackDeathDuration: 1
+  moveSpeed: 1.8
   meleeGapPixels: 3
   pixelsPerUnit: 32
   rangedTiles: 3
   tileWorldSize: 1
-  recoverySeconds: 0.35
+  recoverySeconds: 1
   attackClip: {fileID: 7400000, guid: b9123e4eef584301839007a8e95104b0, type: 2}
   deathClip: {fileID: 7400000, guid: 090d079ae9c64d4d80c1094d1cf2c3f7, type: 2}
   impactFrame: 7
   artworkFacesRight: 1
   projectilePrefab: {fileID: 0}
   muzzleOffset: 0.65
-  flameNClip: {fileID: 7400000, guid: ecec7c6a101b4fbe94125d9f97d64313, type: 2}
-  flameNEClip: {fileID: 7400000, guid: 582c7f1fc018423dbb14c3dfee4d5477, type: 2}
-  flameSClip: {fileID: 7400000, guid: 5e4c39940cdc48b7bde41c64a18bd699, type: 2}
-  flameSEClip: {fileID: 7400000, guid: 3e00827a32fe41e1a58052132f2ee6ee, type: 2}
+  attackPlaybackSpeed: 1
+  projectileSpeedMultiplier: 1
+  repositionInterval: 2.5
+  repositionDistance: 1.5
+--- !u!114 &1732718181221340983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4958353256057933836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75dbe3557b474584cbb67978cc851755, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemySpriteAttack
+  hitboxes: {fileID: 11400000, guid: c6f5eb71776893d4ca14f35f6438c97a, type: 2}
+--- !u!114 &4710378176782700647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4958353256057933836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebe80c0dd4de9cb4aad02207ba49fbc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Prototype.PrototypeEnemyHealth

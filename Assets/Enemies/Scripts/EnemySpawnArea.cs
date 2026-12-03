@@ -6,6 +6,7 @@ namespace Talos.Enemies
     public sealed class EnemySpawnArea : MonoBehaviour
     {
         public Vector2 size = new Vector2(34f, 26f);
+
         public Rect Bounds
         {
             get
@@ -15,6 +16,7 @@ namespace Talos.Enemies
                 return new Rect(center - safe / 2f, safe);
             }
         }
+
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.cyan;

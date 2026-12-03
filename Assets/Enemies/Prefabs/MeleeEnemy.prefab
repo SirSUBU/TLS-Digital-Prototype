@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3536505449323419555}
   - component: {fileID: 2967773570772283680}
   - component: {fileID: 2571489816231712068}
+  - component: {fileID: 8864783682090670038}
   m_Layer: 0
   m_Name: MeleeEnemy
   m_TagString: Untagged
@@ -194,15 +195,45 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemyAgent
   kind: 0
-  moveSpeed: 3.5
+  startingHealth: 3
+  attackStyle: 0
+  lockFacingDuringAttack: 0
+  useCommittedAim: 0
+  commitAttackOutsideRange: 0
+  keepIdleAnimation: 0
+  repositionDuringRecovery: 0
+  directionalAttacks: []
+  movementState: Base Layer.Movement
+  attackState: Base Layer.Attack
+  deathState: Base Layer.Death
+  fallbackAttackDuration: 0.8
+  fallbackImpactTime: 0.25
+  fallbackDeathDuration: 1
+  moveSpeed: 2.5
   meleeGapPixels: 3
   pixelsPerUnit: 32
   rangedTiles: 7
   tileWorldSize: 1
-  recoverySeconds: 0.25
+  recoverySeconds: 0.65
   attackClip: {fileID: 7400000, guid: ea7f1bd19686949eb93d6886a1b1fab5, type: 2}
   deathClip: {fileID: 7400000, guid: 940d47d5ed5604a20a976e325f558a82, type: 2}
   impactFrame: 4
   artworkFacesRight: 1
   projectilePrefab: {fileID: 0}
   muzzleOffset: 0.65
+  attackPlaybackSpeed: 1
+  projectileSpeedMultiplier: 1
+  repositionInterval: 2.5
+  repositionDistance: 1.5
+--- !u!114 &8864783682090670038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2929362701259314179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebe80c0dd4de9cb4aad02207ba49fbc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Prototype.PrototypeEnemyHealth
