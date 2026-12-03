@@ -142,6 +142,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6551039106988246794, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 1722359033191008824}
+    - target: {fileID: 6551039106988246794, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
       propertyPath: weapons
       value: 
       objectReference: {fileID: 379741467960932435}
@@ -174,6 +178,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5757545632743834954}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1722359033191008824}
   m_SourcePrefab: {fileID: 100100000, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
 --- !u!1 &4017278732607118420 stripped
 GameObject:
@@ -279,6 +286,31 @@ MonoBehaviour:
   abilities: {fileID: 2915798311030443211}
   weapons: {fileID: 379741467960932435}
   effectsParent: {fileID: 7506506564533066153}
+--- !u!114 &1722359033191008824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0059c893b79192a4c92db14c03c261f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerStats
+  baseStats: {fileID: 11400000, guid: f59056fb5ee916b4cb8a5d2b324c9231, type: 2}
+  catalog:
+  - {fileID: 11400000, guid: 52ea82427c076d540917394d167dcffc, type: 2}
+  - {fileID: 11400000, guid: 43faa1bb43e623f4dac8e4ac0e5dcdff, type: 2}
+  - {fileID: 11400000, guid: 17ffb2664ba453644b82c4c21ed5d12a, type: 2}
+  - {fileID: 11400000, guid: 7b1480d6fc0d5a04487200105e144db2, type: 2}
+  - {fileID: 11400000, guid: 3a707d849af3f6042b103e1b5bb9eb67, type: 2}
+  - {fileID: 11400000, guid: ed26a41f815929b43be8e10b9cf7ad3a, type: 2}
+  - {fileID: 11400000, guid: 3c92ec1745a784344831d218373812a1, type: 2}
+  startingSupportSlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!4 &4930481820954655809 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}

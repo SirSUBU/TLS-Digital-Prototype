@@ -98,7 +98,14 @@ namespace Talos.Abilities
                     continue;
                 }
 
-                nextHitTime[health] = Time.time + Mathf.Max(0.1f, settings.orbitHitInterval);
+                float interval = settings.orbitHitInterval;
+
+                if (game.Player.stats != null)
+                {
+                    interval = game.Player.stats.ProcInterval(interval);
+                }
+
+                nextHitTime[health] = Time.time + Mathf.Max(0.01f, interval);
                 health.Damage(settings.damage);
             }
         }

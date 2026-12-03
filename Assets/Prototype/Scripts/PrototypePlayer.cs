@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Talos.Enemies;
 using Talos.Weapons;
+using Talos.Progression;
 
 namespace Talos.Prototype
 {
@@ -21,6 +22,23 @@ namespace Talos.Prototype
 
         [Tooltip("Optional: configurable guns and bursts for the PlayerAbilities scene.")]
         public PlayerWeapons weapons;
+        public PlayerStats stats;
+
+        public int MaximumHealth
+        {
+            get
+            {
+                return stats == null ? MaxHealth : stats.MaximumHealth;
+            }
+        }
+
+        public float DashCooldownDuration
+        {
+            get
+            {
+                return stats == null ? DashCooldown : stats.baseStats.dashCooldown;
+            }
+        }
 
         [Header("Death animation")]
         [Min(1f)]
@@ -104,6 +122,14 @@ namespace Talos.Prototype
             body = GetComponent<Rigidbody2D>();
             playerRenderer = GetComponent<SpriteRenderer>();
             startingPosition = body.position;
+
+            if (stats != null)
+            {
+                stats.Initialize(game, this);
+                stats.StatsChanged += OnStatsChanged;
+            }
+
+            Health = MaximumHealth;
 
             // EnemyTarget is the connection to Uzziel's melee and laser attacks.
             Target = GetComponent<EnemyTarget>();
@@ -243,11 +269,13 @@ namespace Talos.Prototype
 
             if (Dashing)
             {
-                body.linearVelocity = dashDirection * DashSpeed;
+                float speed = stats == null ? DashSpeed : stats.baseStats.dashSpeed;
+                body.linearVelocity = dashDirection * speed;
             }
             else
             {
-                body.linearVelocity = movementInput * MoveSpeed;
+                float speed = stats == null ? MoveSpeed : stats.baseStats.moveSpeed;
+                body.linearVelocity = movementInput * speed;
             }
 
             // Walls handle normal movement. The clamp also catches a fast dash
@@ -275,8 +303,9 @@ namespace Talos.Prototype
                 dashDirection = aimDirection;
             }
 
-            dashEndTime = Time.time + DashDuration;
-            nextDashTime = Time.time + DashCooldown;
+            float duration = stats == null ? DashDuration : stats.baseStats.dashDuration;
+            dashEndTime = Time.time + duration;
+            nextDashTime = Time.time + DashCooldownDuration;
             return true;
         }
 
@@ -365,9 +394,11 @@ namespace Talos.Prototype
                 return;
             }
 
-            Health = Mathf.Max(0, Health - 1);
+            int damage = stats == null ? 1 : stats.IncomingDamage();
+            Health = Mathf.Max(0, Health - damage);
             hitFlashEndTime = Time.time + 0.16f;
-            invulnerableUntil = Time.time + 0.7f;
+            float protection = stats == null ? 0.7f : stats.baseStats.hitInvulnerability;
+            invulnerableUntil = Time.time + protection;
 
             if (Health == 0)
             {
@@ -386,10 +417,15 @@ namespace Talos.Prototype
         // not a hard-coded world position.
         public void ResetPilot()
         {
+            if (stats != null)
+            {
+                stats.ResetForNewRun();
+            }
+
             body.simulated = true;
             body.position = startingPosition;
             body.linearVelocity = Vector2.zero;
-            Health = MaxHealth;
+            Health = MaximumHealth;
             movementInput = Vector2.zero;
             aimDirection = Vector2.right;
 
@@ -413,6 +449,20 @@ namespace Talos.Prototype
             {
                 body.linearVelocity = Vector2.zero;
             }
+        }
+
+        public void Heal(int amount)
+        {
+            if (amount > 0 && game.Playing && Health > 0)
+            {
+                Health = Mathf.Min(MaximumHealth, Health + amount);
+            }
+        }
+
+        private void OnStatsChanged()
+        {
+            // Raising capacity does not heal. Swapping HP items cannot refill it.
+            Health = Mathf.Min(Health, MaximumHealth);
         }
 
         // Choose the sprite frames for the current action, then update the weapon.
@@ -505,6 +555,11 @@ namespace Talos.Prototype
         // Stop listening for hits when this player is removed or Play Mode ends.
         private void OnDestroy()
         {
+            if (stats != null)
+            {
+                stats.StatsChanged -= OnStatsChanged;
+            }
+
             if (Target != null)
             {
                 Target.HitRequested -= OnHit;

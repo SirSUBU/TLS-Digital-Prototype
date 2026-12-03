@@ -40,6 +40,8 @@ namespace Talos.Abilities
         public GameObject roundPrompt;
         public TMP_Text promptTitle;
         public TMP_Text promptDetail;
+        public Vector2 promptPosition = new Vector2(0f, 20f);
+        public Vector2 defeatPromptPosition = new Vector2(0f, 180f);
 
         private float scrapNoticeUntil;
         private int recentScrap;
@@ -137,10 +139,10 @@ namespace Talos.Abilities
 
         private void UpdateStatus()
         {
-            float health = game.Player.Health / (float)PrototypePlayer.MaxHealth;
+            float health = game.Player.Health / (float)game.Player.MaximumHealth;
             healthFill.fillAmount = health;
             healthFill.color = health <= 0.34f ? new Color(1f, 0.4f, 0.4f) : Color.white;
-            healthLabel.text = "HP " + game.Player.Health + " / " + PrototypePlayer.MaxHealth;
+            healthLabel.text = "HP " + game.Player.Health + " / " + game.Player.MaximumHealth;
 
             int seconds = Mathf.CeilToInt(game.Remaining);
             timerLabel.text = string.Format("{0:00}:{1:00}", seconds / 60, seconds % 60);
@@ -167,7 +169,7 @@ namespace Talos.Abilities
                 burst.ShowAction(burstIcon, "BURST", "RMB", game.Player.BurstRemaining, PrototypePlayer.BurstCooldown, true);
             }
 
-            dash.ShowAction(dashIcon, "DASH", "SHIFT", game.Player.DashRemaining, PrototypePlayer.DashCooldown, true);
+            dash.ShowAction(dashIcon, "DASH", "SHIFT", game.Player.DashRemaining, game.Player.DashCooldownDuration, true);
 
             for (int index = 0; index < abilitySlots.Length; index++)
             {
@@ -186,7 +188,7 @@ namespace Talos.Abilities
                     }
 
                     abilitySlots[index].ShowAction(ability.icon, ability.displayName.ToUpperInvariant(), key,
-                        abilities.GetCooldownRemaining(index), ability.cooldown, true);
+                        abilities.GetCooldownRemaining(index), abilities.GetCooldownDuration(index), true);
                 }
             }
         }
@@ -197,8 +199,8 @@ namespace Talos.Abilities
             // sits above it afterwards, rather than covering the last frame.
             roundPrompt.SetActive(!game.Playing && !game.Player.IsDying);
             RectTransform promptRect = (RectTransform)roundPrompt.transform;
-            float promptY = game.State == RoundState.Defeat ? 180f : 20f;
-            promptRect.anchoredPosition = new Vector2(0f, promptY);
+            promptRect.anchoredPosition = game.State == RoundState.Defeat
+                ? defeatPromptPosition : promptPosition;
 
             switch (game.State)
             {

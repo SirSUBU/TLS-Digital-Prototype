@@ -179,7 +179,7 @@ namespace Talos.Abilities
             activeProjectiles.RemoveAll(IsDestroyed);
             ProjectileVolley.Fire(game, ability, muzzle.position, direction, muzzleDistance, activeProjectiles);
 
-            readyAt[slotIndex] = Time.time + Mathf.Max(0.1f, ability.cooldown);
+            readyAt[slotIndex] = Time.time + GetCooldownDuration(slotIndex);
             abilityReadyAt[ability] = readyAt[slotIndex];
             return true;
         }
@@ -299,6 +299,23 @@ namespace Talos.Abilities
             equipped[second] = movedAbility;
             LoadoutChanged?.Invoke();
             return true;
+        }
+
+        public float GetCooldownDuration(int slotIndex)
+        {
+            AbilityDefinition ability = GetEquipped(slotIndex);
+
+            if (ability == null)
+            {
+                return 0f;
+            }
+
+            if (player.stats != null)
+            {
+                return player.stats.ProcInterval(ability.cooldown);
+            }
+
+            return Mathf.Max(0.1f, ability.cooldown);
         }
 
         public float GetCooldownRemaining(int slotIndex)

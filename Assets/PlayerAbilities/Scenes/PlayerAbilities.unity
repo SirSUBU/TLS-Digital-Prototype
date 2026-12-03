@@ -3001,6 +3001,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4791475188181831023, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: m_text
+      value: HP 60 / 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 4791475188181831023, guid: 9910e15499f48944ba2272e31911416d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}

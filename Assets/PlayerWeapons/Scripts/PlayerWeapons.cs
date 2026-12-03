@@ -88,7 +88,8 @@ namespace Talos.Weapons
                     return 0f;
                 }
 
-                return ActiveWeapon.burstAttack.cooldown;
+                float interval = ActiveWeapon.burstAttack.cooldown;
+                return game.Player.stats == null ? interval : game.Player.stats.ProcInterval(interval);
             }
         }
 
@@ -179,12 +180,17 @@ namespace Talos.Weapons
             {
                 // One burst timer belongs to the player, not the equipped gun.
                 // Selecting, replacing or dragging a gun never touches this time.
-                lastBurstDuration = Mathf.Max(0.1f, attack.cooldown);
+                lastBurstDuration = game.Player.stats == null
+                    ? Mathf.Max(0.1f, attack.cooldown)
+                    : game.Player.stats.ProcInterval(attack.cooldown);
                 nextBurstTime = Time.time + lastBurstDuration;
             }
             else
             {
-                nextShotTime = Time.time + Mathf.Max(0.1f, attack.cooldown);
+                float interval = game.Player.stats == null
+                    ? Mathf.Max(0.1f, attack.cooldown)
+                    : game.Player.stats.PrimaryInterval(attack.cooldown);
+                nextShotTime = Time.time + interval;
                 PrimaryFired?.Invoke(direction.normalized);
             }
 
