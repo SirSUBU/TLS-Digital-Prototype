@@ -213,12 +213,12 @@ namespace Talos.Prototype
                     TogglePause();
                 }
 
-                if ((State == RoundState.Ready || State == RoundState.Victory || State == RoundState.Defeat) && keyboard.enterKey.wasPressedThisFrame)
+                if (!Player.IsDying && (State == RoundState.Ready || State == RoundState.Victory || State == RoundState.Defeat) && keyboard.enterKey.wasPressedThisFrame)
                 {
                     StartRound();
                 }
 
-                if ((State == RoundState.Victory || State == RoundState.Defeat) && keyboard.rKey.wasPressedThisFrame)
+                if (!Player.IsDying && (State == RoundState.Victory || State == RoundState.Defeat) && keyboard.rKey.wasPressedThisFrame)
                 {
                     StartRound();
                 }

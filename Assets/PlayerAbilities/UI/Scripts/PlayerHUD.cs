@@ -193,7 +193,12 @@ namespace Talos.Abilities
 
         private void UpdatePrompt()
         {
-            roundPrompt.SetActive(!game.Playing);
+            // Keep the body visible during the death animation. The result panel
+            // sits above it afterwards, rather than covering the last frame.
+            roundPrompt.SetActive(!game.Playing && !game.Player.IsDying);
+            RectTransform promptRect = (RectTransform)roundPrompt.transform;
+            float promptY = game.State == RoundState.Defeat ? 180f : 20f;
+            promptRect.anchoredPosition = new Vector2(0f, promptY);
 
             switch (game.State)
             {

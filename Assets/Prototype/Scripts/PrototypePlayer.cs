@@ -22,6 +22,24 @@ namespace Talos.Prototype
         [Tooltip("Optional: configurable guns and bursts for the PlayerAbilities scene.")]
         public PlayerWeapons weapons;
 
+        [Header("Death animation")]
+        [Min(1f)]
+        public float deathFramesPerSecond = 12f;
+
+        public bool IsDying
+        {
+            get
+            {
+                if (Health > 0 || game == null || game.config.death == null)
+                {
+                    return false;
+                }
+
+                float duration = game.config.death.Length / Mathf.Max(1f, deathFramesPerSecond);
+                return Time.unscaledTime - deathTime < duration;
+            }
+        }
+
         // Other scripts can read Health, but only this script can change it.
         public int Health { get; private set; } = MaxHealth;
         public EnemyTarget Target { get; private set; }
@@ -353,8 +371,14 @@ namespace Talos.Prototype
 
             if (Health == 0)
             {
-                deathTime = Time.time;
+                deathTime = Time.unscaledTime;
+                dashEndTime = 0f;
+                hitFlashEndTime = 0f;
+                muzzleFlashEndTime = 0f;
+                body.linearVelocity = Vector2.zero;
+                body.simulated = false;
                 game.Finish(false);
+                AnimatePilot();
             }
         }
 
@@ -362,6 +386,7 @@ namespace Talos.Prototype
         // not a hard-coded world position.
         public void ResetPilot()
         {
+            body.simulated = true;
             body.position = startingPosition;
             body.linearVelocity = Vector2.zero;
             Health = MaxHealth;
@@ -421,7 +446,8 @@ namespace Talos.Prototype
                 if (Health == 0)
                 {
                     // Play death once, then hold its last frame.
-                    frameIndex = Mathf.Min(frames.Length - 1, (int)((Time.time - deathTime) * 12));
+                    float elapsed = Time.unscaledTime - deathTime;
+                    frameIndex = Mathf.Clamp((int)(elapsed * deathFramesPerSecond), 0, frames.Length - 1);
                 }
                 else
                 {
