@@ -93,6 +93,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2915798311030443211}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2798938790078964228}
   m_SourcePrefab: {fileID: 100100000, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
 --- !u!1 &4017278732607118420 stripped
 GameObject:
@@ -131,6 +134,21 @@ MonoBehaviour:
   - label: Future ability
     key: 20
     startingAbility: {fileID: 0}
+--- !u!114 &2798938790078964228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da41761b302d30c4eb9a3cd2132f56f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.PlayerWallet
+  game: {fileID: 0}
+  startingScrap: 0
+  scrapPerKill: 10
 --- !u!4 &4930481820954655809 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}

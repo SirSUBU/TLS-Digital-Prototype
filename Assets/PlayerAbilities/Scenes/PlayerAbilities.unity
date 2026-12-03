@@ -1158,6 +1158,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2798938790078964228, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
+      propertyPath: game
+      value: 
+      objectReference: {fileID: 1695769826}
     - target: {fileID: 2915798311030443211, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
       propertyPath: game
       value: 
