@@ -2,6 +2,10 @@
 
 Cheese Studio's digital prototype.
 
+## Player ability work
+
+On `feature/player-abilities`, open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). Q fires Plasma, E fires Missile, and F is reserved for a future/purchased ability. See [the short ability guide](Documentation/PlayerAbilities.md) for prefabs and shop hooks.
+
 ## Run it
 
 Use **Unity 6000.6.8f1**. Open `Assets/Prototype/Scenes/Prototype.unity`, press Play, then press any key. Survive for two minutes.
