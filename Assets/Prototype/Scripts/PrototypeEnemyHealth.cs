@@ -6,7 +6,8 @@ namespace Talos.Prototype
     // Adds hit points to an enemy while keeping Uzziel's existing death behavior.
     public sealed class PrototypeEnemyHealth : MonoBehaviour
     {
-        public int Remaining { get; private set; }
+        // Keep fractional damage so small bonuses are not rounded away.
+        public float Remaining { get; private set; }
 
         private EnemyAgent enemy;
         private SpriteRenderer spriteRenderer;
@@ -30,7 +31,7 @@ namespace Talos.Prototype
 
         // Subtract damage and briefly tint the sprite. Let EnemyAgent.Defeat notify
         // the spawner and play the death animation instead of deleting it here.
-        public void Damage(int amount)
+        public void Damage(float amount)
         {
             if (enemy == null || enemy.IsDefeated || amount <= 0)
             {

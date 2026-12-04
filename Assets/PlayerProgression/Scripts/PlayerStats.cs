@@ -9,6 +9,7 @@ namespace Talos.Progression
     public class PlayerStats : MonoBehaviour
     {
         public PlayerBaseStats baseStats;
+        public PlayerExperience experience;
         public StatUpgrade[] catalog;
         [Tooltip("Array size is the number of support slots. Empty entries are intentional.")]
         public StatUpgrade[] startingSupportSlots;
@@ -22,6 +23,7 @@ namespace Talos.Progression
         private readonly Dictionary<StatUpgrade, float> powerUps = new Dictionary<StatUpgrade, float>();
         private readonly List<StatUpgrade> expired = new List<StatUpgrade>();
         private float healingProgress;
+        private float regenerationStartsAt;
 
         public bool CanEditSupport
         {
@@ -44,6 +46,14 @@ namespace Talos.Progression
             get
             {
                 return Mathf.Max(1, baseStats.maxHealth + Mathf.RoundToInt(Bonus(PlayerStat.MaxHealth)));
+            }
+        }
+
+        public float DamageMultiplier
+        {
+            get
+            {
+                return Mathf.Max(0f, 1f + Bonus(PlayerStat.AttackDamage));
             }
         }
 
@@ -71,10 +81,43 @@ namespace Talos.Progression
             }
         }
 
+        public float HealthPerSecond
+        {
+            get
+            {
+                return Mathf.Max(0f, baseStats.healthPerSecond + Bonus(PlayerStat.HealthPerSecond));
+            }
+        }
+
+        public float RegenerationWait
+        {
+            get
+            {
+                return Mathf.Max(0f, regenerationStartsAt - Time.time);
+            }
+        }
+
+        // Call only after real damage, not after an ignored hit during invulnerability.
+        public void NotifyDamageTaken()
+        {
+            regenerationStartsAt = Time.time + baseStats.regenerationDelay;
+            healingProgress = 0f;
+        }
+
+        public void RefreshStats()
+        {
+            StatsChanged?.Invoke();
+        }
+
         public void Initialize(PrototypeGame run, PrototypePlayer owner)
         {
             game = run;
             player = owner;
+            if (experience != null)
+            {
+                experience.Initialize(run, owner, this);
+            }
+
             game.StateChanged += OnRoundStateChanged;
             ResetForNewRun();
         }
@@ -91,7 +134,11 @@ namespace Talos.Progression
 
         public int IncomingDamage()
         {
-            return Mathf.Max(1, Mathf.CeilToInt(baseStats.incomingHitDamage * (1f - DamageReduction)));
+            float seconds = game == null ? 0f : game.Elapsed;
+            float scale = baseStats.incomingDamageScale == null ? 1f
+                : Mathf.Max(0.1f, baseStats.incomingDamageScale.Evaluate(seconds));
+            float damage = baseStats.incomingHitDamage * scale * (1f - DamageReduction);
+            return Mathf.Max(1, Mathf.RoundToInt(damage));
         }
 
         public int GetRank(StatUpgrade upgrade)
@@ -185,7 +232,7 @@ namespace Talos.Progression
 
         private float Bonus(PlayerStat stat)
         {
-            float result = 0f;
+            float result = experience == null ? 0f : experience.Bonus(stat);
 
             if (equipped != null)
             {
@@ -242,7 +289,12 @@ namespace Talos.Progression
                 return;
             }
 
-            healingProgress += Mathf.Max(0f, Bonus(PlayerStat.HealthPerSecond)) * Time.deltaTime;
+            if (Time.time < regenerationStartsAt)
+            {
+                return;
+            }
+
+            healingProgress += HealthPerSecond * Time.deltaTime;
             int amount = Mathf.FloorToInt(healingProgress);
 
             if (amount > 0)
@@ -254,6 +306,12 @@ namespace Talos.Progression
 
         public void ResetForNewRun()
         {
+            if (experience != null)
+            {
+                experience.ResetForNewRun();
+            }
+
+            regenerationStartsAt = 0f;
             ranks.Clear();
             powerUps.Clear();
             healingProgress = 0f;

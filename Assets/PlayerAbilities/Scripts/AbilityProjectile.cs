@@ -124,7 +124,7 @@ namespace Talos.Abilities
                 // Reuse the existing damage component. Uzziel's AI still owns
                 // enemy death, animations and the spawner's defeat notification.
                 hitEnemies.Add(health);
-                health.Damage(ability.damage);
+                health.Damage(game.Player.AttackDamage(ability.damage));
 
                 if (hitEnemies.Count >= ability.enemiesPerProjectile)
                 {
