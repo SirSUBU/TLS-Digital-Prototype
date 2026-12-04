@@ -27,6 +27,12 @@ public static class EnemyWaveSetup
             schedule = ScriptableObject.CreateInstance<EnemyWaveSchedule>();
             schedule.endlessSurvival = true;
             schedule.bossPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Enemies/Prefabs/BossHenEnemy.prefab").GetComponent<EnemyAgent>();
+            schedule.groups = new[]
+            {
+                Group(config.melee, EnemyWaveSchedule.Formation.Cluster, 0.3f, 6, 7),
+                Group(config.ranged, EnemyWaveSchedule.Formation.Cluster, 0.3f, 6, 7),
+                Group(config.miniDrone, EnemyWaveSchedule.Formation.CrossingSwarm, 0.4f, 10, 15)
+            };
             schedule.phases = new[]
             {
                 Phase("Opening", 0f, 4, 21, 0.4f, Choice(config.melee, 50f), Choice(config.ranged, 50f)),
@@ -44,6 +50,19 @@ public static class EnemyWaveSetup
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
+    }
+
+    private static EnemyWaveSchedule.GroupRule Group(EnemyAgent prefab,
+        EnemyWaveSchedule.Formation formation, float chance, int minimum, int maximum)
+    {
+        return new EnemyWaveSchedule.GroupRule
+        {
+            prefab = prefab,
+            formation = formation,
+            chance = chance,
+            minimumCount = minimum,
+            maximumCount = maximum
+        };
     }
 
     private static EnemyWaveSchedule.SpawnChoice Choice(EnemyAgent prefab, float weight)

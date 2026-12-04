@@ -76,12 +76,27 @@ namespace Talos.Enemies
             public int groupSize;
             public bool swarm;
         }
+
         private readonly Queue<ReplacementEvent> replacements = new Queue<ReplacementEvent>();
         private readonly List<List<EnemyAgent>> swarms = new List<List<EnemyAgent>>();
         private EnemyAgent activeBoss;
         private float nextBossTime;
-        private bool Survival => waveSchedule != null && waveSchedule.endlessSurvival;
-        private float RoundElapsed => Time.time - roundStartTime;
+
+        private bool Survival
+        {
+            get
+            {
+                return waveSchedule != null && waveSchedule.endlessSurvival;
+            }
+        }
+
+        private float RoundElapsed
+        {
+            get
+            {
+                return Time.time - roundStartTime;
+            }
+        }
 
         private bool running;
         private float nextAttempt;
@@ -164,6 +179,7 @@ namespace Talos.Enemies
                 UpdateSurvival();
                 return;
             }
+
             UpdateWavePhase();
             int limit = phase == null ? maxAlive : phase.maxAlive;
             if (pending <= 0 || alive.Count >= limit || Time.time < nextAttempt || playerCamera == null || spawnArea == null)
@@ -193,7 +209,11 @@ namespace Talos.Enemies
             agent.Defeated += HandleDefeat;
             agent.Removed += HandleRemoval;
             agent.ProjectileLaunched += TrackProjectile;
-            if (heading.HasValue && end.HasValue) agent.ConfigureSwarm(heading.Value, end.Value);
+            if (heading.HasValue && end.HasValue)
+            {
+                agent.ConfigureSwarm(heading.Value, end.Value);
+            }
+
             EnemySpawned?.Invoke(agent);
             return agent;
         }
@@ -202,14 +222,22 @@ namespace Talos.Enemies
         {
             phase = waveSchedule.GetPhase(RoundElapsed);
             CleanupSwarms();
+            EnsureRegularPopulation();
             // Boss scheduling is independent from ordinary population/queued kills.
-            if (activeBoss == null && RoundElapsed >= nextBossTime && waveSchedule.bossPrefab != null &&
-                TryFindSpawn(out Vector2 bossLocation, 3.4f, 1.2f))
+            if (activeBoss == null
+                && RoundElapsed >= nextBossTime
+                && waveSchedule.bossPrefab != null
+                && TryFindSpawn(out Vector2 bossLocation, waveSchedule.bossSpawnPadding, waveSchedule.bossSpawnRadius))
             {
                 activeBoss = SpawnAgent(waveSchedule.bossPrefab, bossLocation);
                 nextBossTime = float.PositiveInfinity;
             }
-            if (replacements.Count == 0 || Time.time < nextAttempt) return;
+
+            if (replacements.Count == 0 || Time.time < nextAttempt)
+            {
+                return;
+            }
+
             nextAttempt = Time.time + Mathf.Max(0.05f, phase == null ? spawnInterval : phase.spawnInterval);
             ReplacementEvent request = replacements.Peek();
             if (request.first == null)
@@ -217,42 +245,78 @@ namespace Talos.Enemies
                 request.first = ChoosePrefab();
                 if (request.allowGroup && RoundElapsed >= waveSchedule.groupsStartSeconds)
                 {
-                    if ((request.first.Kind == EnemyKind.Melee || request.first.Kind == EnemyKind.Ranged) &&
-                        UnityEngine.Random.value < waveSchedule.commonClusterChance)
-                        request.groupSize = UnityEngine.Random.Range(6, 8);
-                    else if (request.first.Kind == EnemyKind.MiniDrone && UnityEngine.Random.value < waveSchedule.miniSwarmChance)
+                    EnemyWaveSchedule.GroupRule group = waveSchedule.FindGroup(request.first);
+                    if (group != null && UnityEngine.Random.value < group.chance)
                     {
-                        request.groupSize = UnityEngine.Random.Range(10, 16);
-                        request.swarm = true;
+                        int minimum = Mathf.Max(1, group.minimumCount);
+                        request.groupSize = UnityEngine.Random.Range(minimum, Mathf.Max(minimum, group.maximumCount) + 1);
+                        request.swarm = group.formation == EnemyWaveSchedule.Formation.CrossingSwarm;
                     }
                 }
             }
+
             if (request.groupSize > 0)
             {
-                bool completed = request.swarm ? TrySpawnSwarm(request.first, request.groupSize)
-                    : TrySpawnCluster(request.first, request.groupSize);
+                bool completed = request.swarm ? TrySpawnSwarm(request.first, request.groupSize) : TrySpawnCluster(request.first, request.groupSize);
                 if (!completed)
                 {
                     replacements.Dequeue();
                     replacements.Enqueue(request);
                     return;
                 }
+
                 pending -= request.count;
                 replacements.Dequeue();
                 return;
             }
+
             if (!TryFindSpawn(out Vector2 location))
             {
                 replacements.Dequeue();
                 replacements.Enqueue(request);
                 return;
             }
+
             SpawnAgent(request.first, location);
             request.count--;
             pending--;
             request.first = null;
             request.allowGroup = false; // group lottery only once per kill event
-            if (request.count == 0) replacements.Dequeue();
+            if (request.count == 0)
+            {
+                replacements.Dequeue();
+            }
+        }
+
+        // Swarms are temporary hazards. Their departure must not remove the
+        // only source of future kill-triggered waves. Refill with ordinary copies.
+        private void EnsureRegularPopulation()
+        {
+            int regularCount = 0;
+            foreach (EnemyAgent enemy in alive)
+            {
+                if (enemy != null && !enemy.IsDefeated && !enemy.IsSwarmMember && enemy != activeBoss)
+                {
+                    regularCount++;
+                }
+            }
+
+            // Count guaranteed ordinary spawns already queued, including refills.
+            // A blocked group request must not prevent this recovery path.
+            foreach (ReplacementEvent request in replacements)
+            {
+                if (!request.allowGroup && request.groupSize == 0)
+                {
+                    regularCount += request.count;
+                }
+            }
+
+            int missing = Mathf.Max(1, waveSchedule.minimumRegularEnemies) - regularCount;
+            if (missing > 0)
+            {
+                replacements.Enqueue(new ReplacementEvent { count = missing, allowGroup = false });
+                pending += missing;
+            }
         }
 
         private bool TrySpawnCluster(EnemyAgent prefab, int count)
@@ -260,24 +324,51 @@ namespace Talos.Enemies
             // All members must fit before any are instantiated. Keep the whole
             // formation outside the view and don't silently reduce its size.
             Plane[] planes = GeometryUtility.CalculateFrustumPlanes(playerCamera);
-            float spacing = Mathf.Max(occupancyRadius * 2f, 1.35f);
-            for (int attempt = 0; attempt < 20; attempt++)
+            float spacing = Mathf.Max(occupancyRadius * 2f, waveSchedule.clusterSpacing);
+            int ringCount = Mathf.Max(1, count - 1);
+            float radius = ringCount <= 2 ? spacing
+                : Mathf.Max(spacing, spacing / (2f * Mathf.Sin(Mathf.PI / ringCount)));
+            for (int attempt = 0; attempt < waveSchedule.clusterPlacementAttempts; attempt++)
             {
-                if (!TryFindSpawn(out Vector2 center, offscreenPadding + spacing, occupancyRadius)) return false;
-                List<Vector2> points = new List<Vector2> { center };
+                if (!TryFindSpawn(out Vector2 center, offscreenPadding + radius, occupancyRadius))
+                {
+                    return false;
+                }
+
+                List<Vector2> points = new List<Vector2>
+                {
+                    center
+                };
                 float angle = UnityEngine.Random.value * Mathf.PI * 2f;
                 for (int i = 0; i < count - 1; i++)
                 {
-                    float a = angle + i * Mathf.PI * 2f / 6f;
-                    points.Add(center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * spacing);
+                    float a = angle + i * Mathf.PI * 2f / Mathf.Max(1, count - 1);
+                    points.Add(center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius);
                 }
+
                 bool valid = true;
                 foreach (Vector2 point in points)
-                    if (!ValidSpawn(point, offscreenPadding, occupancyRadius, planes)) { valid = false; break; }
-                if (!valid) continue;
-                foreach (Vector2 point in points) SpawnAgent(prefab, point);
+                {
+                    if (!ValidSpawn(point, offscreenPadding, occupancyRadius, planes))
+                    {
+                        valid = false;
+                        break;
+                    }
+                }
+
+                if (!valid)
+                {
+                    continue;
+                }
+
+                foreach (Vector2 point in points)
+                {
+                    SpawnAgent(prefab, point);
+                }
+
                 return true;
             }
+
             return false;
         }
 
@@ -287,7 +378,7 @@ namespace Talos.Enemies
             // A route is fixed in world space, from one map edge to the opposite.
             // Use an extended entrance/exit so the formation is entirely off camera.
             Vector2 entrance, exit;
-            float margin = 5f;
+            float margin = waveSchedule.swarmEdgeMargin;
             switch (UnityEngine.Random.Range(0, 4))
             {
                 case 0:
@@ -299,24 +390,29 @@ namespace Talos.Enemies
                     exit = new Vector2(bounds.xMin - margin, bounds.yMin - margin);
                     break;
                 case 2:
-                    float y = Mathf.Clamp(target.transform.position.y, bounds.yMin + 2f, bounds.yMax - 2f);
+                    float y = Mathf.Clamp(target.transform.position.y, bounds.yMin + waveSchedule.swarmSideInset, bounds.yMax - waveSchedule.swarmSideInset);
                     entrance = new Vector2(bounds.xMin - margin, y);
                     exit = new Vector2(bounds.xMax + margin, y);
                     break;
                 default:
-                    float otherY = Mathf.Clamp(target.transform.position.y, bounds.yMin + 2f, bounds.yMax - 2f);
+                    float otherY = Mathf.Clamp(target.transform.position.y, bounds.yMin + waveSchedule.swarmSideInset, bounds.yMax - waveSchedule.swarmSideInset);
                     entrance = new Vector2(bounds.xMax + margin, otherY);
                     exit = new Vector2(bounds.xMin - margin, otherY);
                     break;
             }
+
             Vector2 heading = (exit - entrance).normalized;
             Vector2 side = new Vector2(-heading.y, heading.x);
             List<EnemyAgent> group = new List<EnemyAgent>();
             for (int i = 0; i < count; i++)
             {
-                Vector2 offset = side * ((i % 5 - 2) * 0.65f) - heading * ((i / 5) * 0.7f);
+                int columns = Mathf.Max(1, waveSchedule.swarmColumns);
+                float column = i % columns - (columns - 1) * 0.5f;
+                int row = i / columns;
+                Vector2 offset = side * (column * waveSchedule.swarmColumnSpacing) - heading * (row * waveSchedule.swarmRowSpacing);
                 group.Add(SpawnAgent(prefab, entrance + offset, heading, exit + offset));
             }
+
             swarms.Add(group);
             return true;
         }
@@ -330,17 +426,35 @@ namespace Talos.Enemies
                 bool finished = true;
                 foreach (EnemyAgent agent in group)
                 {
-                    if (agent == null || agent.IsDefeated) continue;
-                    Bounds box = new Bounds(agent.transform.position, Vector3.one * 1.5f);
-                    if (!agent.SwarmCrossed || GeometryUtility.TestPlanesAABB(planes, box)) { finished = false; break; }
+                    if (agent == null || agent.IsDefeated)
+                    {
+                        continue;
+                    }
+
+                    Bounds box = new Bounds(agent.transform.position, Vector3.one * waveSchedule.swarmVisibilitySize);
+                    if (!agent.SwarmCrossed || GeometryUtility.TestPlanesAABB(planes, box))
+                    {
+                        finished = false;
+                        break;
+                    }
                 }
-                if (!finished) continue;
+
+                if (!finished)
+                {
+                    continue;
+                }
+
                 foreach (EnemyAgent agent in group)
                 {
-                    if (agent == null || agent.IsDefeated) continue;
+                    if (agent == null || agent.IsDefeated)
+                    {
+                        continue;
+                    }
+
                     alive.Remove(agent);
                     agent.Despawn();
                 }
+
                 swarms.RemoveAt(i);
             }
         }
@@ -445,33 +559,59 @@ namespace Talos.Enemies
         {
             Rect bounds = spawnArea.Bounds;
             location = default;
-            if (bounds.width <= pad * 2 || bounds.height <= pad * 2) return false;
+            if (bounds.width <= pad * 2 || bounds.height <= pad * 2)
+            {
+                return false;
+            }
+
             Plane[] planes = GeometryUtility.CalculateFrustumPlanes(playerCamera);
             for (int i = 0; i < placementAttempts; i++)
             {
-                Vector2 p = new Vector2(UnityEngine.Random.Range(bounds.xMin + pad, bounds.xMax - pad),
+                Vector2 p = new Vector2(
+                    UnityEngine.Random.Range(bounds.xMin + pad, bounds.xMax - pad),
                     UnityEngine.Random.Range(bounds.yMin + pad, bounds.yMax - pad));
-                if (!ValidSpawn(p, pad, radius, planes)) continue;
+                if (!ValidSpawn(p, pad, radius, planes))
+                {
+                    continue;
+                }
+
                 location = p;
                 return true;
             }
+
             return false;
         }
 
         private bool ValidSpawn(Vector2 p, float pad, float radius, Plane[] planes)
         {
             Rect bounds = spawnArea.Bounds;
-            if (p.x < bounds.xMin + pad || p.x > bounds.xMax - pad ||
-                p.y < bounds.yMin + pad || p.y > bounds.yMax - pad) return false;
+            if (p.x < bounds.xMin + pad || p.x > bounds.xMax - pad || p.y < bounds.yMin + pad || p.y > bounds.yMax - pad)
+            {
+                return false;
+            }
+
             Vector2 player = target.transform.position;
-            if ((p - player).sqrMagnitude < minimumPlayerDistance * minimumPlayerDistance) return false;
+            if ((p - player).sqrMagnitude < minimumPlayerDistance * minimumPlayerDistance)
+            {
+                return false;
+            }
+
             Bounds visibleTest = new Bounds(new Vector3(p.x, p.y, 0f), new Vector3(pad * 2f, pad * 2f, 0.1f));
-            if (GeometryUtility.TestPlanesAABB(planes, visibleTest)) return false;
+            if (GeometryUtility.TestPlanesAABB(planes, visibleTest))
+            {
+                return false;
+            }
+
             foreach (Collider2D c in Physics2D.OverlapCircleAll(p, radius))
             {
-                if (c.GetComponentInParent<EnemyAgent>() != null || c.GetComponentInParent<EnemyTarget>() != null ||
-                    (blockedSpawnLayers.value & (1 << c.gameObject.layer)) != 0) return false;
+                if (c.GetComponentInParent<EnemyAgent>() != null
+                    || c.GetComponentInParent<EnemyTarget>() != null
+                    || (blockedSpawnLayers.value & (1 << c.gameObject.layer)) != 0)
+                {
+                    return false;
+                }
             }
+
             return true;
         }
 
@@ -488,7 +628,7 @@ namespace Talos.Enemies
                 if (agent == activeBoss)
                 {
                     activeBoss = null;
-                    nextBossTime = RoundElapsed + waveSchedule.bossRespawnSeconds;
+                    nextBossTime = waveSchedule.repeatBoss ? RoundElapsed + waveSchedule.bossRespawnSeconds : float.PositiveInfinity;
                 }
                 else if (!agent.IsSwarmMember)
                 {
