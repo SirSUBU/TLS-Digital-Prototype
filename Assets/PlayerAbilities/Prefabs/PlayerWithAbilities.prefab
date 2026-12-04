@@ -211,24 +211,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 270e6239c35971a4092631a3c9f11dbe, type: 2}
   - {fileID: 11400000, guid: cbf14b9e07a0d00438c8e7a539c7fbfe, type: 2}
   - {fileID: 11400000, guid: 3406d6f76f233c6468b78dbc13c0900c, type: 2}
-  startingUnlocked:
-  - {fileID: 11400000, guid: 5d30bb1ca22cd8046941162878c684a8, type: 2}
-  - {fileID: 11400000, guid: 270e6239c35971a4092631a3c9f11dbe, type: 2}
-  - {fileID: 11400000, guid: cbf14b9e07a0d00438c8e7a539c7fbfe, type: 2}
-  - {fileID: 11400000, guid: 3406d6f76f233c6468b78dbc13c0900c, type: 2}
+  startingUnlocked: []
   slots:
-  - label: Plasma
+  - label: Slot 1
     key: 31
-    startingAbility: {fileID: 11400000, guid: 5d30bb1ca22cd8046941162878c684a8, type: 2}
-  - label: Missile
+    startingAbility: {fileID: 0}
+  - label: Slot 2
     key: 19
-    startingAbility: {fileID: 11400000, guid: 270e6239c35971a4092631a3c9f11dbe, type: 2}
-  - label: Orbit Guard
+    startingAbility: {fileID: 0}
+  - label: Slot 3
     key: 20
-    startingAbility: {fileID: 11400000, guid: cbf14b9e07a0d00438c8e7a539c7fbfe, type: 2}
-  - label: Echo Shot
+    startingAbility: {fileID: 0}
+  - label: Slot 4
     key: 21
-    startingAbility: {fileID: 11400000, guid: 3406d6f76f233c6468b78dbc13c0900c, type: 2}
+    startingAbility: {fileID: 0}
 --- !u!114 &2798938790078964228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,8 +263,6 @@ MonoBehaviour:
   startingUnlocked:
   - {fileID: 11400000, guid: 5fa0dfb91422a20408df83a8413c6d8a, type: 2}
   - {fileID: 11400000, guid: a8d39726eb40ef348bbb6e74250e507f, type: 2}
-  - {fileID: 11400000, guid: 49bc76a2271499e43841140ec8cb8ccf, type: 2}
-  - {fileID: 11400000, guid: 003de4c08e3d7e8438704b3e5a94b5ba, type: 2}
   slots:
   - key: 41
     startingWeapon: {fileID: 11400000, guid: 5fa0dfb91422a20408df83a8413c6d8a, type: 2}

@@ -4,7 +4,7 @@ Cheese Studio's digital prototype.
 
 ## Player ability work
 
-Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). Q fires Plasma; E fires Missile. Orbit Guard and Echo Shot run automatically. Pause to rearrange slots or click a gun card to change weapons. See [abilities](Documentation/PlayerAbilities.md), [weapons](Documentation/PlayerWeapons.md), [upgrades / waves](Documentation/PlayerProgression.md), and [enemies](Documentation/Enemies.md) for editable assets and shop hooks.
+Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abilities > Open Ability Scene**). You start with the Rifle and Shotgun (1 / 2). Buy Plasma Bolt, Echo Shot, Orbit Guard and Heavy Missile from the shop (B); they fill the Q / E / F / G slots. Pause to rearrange slots. See [abilities](Documentation/PlayerAbilities.md), [weapons](Documentation/PlayerWeapons.md), [upgrades / waves](Documentation/PlayerProgression.md), [shop](Documentation/Shop.md), and [enemies](Documentation/Enemies.md) for editable assets and shop hooks.
 
 ## Run it
 
