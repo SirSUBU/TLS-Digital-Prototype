@@ -1,31 +1,31 @@
 # Editing enemies
 
-Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` for the integrated game.
+Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity`.
 
-- `Assets/Enemies/Prefabs`: open an enemy prefab to change health, movement, range, attack timing, or behavior in **Enemy Agent**. The Game Manager no longer replaces these values at spawn time.
-- `Assets/PlayerAbilities/Data/EnemyWaves.asset`: edit when enemies appear, their weights, spawn spacing and replacement thresholds. Add a prefab to a phase to introduce another enemy.
-- `Assets/Enemies/Data/FlameHitboxes.asset`: saved damage rectangles for each flame sprite. These preserve the original hit shapes. **Enemy Sprite Attack** on the flame prefab reads this asset; it does not depend on artwork filenames.
+- `Assets/Enemies/Prefabs`: health, movement, range and timing live on each prefab's **Enemy Agent**. The Game Manager does not override them.
+- `Assets/PlayerAbilities/Data/EnemyWaves.asset`: phase times, weights, replacement counts, group sizes/chances/spacing, and the boss encounter.
+- `Assets/Enemies/Data/FlameHitboxes.asset`: saved flame damage shapes keyed by sprite references, not filenames.
 
-To add a variant, duplicate the closest prefab, choose Contact, Projectile or Sprite Area, and assign its art/animation/projectile references. Most variants use the generic attack style; Boss Hen and the Mini Drone have dedicated behavior for radial attacks and repositioning/swarm movement. Directional attacks are checked top to bottom; angles are measured from horizontal toward up/down.
+## Behavior components
 
-`EnemyAgent` handles movement, attack timing and defeat. `EnemyProjectile` handles enemy shots. `EnemySpawner` owns spawned enemies and clears them on retry. `PrototypeEnemyHealth` connects player damage to defeat and the scrap reward. Changing an enemy prefab's starting health changes spawned copies.
+`EnemyAgent` handles pursuit, attack timing and defeat. Choose Contact, Projectile or Sprite Area for normal attacks. The enemy kind is an event label; it no longer selects boss or drone behavior.
 
-For new sprite attacks, create a Sprite Attack Hitboxes asset and fill its frames, or select it and use **Talos > Enemies > Rebuild Selected Attack Hitboxes**. The optional generator selects pixels by color and replaces all saved rectangles. Review the generated shapes: body details can share the attack color. Do not rebuild the existing flame asset just to rename artwork.
+**Enemy Attack Cycle** on BossHenEnemy handles radial and close-range attacks. Edit its clips, state name, ring count/radius, walking distance and muzzle position. Both attacks use Enemy Agent's impact frame (16). The Animator's actual state duration controls release timing, including trimmed clips.
 
-The old prototype scene still supports its original spawn settings. Use the wave schedule for new content. Editor builders recreate demo assets; normal gameplay does not need them.
+**Enemy Swarm Movement** is saved disabled on MiniDroneEnemy. The spawner enables it only on crossing-swarm copies. Those copies move straight, do not shoot, and can deal one contact hit each. Ordinary drones use Enemy Agent's reposition-after-every-attack and attack-outside-range settings.
 
-## Endless survival
+**Health Bar** is a saved child of BossHenEnemy. Expand it to edit the white frame, red fill and left-edge fill pivot. **Enemy Health Bar** updates the fill; **Prototype Enemy Health** holds the reference. The same component can be added to another enemy without a kind check.
 
-The integrated scene uses the existing `EnemyWaves.asset` with **Endless Survival** enabled. The old demo scene still uses its original spawner when no schedule is assigned. The HUD now counts elapsed active play time. Pause freezes all milestones.
+## Survival settings
 
-- 0–19 seconds: common melee/ranged only (50/50); opening count retains scene's 4–5.
-- 20–29 seconds: 35/35/10/12/8 (melee/ranged/flame/mini/walker). At 30 seconds: 30/30/14/16/10.
-- From 30 seconds, the first enemy selection for a kill event has a 30% common-cluster chance (6–7 of same type), or a 40% mini-swarm chance (10–15). These override the entire ordinary replacement batch. A cluster is placed as a unit offscreen; blocked requests are retried.
-- Survivors counted after a kill: at or below 10, spawn 2; at 40 seconds the threshold becomes 20. From 120 seconds spawn 3 at/below threshold, +1 per further minute. Above threshold spawn 1. No hard maximum applies to survival, including groups. Legacy targetAlive/maxAlive settings apply only to old wave behavior.
-- Solo mini drones finish each attack, choose a random nearby legal position (including closer/farther), complete movement, then attack. No old range-ring restriction after first attack; blocked destinations may cause recovery in place.
-- Swarms cross the map without shooting or pursuing, using trigger colliders so they fly across walls. Each can give one standard melee hit, respecting existing defense/invulnerability. Defeated members award normal scrap; their kills do not request replacements. Surviving members despawn as a group after reaching the opposite edge and leaving the camera.
-- Boss Hen has 100 HP, 1.4 units/sec movement, melee edge-gap initiation, 12–16 distance-based walking steps (0.55 units/step), a 12-shot radial attack, and an aimed shoulder-drone projectile. Both release at animation frame 16 and play through before movement. Boss projectiles use existing laser speed and player hit logic. First spawn at or after 120s (as soon as safe offscreen placement exists); respawn 120s after defeat, not on fixed global intervals. No ordinary replacements from boss defeat. White/red health bar uses existing sprite material.
+- Common melee/ranged start immediately. Other normal enemies enter the pool at 20 seconds; their weights increase at 30 seconds.
+- Group rules reference prefabs. From 30 seconds, common enemies have a 30% chance of a 6-7 enemy cluster; mini drones have a 40% chance of a 10-15 drone crossing swarm.
+- At/below 10 survivors, a normal kill requests 2 replacements. At 40 seconds the threshold becomes 20. At 120 seconds replacements become 3 and stay at 3. Above the threshold, a kill requests 1.
+- Groups replace an ordinary kill batch. Departing swarms do not award kills or scrap. A configurable minimum of regular enemies refills without rolling groups, so swarms cannot leave the ordinary spawn loop empty.
+- Boss Hen first appears at 120 seconds with 100 HP. Repeat Boss is off by default. Ordinary enemies continue after its defeat.
+- Target Alive and Max Alive are legacy wave settings; endless survival uses the replacement thresholds and regular-enemy minimum instead. The threshold is not a hard population cap.
+- Pause freezes progression; retry clears enemies/projectiles and restarts the timer at zero.
 
-Boss artwork uses 109 frames from the provided Livery 1 pack; the idle/jump folders are intentionally unused. Tune boss health, speed, clips, ring count/radius, step distance, muzzle and bar offset on BossHenEnemy.prefab.
+For another variant, duplicate the closest prefab and change its references/settings. Add it to a phase and, optionally, a group rule. Normal play needs no Editor builder.
 
-Open **Talos > Enemies > Validate Survival Configuration** to check the saved phase/boss references and boundary math, then test actual gameplay in PlayerAbilities.unity. This is an edit-mode check, not a substitute for Play Mode.
+The optional **Rebuild Selected Attack Hitboxes** menu replaces a selected hitbox asset using its source clips and pixel color. Review generated shapes before saving; body details can share the flame color. Renaming artwork does not require a rebuild.
