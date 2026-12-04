@@ -37,7 +37,7 @@ namespace Talos.Prototype
         public Texture2D selectedSlot;
         public Font font;
 
-        [Header("Round duration in seconds")]
+        [Header("Legacy round duration (not used to end survival rounds)")]
         public float roundSeconds = 120f;
     }
 }

@@ -54,7 +54,10 @@ namespace Talos.Prototype
             }
         }
 
-        public float Remaining { get; private set; }
+        public float Elapsed { get; private set; }
+
+        // Kept for old external callers; survival no longer ends at this duration.
+        public float Remaining => Mathf.Max(0f, config.roundSeconds - Elapsed);
 
         public int Kills { get; private set; }
 
@@ -87,7 +90,7 @@ namespace Talos.Prototype
 
             Time.timeScale = 1f;
             Application.targetFrameRate = 120;
-            Remaining = config.roundSeconds;
+            Elapsed = 0f;
 
             // Scene objects are authored and saved in the Editor. Runtime only
             // connects gameplay callbacks; it never recreates the level/player.
@@ -134,7 +137,7 @@ namespace Talos.Prototype
         }
 
         // Unity calls Update every frame. Read start/pause/retry input here, then
-        // subtract the time since the last frame from the round timer.
+        // add active gameplay time to the survival timer.
         private void Update()
         {
             var keyboard = Keyboard.current;
@@ -190,12 +193,7 @@ namespace Talos.Prototype
                 return;
             }
 
-            Remaining = Mathf.Max(0, Remaining - Time.deltaTime);
-
-            if (Remaining <= 0)
-            {
-                Finish(true);
-            }
+            Elapsed += Time.deltaTime;
         }
 
         // LateUpdate runs after the other Update methods. Follow the player after
@@ -256,7 +254,7 @@ namespace Talos.Prototype
             }
 
             Kills = 0;
-            Remaining = config.roundSeconds;
+            Elapsed = 0f;
             Player.ResetPilot();
             View.transform.position = new Vector3(Player.transform.position.x,
                 Player.transform.position.y,
@@ -290,7 +288,7 @@ namespace Talos.Prototype
                 return;
             }
 
-            // Death takes priority if the last hit arrives on the timer's final frame.
+            // Preserve the explicit finish API for callers; the timer never calls it.
             bool win = survived && Player.Health > 0;
             Player.Target.IsTargetable = false;
             Spawner.StopRound();

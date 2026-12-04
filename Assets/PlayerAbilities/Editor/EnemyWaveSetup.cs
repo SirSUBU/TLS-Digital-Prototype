@@ -25,18 +25,15 @@ public static class EnemyWaveSetup
         {
             PrototypeConfig config = game.config;
             schedule = ScriptableObject.CreateInstance<EnemyWaveSchedule>();
+            schedule.endlessSurvival = true;
+            schedule.bossPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Enemies/Prefabs/BossHenEnemy.prefab").GetComponent<EnemyAgent>();
             schedule.phases = new[]
             {
-                Phase("Opening", 0f, 4, 6, 0.8f, Choice(config.melee, 1f)),
-                Phase("Ranged enemies", 25f, 7, 9, 0.65f,
-                    Choice(config.melee, 65f), Choice(config.ranged, 35f)),
-                Phase("Drone pressure", 50f, 10, 12, 0.5f,
-                    Choice(config.melee, 45f), Choice(config.ranged, 30f), Choice(config.miniDrone, 25f)),
-                Phase("Flame enemies", 80f, 12, 15, 0.4f,
-                    Choice(config.melee, 35f), Choice(config.ranged, 25f), Choice(config.miniDrone, 25f), Choice(config.flamer, 15f)),
-                Phase("Last stand", 105f, 15, 18, 0.3f,
-                    Choice(config.melee, 25f), Choice(config.ranged, 20f), Choice(config.miniDrone, 25f),
-                    Choice(config.flamer, 20f), Choice(config.specialWalker, 10f))
+                Phase("Opening", 0f, 4, 21, 0.4f, Choice(config.melee, 50f), Choice(config.ranged, 50f)),
+                Phase("Expanded pool", 20f, 4, 21, 0.4f, Choice(config.melee, 35f), Choice(config.ranged, 35f),
+                    Choice(config.flamer, 10f), Choice(config.miniDrone, 12f), Choice(config.specialWalker, 8f)),
+                Phase("Escalation", 30f, 4, 21, 0.3f, Choice(config.melee, 30f), Choice(config.ranged, 30f),
+                    Choice(config.flamer, 14f), Choice(config.miniDrone, 16f), Choice(config.specialWalker, 10f))
             };
             AssetDatabase.CreateAsset(schedule, path);
         }

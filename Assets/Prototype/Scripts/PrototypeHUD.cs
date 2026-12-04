@@ -59,7 +59,7 @@ namespace Talos.Prototype
 
             DrawHealth();
 
-            int seconds = Mathf.CeilToInt(game.Remaining);
+            int seconds = Mathf.FloorToInt(game.Elapsed);
             GUI.Label(new Rect(1160, 18, 110, 30), $"{seconds / 60:00}:{seconds % 60:00}", centered);
 
             // The two slots stay near the bottom center.

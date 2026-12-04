@@ -65,7 +65,7 @@ public static class PlayerHUDSetup
 
         RectTransform timer = Rect("Round Timer", root.transform, new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(112f, 56f));
         Image("Panel", timer, panel, new Vector2(56f, -28f), new Vector2(112f, 56f));
-        hud.timerLabel = Label("Time Remaining", timer, "02:00", new Vector2(56f, -28f), new Vector2(100f, 40f), 28);
+        hud.timerLabel = Label("Elapsed Time", timer, "00:00", new Vector2(56f, -28f), new Vector2(100f, 40f), 28);
 
         RectTransform stats = Rect("Scrap and Kills", root.transform, Vector2.one, new Vector2(-24f, -24f), new Vector2(224f, 80f));
         Image("Panel", stats, panel, new Vector2(112f, -40f), new Vector2(224f, 80f));

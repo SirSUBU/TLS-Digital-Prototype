@@ -124,11 +124,11 @@ namespace Talos.Prototype
             Check(!game.Player.TryDash(), "dash cannot bypass cooldown");
             yield return new WaitForSeconds(0.25f);
             game.Player.StopMoving();
-            float time = game.Remaining;
+            float time = game.Elapsed;
             float cooldown = game.Player.BurstRemaining;
             game.TogglePause();
             yield return new WaitForSecondsRealtime(0.25f);
-            Check(Mathf.Abs(game.Remaining - time) < 0.001f && Mathf.Abs(game.Player.BurstRemaining - cooldown) < 0.001f,
+            Check(Mathf.Abs(game.Elapsed - time) < 0.001f && Mathf.Abs(game.Player.BurstRemaining - cooldown) < 0.001f,
                 "pause freezes timer and cooldowns");
             Check(!game.Player.TryShoot(Vector2.right, false), "pause blocks weapons");
             game.TogglePause();
@@ -157,8 +157,8 @@ namespace Talos.Prototype
             game.config.roundSeconds = 0.35f;
             game.StartRound();
             yield return new WaitForSeconds(0.5f);
-            Check(game.State == RoundState.Victory && !game.Spawner.IsRunning && game.Spawner.AliveCount == 0,
-                "timer completion stops and clears enemy round");
+            Check(game.Playing && game.Spawner.IsRunning && game.Elapsed >= 0.35f,
+                "elapsed timer continues past the former time limit");
             game.config.roundSeconds = 120;
             game.StartRound();
             yield return new WaitForSeconds(0.75f);

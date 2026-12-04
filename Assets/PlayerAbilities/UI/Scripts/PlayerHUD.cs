@@ -144,7 +144,7 @@ namespace Talos.Abilities
             healthFill.color = health <= 0.34f ? new Color(1f, 0.4f, 0.4f) : Color.white;
             healthLabel.text = "HP " + game.Player.Health + " / " + game.Player.MaximumHealth;
 
-            int seconds = Mathf.CeilToInt(game.Remaining);
+            int seconds = Mathf.FloorToInt(game.Elapsed);
             timerLabel.text = string.Format("{0:00}:{1:00}", seconds / 60, seconds % 60);
             killsLabel.text = "KILLS  " + game.Kills;
             scrapLabel.text = "SCRAP  " + (wallet == null ? 0 : wallet.Balance);
