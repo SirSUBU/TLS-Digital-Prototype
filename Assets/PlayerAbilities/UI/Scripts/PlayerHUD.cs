@@ -38,6 +38,7 @@ namespace Talos.Abilities
 
         [Header("Small round prompt")]
         public GameObject roundPrompt;
+        public GameObject statsPanel;
         public TMP_Text promptTitle;
         public TMP_Text promptDetail;
         public Vector2 promptPosition = new Vector2(0f, 20f);
@@ -197,7 +198,8 @@ namespace Talos.Abilities
         {
             // Keep the body visible during the death animation. The result panel
             // sits above it afterwards, rather than covering the last frame.
-            roundPrompt.SetActive(!game.Playing && !game.Player.IsDying);
+            roundPrompt.SetActive(!game.Playing && !game.Player.IsDying
+                && (statsPanel == null || !statsPanel.activeSelf));
             RectTransform promptRect = (RectTransform)roundPrompt.transform;
             promptRect.anchoredPosition = game.State == RoundState.Defeat
                 ? defeatPromptPosition : promptPosition;

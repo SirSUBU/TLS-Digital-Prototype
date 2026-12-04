@@ -106,7 +106,7 @@ namespace Talos.Abilities
                 }
 
                 nextHitTime[health] = Time.time + Mathf.Max(0.01f, interval);
-                health.Damage(settings.damage);
+                health.Damage(game.Player.AttackDamage(settings.damage));
             }
         }
 

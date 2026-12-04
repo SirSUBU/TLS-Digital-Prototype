@@ -29,6 +29,11 @@ namespace Talos.Prototype
         [SerializeField] private AudioClip deathSound;
         [SerializeField, Range(0f, 1f)] private float deathVolume = 1f;
 
+        public float AttackDamage(float baseDamage)
+        {
+            return baseDamage * (stats == null ? 1f : stats.DamageMultiplier);
+        }
+
         public int MaximumHealth
         {
             get
@@ -405,6 +410,10 @@ namespace Talos.Prototype
 
             int damage = stats == null ? 1 : stats.IncomingDamage();
             Health = Mathf.Max(0, Health - damage);
+            if (stats != null)
+            {
+                stats.NotifyDamageTaken();
+            }
             hitFlashEndTime = Time.time + 0.16f;
             float protection = stats == null ? 0.7f : stats.baseStats.hitInvulnerability;
             invulnerableUntil = Time.time + protection;

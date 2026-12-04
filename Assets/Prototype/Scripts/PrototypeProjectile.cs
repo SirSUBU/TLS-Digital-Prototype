@@ -87,7 +87,7 @@ namespace Talos.Prototype
 
                 if (health != null)
                 {
-                    health.Damage(1);
+                    health.Damage(game.Player.AttackDamage(1));
                 }
 
                 PrototypeEffect.Flash(closestHit.point,
