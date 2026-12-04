@@ -186,6 +186,10 @@ public static class ShopSetup
         catalog = ScriptableObject.CreateInstance<ShopCatalog>();
         catalog.entries = new[]
         {
+            Gun("Rifle", 100),
+            Gun("Shotgun", 100),
+            Gun("Shuriken", 120),
+            Gun("Kunai", 140),
             Ability("PlasmaBolt", 150, ShopRarity.Common),
             Ability("EchoShot", 200, ShopRarity.Common),
             Ability("OrbitGuard", 300, ShopRarity.Rare),
@@ -200,6 +204,17 @@ public static class ShopSetup
         };
         AssetDatabase.CreateAsset(catalog, CatalogPath);
         return catalog;
+    }
+
+    private static ShopEntry Gun(string name, int price)
+    {
+        string path = "Assets/PlayerWeapons/Data/" + name + "/" + name + ".asset";
+        return new ShopEntry
+        {
+            weapon = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(path),
+            price = price,
+            priceIncreasePerRank = 0
+        };
     }
 
     private static ShopEntry Ability(string name, int price, ShopRarity rarity)

@@ -18,7 +18,32 @@ MonoBehaviour:
   rareColor: {r: 0.56, g: 0.27, b: 0.88, a: 1}
   legendaryColor: {r: 0.91, g: 0.64, b: 0.23, a: 1}
   highlightColor: {r: 0.31, g: 0.76, b: 0.97, a: 1}
+  weaponResaleFraction: 0.5
   entries:
+  - ability: {fileID: 0}
+    weapon: {fileID: 11400000, guid: 5fa0dfb91422a20408df83a8413c6d8a, type: 2}
+    upgrade: {fileID: 0}
+    price: 100
+    priceIncreasePerRank: 0
+    rarity: 0
+  - ability: {fileID: 0}
+    weapon: {fileID: 11400000, guid: a8d39726eb40ef348bbb6e74250e507f, type: 2}
+    upgrade: {fileID: 0}
+    price: 100
+    priceIncreasePerRank: 0
+    rarity: 0
+  - ability: {fileID: 0}
+    weapon: {fileID: 11400000, guid: 49bc76a2271499e43841140ec8cb8ccf, type: 2}
+    upgrade: {fileID: 0}
+    price: 120
+    priceIncreasePerRank: 0
+    rarity: 0
+  - ability: {fileID: 0}
+    weapon: {fileID: 11400000, guid: 003de4c08e3d7e8438704b3e5a94b5ba, type: 2}
+    upgrade: {fileID: 0}
+    price: 140
+    priceIncreasePerRank: 0
+    rarity: 0
   - ability: {fileID: 11400000, guid: 5d30bb1ca22cd8046941162878c684a8, type: 2}
     weapon: {fileID: 0}
     upgrade: {fileID: 0}

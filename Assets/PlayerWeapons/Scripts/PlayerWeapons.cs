@@ -231,6 +231,39 @@ namespace Talos.Weapons
             return added;
         }
 
+        public bool CanSell(WeaponDefinition weapon)
+        {
+            return EquipmentChangesAllowed && IsUnlocked(weapon) && unlocked.Count > 1;
+        }
+
+        public bool TrySell(WeaponDefinition weapon)
+        {
+            if (!CanSell(weapon))
+            {
+                return false;
+            }
+
+            unlocked.Remove(weapon);
+            int slot = Array.IndexOf(equipped, weapon);
+            if (slot >= 0)
+            {
+                equipped[slot] = null;
+                if (slot == ActiveSlot)
+                {
+                    ActiveSlot = Array.FindIndex(equipped, gun => gun != null);
+                    if (ActiveSlot < 0)
+                    {
+                        // The remaining gun may be owned but not on the action bar.
+                        equipped[slot] = Array.Find(catalog, IsUnlocked);
+                        ActiveSlot = slot;
+                    }
+                }
+            }
+
+            LoadoutChanged?.Invoke();
+            return true;
+        }
+
         public bool CanEquip(int slot, WeaponDefinition weapon)
         {
             if (!EquipmentChangesAllowed || !IsValidSlot(slot) || !IsUnlocked(weapon))

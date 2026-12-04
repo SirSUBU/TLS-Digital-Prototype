@@ -155,6 +155,17 @@ namespace Talos.Shop
 
             ShopItemState state = shop.GetState(selected.Entry);
 
+            if (state == ShopItemState.Owned && selected.Entry.weapon != null)
+            {
+                if (shop.TrySell(selected.Entry))
+                {
+                    ShowFeedback("Sold " + selected.Entry.DisplayName, buyEnabledColor);
+                }
+
+                Refresh();
+                return;
+            }
+
             if (!shop.TryBuy(selected.Entry))
             {
                 ShowFeedback(Reason(state), new Color(1f, 0.45f, 0.4f));
@@ -180,10 +191,18 @@ namespace Talos.Shop
 
             ShopItemState state = selected == null ? ShopItemState.Unavailable : shop.GetState(selected.Entry);
             bool canBuy = state == ShopItemState.Available;
-            buyButton.interactable = canBuy;
-            buyImage.color = canBuy ? buyEnabledColor : buyDisabledColor;
+            bool sellingGun = state == ShopItemState.Owned && selected.Entry.weapon != null;
+            bool canSell = sellingGun && shop.weapons.CanSell(selected.Entry.weapon);
+            buyButton.interactable = canBuy || canSell;
+            buyImage.color = buyButton.interactable ? buyEnabledColor : buyDisabledColor;
             buyTitle.text = selected != null && selected.Entry.Category == ShopCategory.Boosts ? "Activate" : "Buy";
             buyDetail.text = selected == null ? "Select an item" : Reason(state);
+
+            if (sellingGun)
+            {
+                buyTitle.text = "Sell";
+                buyDetail.text = canSell ? "Get " + shop.GetSalePrice(selected.Entry) + " scrap" : "Keep one gun";
+            }
 
             if (Time.unscaledTime >= feedbackUntil)
             {

@@ -157,6 +157,10 @@ namespace Talos.Shop
         [Tooltip("Colour for numbers in descriptions, e.g. 10% or 8 seconds.")]
         public Color highlightColor = new Color(0.31f, 0.76f, 0.97f);
 
+        [Range(0f, 1f)]
+        [Tooltip("Fraction of a primary weapon's purchase price returned when sold.")]
+        public float weaponResaleFraction = 0.5f;
+
         [Header("Items for sale")]
         public ShopEntry[] entries;
 

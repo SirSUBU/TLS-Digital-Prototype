@@ -256,6 +256,28 @@ namespace Talos.Shop
             return wallet.CanAfford(GetPrice(entry)) ? ShopItemState.Available : ShopItemState.TooExpensive;
         }
 
+        public int GetSalePrice(ShopEntry entry)
+        {
+            return Mathf.FloorToInt(GetPrice(entry) * Mathf.Clamp01(catalog.weaponResaleFraction));
+        }
+
+        public bool TrySell(ShopEntry entry)
+        {
+            if (!IsOpen || catalog == null || catalog.entries == null || Array.IndexOf(catalog.entries, entry) < 0
+                || entry == null || entry.weapon == null || GetState(entry) != ShopItemState.Owned)
+            {
+                return false;
+            }
+
+            if (!weapons.TrySell(entry.weapon))
+            {
+                return false;
+            }
+
+            wallet.AddScrap(GetSalePrice(entry));
+            return true;
+        }
+
         public bool TryBuy(ShopEntry entry)
         {
             if (!IsOpen || GetState(entry) != ShopItemState.Available)
