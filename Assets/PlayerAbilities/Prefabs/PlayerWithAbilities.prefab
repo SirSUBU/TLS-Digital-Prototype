@@ -181,6 +181,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1722359033191008824}
+    - targetCorrespondingSourceObject: {fileID: 7831775819125184713, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8609145084280325560}
   m_SourcePrefab: {fileID: 100100000, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}
 --- !u!1 &4017278732607118420 stripped
 GameObject:
@@ -299,6 +302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerStats
   baseStats: {fileID: 11400000, guid: f59056fb5ee916b4cb8a5d2b324c9231, type: 2}
+  experience: {fileID: 8609145084280325560}
   catalog:
   - {fileID: 11400000, guid: 52ea82427c076d540917394d167dcffc, type: 2}
   - {fileID: 11400000, guid: 43faa1bb43e623f4dac8e4ac0e5dcdff, type: 2}
@@ -311,6 +315,19 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+--- !u!114 &8609145084280325560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4017278732607118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e02f259e73227ec4f9caa574603dc5da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerExperience
+  settings: {fileID: 11400000, guid: a47d3491adb52fd43b269811d886f0f4, type: 2}
 --- !u!4 &4930481820954655809 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2241847249215813852, guid: 2ab4951644056124b9b3f5b1d312bbae, type: 3}

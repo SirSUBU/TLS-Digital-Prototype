@@ -13,9 +13,35 @@ MonoBehaviour:
   m_Name: PlayerBaseStats
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerBaseStats
   maxHealth: 60
-  incomingHitDamage: 10
+  incomingHitDamage: 6
   hitInvulnerability: 0.7
   maximumDamageReduction: 0.75
+  healthPerSecond: 0.5
+  regenerationDelay: 4
+  incomingDamageScale:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 90
+      value: 1
+      inSlope: 0
+      outSlope: 0.0023809525
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 300
+      value: 1.5
+      inSlope: 0.0023809525
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   moveSpeed: 5.4
   dashSpeed: 17
   dashDuration: 0.18

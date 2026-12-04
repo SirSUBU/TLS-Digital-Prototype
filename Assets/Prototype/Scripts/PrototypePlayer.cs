@@ -405,6 +405,10 @@ namespace Talos.Prototype
 
             int damage = stats == null ? 1 : stats.IncomingDamage();
             Health = Mathf.Max(0, Health - damage);
+            if (stats != null)
+            {
+                stats.NotifyDamageTaken();
+            }
             hitFlashEndTime = Time.time + 0.16f;
             float protection = stats == null ? 0.7f : stats.baseStats.hitInvulnerability;
             invulnerableUntil = Time.time + protection;

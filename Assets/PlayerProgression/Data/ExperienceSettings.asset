@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0397bb68d3d6b42499fc20b0d2da2a8d, type: 3}
+  m_Name: ExperienceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.ExperienceSettings
+  firstLevelExperience: 20
+  extraExperiencePerLevel: 15
+  maximumLevel: 20
+  experiencePerKill: 5
+  bonuses:
+  - stat: 0
+    amountPerLevel: 5
+  - stat: 1
+    amountPerLevel: 0.04
+  - stat: 2
+    amountPerLevel: 0.04
+  - stat: 4
+    amountPerLevel: 0.05
+  healOnLevelUp: 5

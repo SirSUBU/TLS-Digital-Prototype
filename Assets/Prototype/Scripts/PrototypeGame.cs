@@ -76,6 +76,7 @@ namespace Talos.Prototype
         public const float ArenaHeight = 36f;
 
         public event Action<RoundState> StateChanged;
+        public event Action RoundStarted;
 
         // Unity calls Awake once when the scene starts. Connect the saved scene objects
         // and subscribe to the spawner events before the player can start a round.
@@ -261,6 +262,7 @@ namespace Talos.Prototype
                 View.transform.position.z);
             SetState(RoundState.Playing);
             Spawner.BeginRound();
+            RoundStarted?.Invoke();
         }
 
         // Time.timeScale controls how fast game time passes. Zero pauses physics
