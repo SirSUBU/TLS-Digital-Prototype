@@ -16,7 +16,7 @@ The Player, Camera, Arena and Enemy Spawner are already in the scene. Select Pla
 
 - WASD / arrows: move. Mouse: aim. Left click: shoot.
 - 1 / 2: switch guns. Right click: burst.
-- Shift / Space: dash. Escape / P: pause.
+- Shift / Space: dash. Escape / P: pause. Tab: player stats.
 - R / Enter: retry after the round ends.
 
 ## Where things are

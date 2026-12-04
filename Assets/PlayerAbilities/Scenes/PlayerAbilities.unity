@@ -2043,6 +2043,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1162965144}
   m_CullTransparentMesh: 1
+--- !u!1 &1296944673
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1296944675}
+  - component: {fileID: 1296944674}
+  m_Layer: 0
+  m_Name: Health Drops
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1296944674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296944673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c73c8b9b4d710946baf015e7ae7910b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.HealthDropSpawner
+  game: {fileID: 1695769826}
+  settings: {fileID: 11400000, guid: 8e584c5a37e79b141ade300d526f85e8, type: 2}
+  pickupPrefab: {fileID: 6135437269309085339, guid: c677f4f424d5f7946ba2e9f22f0f4d12, type: 3}
+  arena: {fileID: 1907661106}
+  blockedLayers:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!4 &1296944675
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296944673}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1440305853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2755,6 +2806,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 059dda08114b49142b43dac248e8c3b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Weapons.PlayerWeapons
+--- !u!114 &1363152329938866101 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8609145084280325560, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
+  m_PrefabInstance: {fileID: 1363152329938866098}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e02f259e73227ec4f9caa574603dc5da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerExperience
 --- !u!114 &3461159730759561203 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1386723013726367618, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
@@ -2788,6 +2850,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da41761b302d30c4eb9a3cd2132f56f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Abilities.PlayerWallet
+--- !u!114 &3461159730759561212 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1722359033191008824, guid: 8396e049244abb94e90afa0b2cd368c7, type: 3}
+  m_PrefabInstance: {fileID: 1363152329938866098}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0059c893b79192a4c92db14c03c261f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Progression.PlayerStats
 --- !u!1001 &5801781378053011213
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3372,6 +3445,18 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9158126603437418039, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: game
+      value: 
+      objectReference: {fileID: 1695769826}
+    - target: {fileID: 9158126603437418039, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 3461159730759561212}
+    - target: {fileID: 9158126603437418039, guid: 9910e15499f48944ba2272e31911416d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 1363152329938866101}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -3391,3 +3476,4 @@ SceneRoots:
   - {fileID: 14218375}
   - {fileID: 5801781378053011213}
   - {fileID: 1668181281}
+  - {fileID: 1296944675}

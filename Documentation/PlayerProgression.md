@@ -6,7 +6,7 @@ Use the PlayerAbilities scene. All new settings are saved assets; no setup menu 
 
 Select the player's **Player Stats** component. `Assets/PlayerProgression/Data/PlayerBaseStats.asset` holds health, incoming damage, movement, dash timing, rate limits and defense caps.
 
-The baseline is **60 HP / 10 damage per hit**, preserving the previous six-hit health pool. Primary fire rate and proc rate start at 1x. Attack assets still hold each attack's base interval, damage and projectile settings.
+The baseline is **60 HP / 6 damage per hit**. Incoming damage stays flat for 90 seconds, then gradually reaches 9 HP at five minutes. Edit the damage curve to change this pacing. Primary fire rate and proc rate start at 1x. Attack assets still hold each attack's base interval, damage and projectile settings.
 
 - **Fire rate** affects normal primary shots.
 - **Proc rate** affects weapon bursts, active abilities, Echo Shot and orbit repeat-hit intervals.
@@ -27,7 +27,18 @@ Overdrive grants +40% fire rate for 8 seconds; Guard grants 35% damage reduction
 - `TryUpgrade(item)` grants the next owned rank. `TryEquip(slot, item)` equips an owned support item while not playing; `TryUnequip(slot)` clears it. `GetRank` and `GetEquipped` provide UI state.
 - `TryApplyPowerUp(item)` starts a timed buff; `PowerUpRemaining(item)` supplies its timer. Call this from a future pickup or approved shop purchase.
 - Subscribe to `StatsChanged` to refresh UI. Retry resets ranks, equipment and temporary buffs to the configured defaults.
-- Pause before equipping. The Player Stats Inspector has clearly labeled preview buttons during Play; they do not spend scrap. No shop prices, pickup spawning or purchase screen are included here.
+- Pause before equipping. The Player Stats Inspector has clearly labeled preview buttons during Play; they do not spend scrap. Shop prices and the purchase screen are still separate from this system.
+
+## Recovery, XP and stats
+
+- **Recovery:** 0.5 HP/second after four seconds without taking damage. Recovery upgrades add to this rate and use the same delay. Tune these in `Data/PlayerBaseStats.asset`.
+- **Health packs:** two appear at the start; another is attempted every 25 seconds, with a limit of five. Enemy kills have a 12% drop chance. `Data/HealthDrops.asset` controls spawning. `Prefabs/HealthPickup.prefab` controls the 12 HP heal, collection radius and 45-second lifetime. Full-health players leave packs for later.
+- **Levels:** each kill gives 5 XP, separately from scrap. Level 2 needs 20 XP; each following level needs 15 more. Each level adds 5 max HP, 4% fire rate, 4% ability rate and 0.05 HP/second, plus a 5 HP heal. Edit `Data/ExperienceSettings.asset` to change rewards, thresholds or the level cap.
+- **Stats:** Tab or the Stats button opens the panel and pauses. Closing it resumes only if the panel caused the pause. It shows current health, recovery, incoming damage, attack rates, defense and movement speed.
+
+XP, level bonuses and health packs reset on retry. Level bonuses use no support slots and do not reset attack cooldowns. Other features can award XP through `PlayerExperience.GrantExperience(amount)` during play.
+
+In the Hierarchy, **Health Drops** owns the pickup instances. The player's **Player Experience** component holds the XP settings. The saved **Player HUD** prefab contains the experience meter, Stats button and Player Stats panel; its **Player Progress HUD** component connects them. Data and pickup paths above are under `Assets/PlayerProgression`.
 
 ## Enemy progression
 
