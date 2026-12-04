@@ -24,6 +24,11 @@ namespace Talos.Prototype
         public PlayerWeapons weapons;
         public PlayerStats stats;
 
+        [Header("Sounds and sound settings")]
+        [SerializeField, Range(0f, 1f)] private float attackVolume = 1f;
+        [SerializeField] private AudioClip deathSound;
+        [SerializeField, Range(0f, 1f)] private float deathVolume = 1f;
+
         public int MaximumHealth
         {
             get
@@ -95,6 +100,7 @@ namespace Talos.Prototype
         private PrototypeGame game;
         private Rigidbody2D body;
         private SpriteRenderer playerRenderer;
+        private AudioSource audioSource;
 
         // Movement directions and the position to return to on retry.
         private Vector2 startingPosition;
@@ -121,6 +127,7 @@ namespace Talos.Prototype
             game = owner;
             body = GetComponent<Rigidbody2D>();
             playerRenderer = GetComponent<SpriteRenderer>();
+            audioSource = GetComponent<AudioSource>();
             startingPosition = body.position;
 
             if (stats != null)
@@ -321,6 +328,7 @@ namespace Talos.Prototype
                 {
                     aimDirection = direction.normalized;
                     muzzleFlashEndTime = Time.time + 0.075f;
+                    PlayAttackSound();
                 }
 
                 return fired;
@@ -382,6 +390,7 @@ namespace Talos.Prototype
             }
 
             muzzleFlashEndTime = Time.time + 0.075f;
+            PlayAttackSound();
             return true;
         }
 
@@ -408,6 +417,7 @@ namespace Talos.Prototype
                 muzzleFlashEndTime = 0f;
                 body.linearVelocity = Vector2.zero;
                 body.simulated = false;
+                PlayDeathSound();
                 game.Finish(false);
                 AnimatePilot();
             }
@@ -564,6 +574,27 @@ namespace Talos.Prototype
             {
                 Target.HitRequested -= OnHit;
             }
+        }
+
+        private void PlayAttackSound()
+        {            
+            if (audioSource != null && audioSource.clip != null)
+                audioSource.PlayOneShot(audioSource.clip, attackVolume);
+        }
+
+        private void PlayDeathSound()
+        {
+            if (deathSound == null) return;
+
+            GameObject soundObject = new GameObject("Death sound");
+            AudioSource source = soundObject.AddComponent<AudioSource>();
+
+            source.clip = deathSound;
+            source.spatialBlend = 0f; // 2D: no distance attenuation
+            source.volume = 1f;
+            source.Play();
+
+            Destroy(soundObject, deathSound.length);
         }
     }
 }
