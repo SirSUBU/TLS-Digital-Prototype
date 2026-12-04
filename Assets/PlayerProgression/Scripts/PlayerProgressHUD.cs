@@ -72,6 +72,7 @@ namespace Talos.Progression
             values.text = experience.Level + "\n"
                 + game.Player.Health + " / " + stats.MaximumHealth + "\n"
                 + recovery + "\n"
+                + stats.DamageMultiplier.ToString("0.00") + "x\n"
                 + stats.IncomingDamage() + " HP\n"
                 + stats.FireRate.ToString("0.00") + "x\n"
                 + stats.ProcRate.ToString("0.00") + "x\n"

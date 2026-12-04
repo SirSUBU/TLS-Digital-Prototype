@@ -29,6 +29,11 @@ namespace Talos.Prototype
         [SerializeField] private AudioClip deathSound;
         [SerializeField, Range(0f, 1f)] private float deathVolume = 1f;
 
+        public float AttackDamage(float baseDamage)
+        {
+            return baseDamage * (stats == null ? 1f : stats.DamageMultiplier);
+        }
+
         public int MaximumHealth
         {
             get

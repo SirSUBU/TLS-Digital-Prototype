@@ -49,6 +49,14 @@ namespace Talos.Progression
             }
         }
 
+        public float DamageMultiplier
+        {
+            get
+            {
+                return Mathf.Max(0f, 1f + Bonus(PlayerStat.AttackDamage));
+            }
+        }
+
         public float FireRate
         {
             get

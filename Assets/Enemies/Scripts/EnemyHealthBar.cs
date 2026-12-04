@@ -10,7 +10,7 @@ namespace Talos.Enemies
         private Vector3 fullScale;
         private bool initialized;
 
-        public void SetHealth(int current, int maximum)
+        public void SetHealth(float current, int maximum)
         {
             if (fill == null)
             {

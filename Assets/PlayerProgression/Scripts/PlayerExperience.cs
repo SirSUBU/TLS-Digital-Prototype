@@ -94,7 +94,9 @@ namespace Talos.Progression
                 {
                     if (bonus != null && bonus.stat == stat)
                     {
-                        amount += bonus.amountPerLevel * (Level - 1);
+                        // Integer division gives HP (or any bonus) its own level cadence.
+                        int grants = (Level - 1) / Mathf.Max(1, bonus.everyLevels);
+                        amount += bonus.amountPerLevel * grants;
                     }
                 }
             }

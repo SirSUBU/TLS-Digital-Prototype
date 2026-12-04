@@ -11,6 +11,9 @@ namespace Talos.Progression
         {
             public PlayerStat stat;
             public float amountPerLevel;
+            [Min(1)]
+            [Tooltip("Grant this bonus after this many level-ups.")]
+            public int everyLevels = 1;
         }
 
         [Header("Experience needed for each level")]
@@ -26,7 +29,7 @@ namespace Talos.Progression
         [Header("Bonuses for each level gained")]
         public LevelBonus[] bonuses;
         [Min(0)]
-        public int healOnLevelUp = 5;
+        public int healOnLevelUp = 0;
 
         public int ExperienceNeeded(int currentLevel)
         {

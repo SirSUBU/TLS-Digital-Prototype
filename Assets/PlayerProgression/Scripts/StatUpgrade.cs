@@ -8,7 +8,8 @@ namespace Talos.Progression
         FireRate,
         ProcRate,
         DamageReduction,
-        HealthPerSecond
+        HealthPerSecond,
+        AttackDamage
     }
 
     [CreateAssetMenu(menuName = "Talos/Stat Upgrade", fileName = "New Upgrade")]
