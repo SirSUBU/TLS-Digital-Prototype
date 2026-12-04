@@ -31,9 +31,7 @@ Overdrive grants +40% fire rate for 8 seconds; Guard grants 35% damage reduction
 
 ## Enemy progression
 
-Select **Enemy Spawner > Wave Schedule**, or `Assets/PlayerAbilities/Data/EnemyWaves.asset`. Each phase defines start time, target/maximum enemies, spawn spacing, prefabs and relative weights.
-
-Defaults: melee at 0s, ranged at 25s, mini drones at 50s, flame enemies at 80s, heavy walkers at 105s. Each newly introduced type is queued once before weighted picks. Spawns still require valid offscreen space; retries reset the schedule and pauses freeze progression. The original scene keeps its old spawning when no schedule is assigned.
+Select **Enemy Spawner > Wave Schedule**, or `Assets/PlayerAbilities/Data/EnemyWaves.asset`. Each phase defines start time, spawn spacing, prefabs and relative weights. Endless Survival now uses the threshold/replacement settings on this asset instead of fixed target/max counts. Opening: common melee and ranged. At 20s all five normal types enter the pool; at 30s the advanced weights increase and clusters/swarms become possible. At 40s the threshold increases to 20. Boss Hen appears at 120s; normal replacements become three at 120s and stay there. A regular-enemy minimum prevents swarms from emptying the spawn loop. See [enemies](Enemies.md) for the precise rules. Retries reset the schedule and pauses freeze progression. The original demo scene keeps its old spawning when no schedule is assigned.
 
 Design reference: Vampire Survivors separates [stat passives](https://vampire.survivors.wiki/w/Passive_items) from weapon attacks. These values and shop APIs are specific to Talos.
 

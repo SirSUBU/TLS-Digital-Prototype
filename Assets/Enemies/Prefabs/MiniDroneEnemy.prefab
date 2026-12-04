@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2809979788154042195}
   - component: {fileID: 9220763785135682282}
   - component: {fileID: -7290145987902590131}
+  - component: {fileID: 5680874710079940763}
   m_Layer: 0
   m_Name: MiniDroneEnemy
   m_TagString: Untagged
@@ -229,6 +230,13 @@ MonoBehaviour:
   projectileSpeedMultiplier: 1.25
   repositionInterval: 2.5
   repositionDistance: 1.5
+  repositionAfterEveryAttack: 1
+  attackOutsideRangeAfterFirstAttack: 1
+  repositionAttempts: 24
+  minimumRepositionMultiplier: 0.6
+  maximumRepositionMultiplier: 1.8
+  repositionPlayerClearance: 0.5
+  repositionTimeAllowance: 0.5
 --- !u!114 &9220763785135682282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,6 +249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe80c0dd4de9cb4aad02207ba49fbc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Prototype.PrototypeEnemyHealth
+  healthBar: {fileID: 0}
 --- !u!82 &-7290145987902590131
 AudioSource:
   m_ObjectHideFlags: 0
@@ -338,3 +347,15 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5680874710079940763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4958353256057933836}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9fc06acc2d9e494b91e76179f6f82d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemySwarmMovement

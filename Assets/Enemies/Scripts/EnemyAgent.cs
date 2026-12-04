@@ -17,7 +17,8 @@ namespace Talos.Enemies
         Ranged = 1,
         Flamer = 2,
         MiniDrone = 3,
-        SpecialWalker = 4
+        SpecialWalker = 4,
+        BossHen = 5
     }
 
     [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
@@ -59,9 +60,12 @@ namespace Talos.Enemies
         public float fallbackImpactTime = 0.25f;
         public float fallbackDeathDuration = 1f;
         [Header("Sounds and sound settings")]
-        [SerializeField, Range(0f, 1f)] private float attackVolume = 1f;
-        [SerializeField] private AudioClip deathSound;
-        [SerializeField, Range(0f, 1f)] private float deathVolume = 1f;
+        [SerializeField, Range(0f, 1f)]
+        private float attackVolume = 1f;
+        [SerializeField]
+        private AudioClip deathSound;
+        [SerializeField, Range(0f, 1f)]
+        private float deathVolume = 1f;
         [Header("Movement and range")]
         [Min(0.01f)]
         public float moveSpeed = 3f;
@@ -94,6 +98,56 @@ namespace Talos.Enemies
         public float repositionInterval = 2.5f;
         [Min(0.1f)]
         public float repositionDistance = 1.5f;
+        [Header("Reposition after attacks")]
+        public bool repositionAfterEveryAttack;
+        public bool attackOutsideRangeAfterFirstAttack;
+        [Min(1)]
+        public int repositionAttempts = 24;
+        [Min(0.1f)]
+        public float minimumRepositionMultiplier = 0.6f;
+        [Min(0.1f)]
+        public float maximumRepositionMultiplier = 1.8f;
+        [Min(0f)]
+        public float repositionPlayerClearance = 0.5f;
+        [Min(0f)]
+        public float repositionTimeAllowance = 0.5f;
+        private EnemyAttackCycle attackCycle;
+        private EnemySwarmMovement swarmMovement;
+        private int activeAttackState;
+        private bool hasCompletedAttack;
+        private float repositionDeadline;
+
+        public bool IsSwarmMember
+        {
+            get
+            {
+                return swarmMovement != null && swarmMovement.enabled;
+            }
+        }
+
+        public bool SwarmCrossed
+        {
+            get
+            {
+                return IsSwarmMember && swarmMovement.Crossed;
+            }
+        }
+
+        private bool UsesAttackCycle
+        {
+            get
+            {
+                return attackCycle != null && attackCycle.enabled;
+            }
+        }
+
+        private bool RepositionsAfterAttacks
+        {
+            get
+            {
+                return repositionDuringRecovery && repositionAfterEveryAttack;
+            }
+        }
 
         public EnemyKind Kind
         {
@@ -130,7 +184,6 @@ namespace Talos.Enemies
         private SpriteRenderer sprite;
         private EnemyTarget target;
         private AudioSource audioSource;
-
         private float elapsed;
         private bool impactSent;
         private Vector2 aim = Vector2.right;
@@ -178,7 +231,7 @@ namespace Talos.Enemies
         {
             get
             {
-                return IsMelee ? meleeGapPixels / Mathf.Max(1f, pixelsPerUnit) : rangedTiles * tileWorldSize;
+                return IsMelee || UsesAttackCycle ? meleeGapPixels / Mathf.Max(1f, pixelsPerUnit) : rangedTiles * tileWorldSize;
             }
         }
 
@@ -189,6 +242,8 @@ namespace Talos.Enemies
             animator = GetComponent<Animator>();
             audioSource = GetComponent<AudioSource>();
             sprite = GetComponent<SpriteRenderer>();
+            attackCycle = GetComponent<EnemyAttackCycle>();
+            swarmMovement = GetComponent<EnemySwarmMovement>();
             originalColliderOffset = hitbox.offset;
             Movement = Animator.StringToHash(movementState);
             Attack = Animator.StringToHash(attackState);
@@ -224,7 +279,7 @@ namespace Talos.Enemies
                 return float.PositiveInfinity;
             }
 
-            if (IsMelee && target.BodyCollider != null && target.BodyCollider.enabled)
+            if ((IsMelee || UsesAttackCycle) && target.BodyCollider != null && target.BodyCollider.enabled)
             {
                 ColliderDistance2D distance = hitbox.Distance(target.BodyCollider);
                 if (distance.isValid)
@@ -234,7 +289,7 @@ namespace Talos.Enemies
             }
 
             float centerDistance = Vector2.Distance(body.position, target.transform.position);
-            if (!IsMelee)
+            if (!IsMelee && !UsesAttackCycle)
             {
                 return centerDistance;
             }
@@ -272,6 +327,11 @@ namespace Talos.Enemies
                 return;
             }
 
+            if (IsSwarmMember)
+            {
+                return; // scripted crossing, never aims or shoots
+            }
+
             if (state != State.Attack || !LocksFacing)
             {
                 FaceTarget();
@@ -294,7 +354,10 @@ namespace Talos.Enemies
                     UpdatePursuit();
                     break;
                 case State.Attack:
-                    UpdateAttack();
+                    if (!UsesAttackCycle)
+                    {
+                        UpdateAttack();
+                    }
                     break;
                 case State.Recovery:
                     UpdateRecovery();
@@ -302,9 +365,24 @@ namespace Talos.Enemies
             }
         }
 
+        // Wait for Animator to apply the sprite before releasing a timed volley.
+        private void LateUpdate()
+        {
+            if (UsesAttackCycle && state == State.Attack && HasTarget && Time.timeScale > 0f)
+            {
+                UpdateAttack();
+            }
+        }
+
         private void UpdatePursuit()
         {
-            if (DistanceToTarget() <= AttackRange + RangeTolerance)
+            if (UsesAttackCycle && DistanceToTarget() > AttackRange + RangeTolerance && attackCycle.ReadyForRadialAttack)
+            {
+                BeginAttack();
+                return;
+            }
+
+            if (DistanceToTarget() <= AttackRange + RangeTolerance || (attackOutsideRangeAfterFirstAttack && hasCompletedAttack))
             {
                 moving = false;
                 Stop();
@@ -329,9 +407,23 @@ namespace Talos.Enemies
         {
             elapsed += Time.deltaTime * PlaybackSpeed;
             float duration = activeAttackClip != null ? Mathf.Max(0.05f, activeAttackClip.length) : fallbackAttackDuration;
-            float impactTime = activeAttackClip != null
-                ? (impactFrame - 1) / Mathf.Max(1, activeAttackClip.frameRate)
-                : fallbackImpactTime;
+            float impactTime = activeAttackClip != null ? (impactFrame - 1) / Mathf.Max(1, activeAttackClip.frameRate) : fallbackImpactTime;
+            // Read the displayed boss animation clock, not a separate frame counter.
+            // This keeps frame-16 release synchronized even with low rendering FPS.
+            if (UsesAttackCycle && activeAttackClip != null)
+            {
+                AnimatorStateInfo pose = animator.GetCurrentAnimatorStateInfo(0);
+                if (pose.fullPathHash != activeAttackState)
+                {
+                    return;
+                }
+
+                // A controller can trim the imported clip. Using clip.length
+                // here made the original volley release one sprite too early.
+                duration = Mathf.Max(0.05f, pose.length);
+                elapsed = pose.normalizedTime * duration;
+            }
+
             if (attackStyle != EnemyAttackStyle.SpriteArea && !impactSent && elapsed >= Mathf.Clamp(impactTime, 0f, duration))
             {
                 impactSent = true;
@@ -354,7 +446,12 @@ namespace Talos.Enemies
                     animator.Play(Movement, 0, 0f); // hovering idle, also used for flight
                 }
 
-                if (repositionDuringRecovery && Time.time >= nextRepositionTime)
+                if (RepositionsAfterAttacks)
+                {
+                    hasCompletedAttack = true;
+                    ChooseRandomReposition();
+                }
+                else if (repositionDuringRecovery && Time.time >= nextRepositionTime)
                 {
                     ChooseReposition();
                 }
@@ -364,6 +461,24 @@ namespace Talos.Enemies
         private void UpdateRecovery()
         {
             elapsed += Time.deltaTime;
+            // Finish the selected movement before starting another attack.
+            if (RepositionsAfterAttacks)
+            {
+                if (repositioning && Time.time < repositionDeadline)
+                {
+                    return;
+                }
+
+                repositioning = false;
+                Stop();
+                if (Time.time >= nextAttackTime)
+                {
+                    BeginAttack();
+                }
+
+                return;
+            }
+
             // Leaving range resumes pursuit immediately; never back away.
             if (DistanceToTarget() > AttackRange + RangeTolerance)
             {
@@ -385,8 +500,21 @@ namespace Talos.Enemies
 
         private void FixedUpdate()
         {
-            // Reposition only during the normal recovery interval, never during an attack.
-            if (state == State.Recovery && repositioning && HasTarget && Time.time < nextAttackTime)
+            if (IsSwarmMember)
+            {
+                return; // EnemySwarmMovement owns velocity for this copy.
+            }
+
+            if (UsesAttackCycle)
+            {
+                attackCycle.TrackWalking(body.position, state == State.Pursue && moving && HasTarget);
+            }
+
+            // Reposition only after a completed attack, never during one.
+            if (state == State.Recovery
+                && repositioning
+                && HasTarget
+                && (RepositionsAfterAttacks ? Time.time < repositionDeadline : Time.time < nextAttackTime))
             {
                 Vector2 delta = repositionDestination - body.position;
                 if (delta.sqrMagnitude < 0.0025f || !ClearPath(body.position, repositionDestination))
@@ -432,6 +560,13 @@ namespace Talos.Enemies
             animator.speed = PlaybackSpeed;
             activeAttackClip = attackClip;
             int stateId = ChooseDirectionalAttack();
+            if (UsesAttackCycle)
+            {
+                bool inCloseRange = DistanceToTarget() <= AttackRange + RangeTolerance;
+                attackCycle.BeginAttack(inCloseRange, ref activeAttackClip, ref stateId);
+            }
+
+            activeAttackState = stateId;
             animator.Play(stateId, 0, 0f);
             PlayAttackSound();
         }
@@ -441,6 +576,12 @@ namespace Talos.Enemies
             // Recheck at the actual impact, so the player can dodge during wind-up.
             if (!HasTarget)
             {
+                return;
+            }
+
+            if (UsesAttackCycle)
+            {
+                attackCycle.DeliverAttack();
                 return;
             }
 
@@ -474,6 +615,86 @@ namespace Talos.Enemies
             shot.speed *= projectileSpeedMultiplier; // copy only; never modify the shared prefab
             shot.Launch(this, target, direction);
             ProjectileLaunched?.Invoke(shot);
+        }
+
+        // Shared launch path keeps projectile cleanup and defeat events connected.
+        public void LaunchProjectile(Vector2 position, Vector2 direction)
+        {
+            if (projectilePrefab == null || !HasTarget)
+            {
+                return;
+            }
+
+            EnemyProjectile shot = Instantiate(projectilePrefab, position, Quaternion.identity);
+            shot.speed *= projectileSpeedMultiplier;
+            shot.Launch(this, target, direction);
+            ProjectileLaunched?.Invoke(shot);
+        }
+
+        private void ChooseRandomReposition()
+        {
+            repositioning = false;
+            if (!arenaConfigured || !HasTarget)
+            {
+                return;
+            }
+
+            float margin = hitbox.radius + 0.15f;
+            Vector2 player = target.transform.position;
+            // Sample in every direction from our current position, including inward.
+            // Only map limits, collision clearance and travel distance constrain the choice.
+            for (int i = 0; i < repositionAttempts; i++)
+            {
+                Vector2 direction = UnityEngine.Random.insideUnitCircle.normalized;
+                float distance = UnityEngine.Random.Range(
+                    repositionDistance * minimumRepositionMultiplier,
+                    repositionDistance * maximumRepositionMultiplier);
+                Vector2 candidate = body.position + direction * distance;
+                if (candidate.x < arenaBounds.xMin + margin
+                    || candidate.x > arenaBounds.xMax - margin
+                    || candidate.y < arenaBounds.yMin + margin
+                    || candidate.y > arenaBounds.yMax - margin
+                    || Vector2.Distance(candidate, player) < margin + repositionPlayerClearance
+                    || !ClearPath(body.position, candidate))
+                {
+                    continue;
+                }
+
+                bool occupied = false;
+                foreach (Collider2D c in Physics2D.OverlapCircleAll(candidate, margin))
+                {
+                    EnemyAgent other = c.GetComponentInParent<EnemyAgent>();
+                    if ((other != null && other != this && !other.IsDefeated) || c.GetComponentInParent<EnemyTarget>() != null)
+                    {
+                        occupied = true;
+                        break;
+                    }
+                }
+
+                if (occupied)
+                {
+                    continue;
+                }
+
+                repositionDestination = candidate;
+                repositioning = true;
+                repositionDeadline = Time.time + Vector2.Distance(body.position, candidate) / Mathf.Max(0.01f, moveSpeed) + repositionTimeAllowance;
+                return;
+            }
+        // No legal destination: recover in place rather than teleport into a wall.
+        }
+
+        public void ConfigureSwarm(Vector2 heading, Vector2 end)
+        {
+            if (swarmMovement == null)
+            {
+                swarmMovement = gameObject.AddComponent<EnemySwarmMovement>();
+            }
+
+            swarmMovement.Configure(heading, end);
+            sprite.flipX = artworkFacesRight ? heading.x < 0f : heading.x > 0f;
+            animator.speed = 1f;
+            animator.Play(Movement, 0, 0f);
         }
 
         // Choose a nearby side-step around the pilot. Movement happens in FixedUpdate,
@@ -510,7 +731,6 @@ namespace Talos.Enemies
                     && candidate.x <= arenaBounds.xMax - margin
                     && candidate.y >= arenaBounds.yMin + margin
                     && candidate.y <= arenaBounds.yMax - margin;
-
                 if (insideArena && ClearPath(body.position, candidate))
                 {
                     repositionDestination = candidate;
@@ -648,25 +868,28 @@ namespace Talos.Enemies
         {
             Removed?.Invoke(this);
         }
-        
+
         private void PlayAttackSound()
-        {            
+        {
             if (audioSource != null && audioSource.clip != null)
+            {
                 audioSource.PlayOneShot(audioSource.clip, attackVolume);
+            }
         }
 
         private void PlayDeathSound()
         {
-            if (deathSound == null) return;
+            if (deathSound == null)
+            {
+                return;
+            }
 
             GameObject soundObject = new GameObject("Death sound");
             AudioSource source = soundObject.AddComponent<AudioSource>();
-
             source.clip = deathSound;
             source.spatialBlend = 0f; // 2D: no distance attenuation
-            source.volume = 1f;
+            source.volume = deathVolume;
             source.Play();
-
             Destroy(soundObject, deathSound.length);
         }
     }

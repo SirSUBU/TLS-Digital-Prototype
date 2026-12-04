@@ -8,7 +8,7 @@ Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity` (or **Talos > Abiliti
 
 ## Run it
 
-Use **Unity 6000.6.8f1**. Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity`, press Play, then press any key. Survive for two minutes.
+Use **Unity 6000.6.8f1**. Open `Assets/PlayerAbilities/Scenes/PlayerAbilities.unity`, press Play, then press any key. Survive as long as possible. Boss Hen first appears at two minutes.
 
 The Player, Camera, Arena and Enemy Spawner are already in the scene. Select Player and press **F** to find it in Scene view. Teammates only need to pull `main`; the artwork and prefabs are included.
 
@@ -24,7 +24,7 @@ The Player, Camera, Arena and Enemy Spawner are already in the scene. Select Pla
 - `Assets/Prototype/Scripts`: player controls, combat, round state and HUD.
 - `Assets/Prototype/Prefabs/Player.prefab`: player and weapon setup.
 - `Assets/Enemies`: Uzziel's enemy scripts, artwork and prefabs.
-- `Assets/Prototype/Data/PrototypeConfig.asset`: artwork references and round length.
+- `Assets/Prototype/Data/PrototypeConfig.asset`: artwork references; the survival schedule lives in EnemyWaves.asset.
 
 For code changes, start with `PrototypePlayer` for controls, `PrototypeGame` for the round, or `PrototypeHUD` for the UI. `PrototypeBuild` is an optional Editor setup tool; it doesn't run during normal play.
 

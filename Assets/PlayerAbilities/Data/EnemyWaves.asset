@@ -12,64 +12,85 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ed5cd41deb532c42aa34187e25579cd, type: 3}
   m_Name: EnemyWaves
   m_EditorClassIdentifier: Assembly-CSharp::Talos.Enemies.EnemyWaveSchedule
+  endlessSurvival: 1
+  groupsStartSeconds: 30
+  groups:
+  - prefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
+    formation: 0
+    chance: 0.3
+    minimumCount: 6
+    maximumCount: 7
+  - prefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
+    formation: 0
+    chance: 0.3
+    minimumCount: 6
+    maximumCount: 7
+  - prefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
+    formation: 1
+    chance: 0.4
+    minimumCount: 10
+    maximumCount: 15
+  minimumRegularEnemies: 4
+  populationIncreaseSeconds: 40
+  earlyThreshold: 10
+  lateThreshold: 20
+  earlyReplacementCount: 2
+  lateReplacementCount: 3
+  replacementChangeSeconds: 120
+  bossPrefab: {fileID: 2809979788154042195, guid: 44d424ca732b5a8085ddbb86ee874544, type: 3}
+  firstBossSeconds: 120
+  repeatBoss: 0
+  bossRespawnSeconds: 120
+  bossSpawnPadding: 3.4
+  bossSpawnRadius: 1.2
+  clusterSpacing: 1.4
+  clusterPlacementAttempts: 20
+  swarmEdgeMargin: 5
+  swarmSideInset: 2
+  swarmColumns: 5
+  swarmColumnSpacing: 0.65
+  swarmRowSpacing: 0.7
+  swarmVisibilitySize: 1.5
   phases:
   - name: Opening
     startSeconds: 0
     targetAlive: 4
-    maxAlive: 6
-    spawnInterval: 0.8
+    maxAlive: 21
+    spawnInterval: 0.4
     enemies:
     - prefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
-      weight: 1
-  - name: Ranged enemies
-    startSeconds: 25
-    targetAlive: 7
-    maxAlive: 9
-    spawnInterval: 0.65
-    enemies:
-    - prefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
-      weight: 65
+      weight: 50
     - prefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
-      weight: 35
-  - name: Drone pressure
-    startSeconds: 50
-    targetAlive: 10
-    maxAlive: 12
-    spawnInterval: 0.5
-    enemies:
-    - prefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
-      weight: 45
-    - prefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
-      weight: 30
-    - prefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
-      weight: 25
-  - name: Flame enemies
-    startSeconds: 80
-    targetAlive: 12
-    maxAlive: 15
+      weight: 50
+  - name: Expanded pool
+    startSeconds: 20
+    targetAlive: 4
+    maxAlive: 21
     spawnInterval: 0.4
     enemies:
     - prefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
       weight: 35
     - prefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
-      weight: 25
-    - prefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
-      weight: 25
+      weight: 35
     - prefab: {fileID: 2809979788154042195, guid: e97b1a60f116458f8f7a0fde76676f11, type: 3}
-      weight: 15
-  - name: Last stand
-    startSeconds: 105
-    targetAlive: 15
-    maxAlive: 18
+      weight: 10
+    - prefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
+      weight: 12
+    - prefab: {fileID: 2809979788154042195, guid: 39607ff747454c02bc6b14b158a90941, type: 3}
+      weight: 8
+  - name: Escalation
+    startSeconds: 30
+    targetAlive: 4
+    maxAlive: 21
     spawnInterval: 0.3
     enemies:
     - prefab: {fileID: 2571489816231712068, guid: e8ded3a7187fd4a009a3c267be7b6c87, type: 3}
-      weight: 25
+      weight: 30
     - prefab: {fileID: 2809979788154042195, guid: 8249297b6c5064e298934995bdd36f4b, type: 3}
-      weight: 20
-    - prefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
-      weight: 25
+      weight: 30
     - prefab: {fileID: 2809979788154042195, guid: e97b1a60f116458f8f7a0fde76676f11, type: 3}
-      weight: 20
+      weight: 14
+    - prefab: {fileID: 2809979788154042195, guid: 41d5bfb0834b4e6bbbb91791c758865c, type: 3}
+      weight: 16
     - prefab: {fileID: 2809979788154042195, guid: 39607ff747454c02bc6b14b158a90941, type: 3}
       weight: 10

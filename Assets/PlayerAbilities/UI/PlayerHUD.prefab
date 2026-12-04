@@ -648,7 +648,7 @@ GameObject:
   - component: {fileID: 3504439578029723006}
   - component: {fileID: 7856823917939525798}
   m_Layer: 0
-  m_Name: Time Remaining
+  m_Name: Elapsed Time
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -701,7 +701,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 02:00
+  m_text: 00:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e95eba0c5eb2ef446b7c3ec882a9ec2e, type: 2}
   m_sharedMaterial: {fileID: -956100310699035475, guid: e95eba0c5eb2ef446b7c3ec882a9ec2e, type: 2}

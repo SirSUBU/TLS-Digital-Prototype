@@ -577,21 +577,26 @@ namespace Talos.Prototype
         }
 
         private void PlayAttackSound()
-        {            
+        {
             if (audioSource != null && audioSource.clip != null)
+            {
                 audioSource.PlayOneShot(audioSource.clip, attackVolume);
+            }
         }
 
         private void PlayDeathSound()
         {
-            if (deathSound == null) return;
+            if (deathSound == null)
+            {
+                return;
+            }
 
             GameObject soundObject = new GameObject("Death sound");
             AudioSource source = soundObject.AddComponent<AudioSource>();
 
             source.clip = deathSound;
             source.spatialBlend = 0f; // 2D: no distance attenuation
-            source.volume = 1f;
+            source.volume = deathVolume;
             source.Play();
 
             Destroy(soundObject, deathSound.length);

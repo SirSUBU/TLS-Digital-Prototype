@@ -25,18 +25,21 @@ public static class EnemyWaveSetup
         {
             PrototypeConfig config = game.config;
             schedule = ScriptableObject.CreateInstance<EnemyWaveSchedule>();
+            schedule.endlessSurvival = true;
+            schedule.bossPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Enemies/Prefabs/BossHenEnemy.prefab").GetComponent<EnemyAgent>();
+            schedule.groups = new[]
+            {
+                Group(config.melee, EnemyWaveSchedule.Formation.Cluster, 0.3f, 6, 7),
+                Group(config.ranged, EnemyWaveSchedule.Formation.Cluster, 0.3f, 6, 7),
+                Group(config.miniDrone, EnemyWaveSchedule.Formation.CrossingSwarm, 0.4f, 10, 15)
+            };
             schedule.phases = new[]
             {
-                Phase("Opening", 0f, 4, 6, 0.8f, Choice(config.melee, 1f)),
-                Phase("Ranged enemies", 25f, 7, 9, 0.65f,
-                    Choice(config.melee, 65f), Choice(config.ranged, 35f)),
-                Phase("Drone pressure", 50f, 10, 12, 0.5f,
-                    Choice(config.melee, 45f), Choice(config.ranged, 30f), Choice(config.miniDrone, 25f)),
-                Phase("Flame enemies", 80f, 12, 15, 0.4f,
-                    Choice(config.melee, 35f), Choice(config.ranged, 25f), Choice(config.miniDrone, 25f), Choice(config.flamer, 15f)),
-                Phase("Last stand", 105f, 15, 18, 0.3f,
-                    Choice(config.melee, 25f), Choice(config.ranged, 20f), Choice(config.miniDrone, 25f),
-                    Choice(config.flamer, 20f), Choice(config.specialWalker, 10f))
+                Phase("Opening", 0f, 4, 21, 0.4f, Choice(config.melee, 50f), Choice(config.ranged, 50f)),
+                Phase("Expanded pool", 20f, 4, 21, 0.4f, Choice(config.melee, 35f), Choice(config.ranged, 35f),
+                    Choice(config.flamer, 10f), Choice(config.miniDrone, 12f), Choice(config.specialWalker, 8f)),
+                Phase("Escalation", 30f, 4, 21, 0.3f, Choice(config.melee, 30f), Choice(config.ranged, 30f),
+                    Choice(config.flamer, 14f), Choice(config.miniDrone, 16f), Choice(config.specialWalker, 10f))
             };
             AssetDatabase.CreateAsset(schedule, path);
         }
@@ -47,6 +50,19 @@ public static class EnemyWaveSetup
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
+    }
+
+    private static EnemyWaveSchedule.GroupRule Group(EnemyAgent prefab,
+        EnemyWaveSchedule.Formation formation, float chance, int minimum, int maximum)
+    {
+        return new EnemyWaveSchedule.GroupRule
+        {
+            prefab = prefab,
+            formation = formation,
+            chance = chance,
+            minimumCount = minimum,
+            maximumCount = maximum
+        };
     }
 
     private static EnemyWaveSchedule.SpawnChoice Choice(EnemyAgent prefab, float weight)

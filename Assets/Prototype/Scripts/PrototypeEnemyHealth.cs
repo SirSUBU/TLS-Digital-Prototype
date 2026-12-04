@@ -11,7 +11,9 @@ namespace Talos.Prototype
         private EnemyAgent enemy;
         private SpriteRenderer spriteRenderer;
         private float flashEndTime;
-
+        private int maximum;
+        [Tooltip("Optional saved health bar. Leave empty for enemies without one.")]
+        public EnemyHealthBar healthBar;
         // Game Manager calls this after an enemy spawns. Save its EnemyAgent
         // so reaching zero health can use the existing death behavior.
         public void Initialize(EnemyAgent owner, int health)
@@ -19,6 +21,11 @@ namespace Talos.Prototype
             enemy = owner;
             Remaining = health;
             spriteRenderer = GetComponent<SpriteRenderer>();
+            maximum = Mathf.Max(1, health);
+            if (healthBar != null)
+            {
+                healthBar.SetHealth(Remaining, maximum);
+            }
         }
 
         // Subtract damage and briefly tint the sprite. Let EnemyAgent.Defeat notify
@@ -32,6 +39,10 @@ namespace Talos.Prototype
 
             Remaining = Mathf.Max(0, Remaining - amount);
             flashEndTime = Time.time + 0.09f;
+            if (healthBar != null)
+            {
+                healthBar.SetHealth(Remaining, maximum);
+            }
 
             // Defeat also notifies the spawner and plays the enemy death animation.
             if (Remaining == 0)
